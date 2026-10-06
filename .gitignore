@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# Data and training artifacts
+data/raw/
+data/processed/
+data/cleaned/
+data/corrupted*/
+data/phase2*/
+data/phase7/
+checkpoints/*.pt
+checkpoints/log.csv
+checkpoints/**/*.pt
+checkpoints/**/log.csv
+runs/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+
+# Capy workspace metadata
+.capy-managed.json
