@@ -1,0 +1,201 @@
+{
+  "config": {
+    "config_path": "configs/tiny.toml",
+    "model": {
+      "vocab_size": 1024,
+      "block_size": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_embd": 128,
+      "dropout": 0.0,
+      "tie_weights": true
+    },
+    "train": {
+      "data_dir": "data/processed",
+      "out_dir": "checkpoints",
+      "batch_size": 32,
+      "grad_accum_steps": 1,
+      "max_steps": 3000,
+      "eval_interval": 250,
+      "eval_iters": 20,
+      "learning_rate": 0.003,
+      "min_lr": 0.0003,
+      "warmup_steps": 50,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "seed": 1337,
+      "device": "auto",
+      "dtype": "auto",
+      "log_interval": 10
+    }
+  },
+  "tokenizer": {
+    "vocab_size": 1024,
+    "raw_chars_per_token": 3.2070051632567855,
+    "clean_chars_per_token": 3.211527785612817,
+    "raw_bytes_per_token": 3.208286322272602,
+    "clean_bytes_per_token": 3.212761644007734
+  },
+  "runs": {
+    "raw": {
+      "data_dir": "data\\phase2\\raw",
+      "out_dir": "checkpoints\\phase2\\raw",
+      "train_tokens": 6291959,
+      "val_tokens": 703630,
+      "train_chars": 20178345,
+      "best_val_loss": 2.05261145234108,
+      "best_step": 3000,
+      "final_val_loss": 2.0454892206192015,
+      "final_val_perplexity": 7.732940726722645,
+      "eval_curve": [
+        {
+          "step": 250,
+          "train_loss": 3.404494,
+          "val_loss": 3.418734
+        },
+        {
+          "step": 500,
+          "train_loss": 2.950622,
+          "val_loss": 2.974367
+        },
+        {
+          "step": 750,
+          "train_loss": 2.704419,
+          "val_loss": 2.72631
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.524063,
+          "val_loss": 2.549607
+        },
+        {
+          "step": 1250,
+          "train_loss": 2.409204,
+          "val_loss": 2.44148
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.30432,
+          "val_loss": 2.332292
+        },
+        {
+          "step": 1750,
+          "train_loss": 2.219247,
+          "val_loss": 2.254923
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.155156,
+          "val_loss": 2.192765
+        },
+        {
+          "step": 2250,
+          "train_loss": 2.100134,
+          "val_loss": 2.142191
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.059669,
+          "val_loss": 2.098228
+        },
+        {
+          "step": 2750,
+          "train_loss": 2.027372,
+          "val_loss": 2.067932
+        },
+        {
+          "step": 3000,
+          "train_loss": 2.009192,
+          "val_loss": 2.052611
+        }
+      ],
+      "elapsed_s": 79.3595842999639
+    },
+    "clean": {
+      "data_dir": "data\\phase2\\clean",
+      "out_dir": "checkpoints\\phase2\\clean",
+      "train_tokens": 6239776,
+      "val_tokens": 703630,
+      "train_chars": 20039214,
+      "best_val_loss": 2.068819355964661,
+      "best_step": 3000,
+      "final_val_loss": 2.0577007961273193,
+      "final_val_perplexity": 7.827951048486892,
+      "eval_curve": [
+        {
+          "step": 250,
+          "train_loss": 3.363149,
+          "val_loss": 3.422462
+        },
+        {
+          "step": 500,
+          "train_loss": 2.927042,
+          "val_loss": 3.0028
+        },
+        {
+          "step": 750,
+          "train_loss": 2.686924,
+          "val_loss": 2.759643
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.500717,
+          "val_loss": 2.581704
+        },
+        {
+          "step": 1250,
+          "train_loss": 2.377043,
+          "val_loss": 2.462009
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.272079,
+          "val_loss": 2.363273
+        },
+        {
+          "step": 1750,
+          "train_loss": 2.185805,
+          "val_loss": 2.269952
+        },
+        {
+          "step": 2000,
+          "train_loss": 2.117099,
+          "val_loss": 2.204828
+        },
+        {
+          "step": 2250,
+          "train_loss": 2.06126,
+          "val_loss": 2.153744
+        },
+        {
+          "step": 2500,
+          "train_loss": 2.011302,
+          "val_loss": 2.112161
+        },
+        {
+          "step": 2750,
+          "train_loss": 1.985746,
+          "val_loss": 2.085905
+        },
+        {
+          "step": 3000,
+          "train_loss": 1.968021,
+          "val_loss": 2.068819
+        }
+      ],
+      "elapsed_s": 123.20806699991226
+    }
+  },
+  "comparison": {
+    "delta_definition": "raw - clean; positive means cleaned data gave lower val loss",
+    "val_loss_delta": -0.0122115755081178,
+    "val_loss_delta_pct": -0.597000237645895,
+    "perplexity_ratio": 0.9878626832007831,
+    "tokens_seen": 12288000,
+    "eval_batches": 50,
+    "eval_tokens": 204800,
+    "same_val_set": true,
+    "same_seed": true,
+    "same_steps": true
+  }
+}
