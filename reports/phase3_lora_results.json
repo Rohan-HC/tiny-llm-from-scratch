@@ -1,0 +1,167 @@
+{
+  "config": {
+    "base_checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "cleaned_dir": "data/cleaned",
+    "lora_r": 8,
+    "lora_alpha": 16.0,
+    "lora_dropout": 0.0,
+    "target_modules": [
+      "qkv",
+      "proj",
+      "fc"
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "steps": 600,
+    "batch_size": 16,
+    "eval_interval": 100,
+    "seed": 1337,
+    "max_new_tokens": 8,
+    "device": "cuda"
+  },
+  "task": {
+    "name": "name_extraction",
+    "question": "What is the name of the character?",
+    "n_train": 2792,
+    "n_eval": 327,
+    "avg_prompt_tokens": 47.79865341455595,
+    "avg_target_tokens": 3.5469701827508815,
+    "unique_train_names": 462,
+    "unique_eval_names": 153,
+    "majority_name": "Amy",
+    "majority_baseline_accuracy": 0.01529051987767584
+  },
+  "model": {
+    "total_params": 1006336,
+    "trainable_params": 65536,
+    "trainable_fraction": 0.06512337827524803
+  },
+  "baseline": {
+    "accuracy": 0.0,
+    "target_loss": 4.192236224742124,
+    "target_perplexity": 66.17059796234217
+  },
+  "lora": {
+    "best_step": 600,
+    "accuracy": 0.963302752293578,
+    "target_loss": 0.1038282454831727,
+    "target_perplexity": 1.1094098923910327
+  },
+  "comparison": {
+    "accuracy_delta": 0.963302752293578,
+    "accuracy_gain_pct_points": 96.3302752293578,
+    "loss_delta": 4.088407979258951,
+    "perplexity_ratio": 59.64486022359992
+  },
+  "curve": [
+    {
+      "step": 0,
+      "eval_accuracy": 0.0,
+      "eval_loss": 4.192236224742124,
+      "train_loss": null
+    },
+    {
+      "step": 100,
+      "eval_accuracy": 0.8807339449541285,
+      "eval_loss": 0.21537498339985084,
+      "train_loss": 1.29647315595299
+    },
+    {
+      "step": 200,
+      "eval_accuracy": 0.908256880733945,
+      "eval_loss": 0.16711516486637384,
+      "train_loss": 0.1243576618283987
+    },
+    {
+      "step": 300,
+      "eval_accuracy": 0.9541284403669725,
+      "eval_loss": 0.12387534439257038,
+      "train_loss": 0.08782323067076504
+    },
+    {
+      "step": 400,
+      "eval_accuracy": 0.9571865443425076,
+      "eval_loss": 0.11263812303952042,
+      "train_loss": 0.06239368129521608
+    },
+    {
+      "step": 500,
+      "eval_accuracy": 0.9602446483180428,
+      "eval_loss": 0.10098779037927068,
+      "train_loss": 0.03677464819513261
+    },
+    {
+      "step": 600,
+      "eval_accuracy": 0.963302752293578,
+      "eval_loss": 0.1038282454831727,
+      "train_loss": 0.03492986706085503
+    }
+  ],
+  "samples": [
+    {
+      "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+      "gold": "Pup",
+      "baseline_prediction": "\"I'm going to the park",
+      "lora_prediction": "Pup",
+      "baseline_correct": false,
+      "lora_correct": true
+    },
+    {
+      "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+      "gold": "Binky",
+      "baseline_prediction": "\"I'm going to the park",
+      "lora_prediction": "Binky",
+      "baseline_correct": false,
+      "lora_correct": true
+    },
+    {
+      "prompt": "Once upon a time, there was a gloomy day. A little girl named Mia and a little boy named Max were friends.\nQuestion: What is the name of the character?\nAnswer:",
+      "gold": "Mia",
+      "baseline_prediction": "\"I'm going to the park",
+      "lora_prediction": "Mia",
+      "baseline_correct": false,
+      "lora_correct": true
+    },
+    {
+      "prompt": "made everyone feel scared. Hurricane wanted to make friends, but nobody would accept it because it was too wild and mean.\nOne day, Hurricane met a small, cheap toy named Cheap Toy.\nQuestion: What is t",
+      "gold": "Cheap",
+      "baseline_prediction": "\"I'm a magical toy!\"",
+      "lora_prediction": "Capy",
+      "baseline_correct": false,
+      "lora_correct": false
+    },
+    {
+      "prompt": "Once upon a time, there was a friendly frog named Fred.\nQuestion: What is the name of the character?\nAnswer:",
+      "gold": "Fred",
+      "baseline_prediction": "\"I'm going to the park",
+      "lora_prediction": "Fred",
+      "baseline_correct": false,
+      "lora_correct": true
+    },
+    {
+      "prompt": "Once upon a time, there was a lovely little worm named Wiggly.\nQuestion: What is the name of the character?\nAnswer:",
+      "gold": "Wiggly",
+      "baseline_prediction": "\"I'm going to the park",
+      "lora_prediction": "Wiggly",
+      "baseline_correct": false,
+      "lora_correct": true
+    },
+    {
+      "prompt": "Once upon a time, there was a little girl named Jessica.\nQuestion: What is the name of the character?\nAnswer:",
+      "gold": "Jessica",
+      "baseline_prediction": "\"I'm going to the park",
+      "lora_prediction": "Jessica",
+      "baseline_correct": false,
+      "lora_correct": true
+    },
+    {
+      "prompt": "Once upon a time, there was a little boy named Jake.\nQuestion: What is the name of the character?\nAnswer:",
+      "gold": "Jake",
+      "baseline_prediction": "\"I'm going to the park",
+      "lora_prediction": "Jake",
+      "baseline_correct": false,
+      "lora_correct": true
+    }
+  ]
+}
