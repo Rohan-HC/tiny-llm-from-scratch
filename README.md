@@ -1,6 +1,25 @@
 # tiny-llm
 
+[![CI](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+![Tests: 1,130 passing](https://img.shields.io/badge/tests-1%2C130%20passing-brightgreen)
+
 A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in seven phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, and an application layer (see [ROADMAP.md](ROADMAP.md)).
+
+## Results at a glance
+
+All numbers are from the reference runs in `reports/` (940,800-parameter GPT unless noted, seed 1337).
+
+| Phase | What it shows | Headline result | Report |
+|---|---|---|---|
+| 1 · Core | From-scratch BPE + GPT + training | Val loss 3.536 (perplexity 34.3), 58.7 s on a laptop GPU | [phase1.md](reports/phase1.md) |
+| 2 · Data | Cleaning pipeline, raw vs cleaned | Real data already clean (−0.0122 nats); 50% injected noise → +0.0192 nats (+0.93%) after cleaning | [phase2_overview.md](reports/phase2_overview.md) |
+| 3 · Training craft | Scaling law + LoRA | Fit R² 0.9996, α 0.445, held-out prediction error 1.37%; LoRA 96.3% vs 0.0% prompt-only | [phase3.md](reports/phase3.md) |
+| 4 · Systems | KV cache, quantization, speculation, Triton, server | KV cache 3.51× (compute-bound), int8/int4 2.36×/3.29× memory, Triton 19.49×, batching 4.22× | [phase4.md](reports/phase4.md) |
+| 5 · Evals | Judge, calibration, failures, seeds | Perplexity 7.83 (7.66–8.00), name task 96.3%, judge 3.79/5, ECE 0.008/0.026 | [phase5.md](reports/phase5.md) |
+| 6 · Interpretability | Circuit discovery, patching, ablation | Copying advantage +17.1 pp; candidate ablation Δ −8.6 pp vs control Δ −1.6 pp; patching recovery 0.83 | [phase6.md](reports/phase6.md) |
+| 7 · Application | Guardrailed RAG/tool agent + red-team | 14 attacks: 13/14 unguarded → 0/14 guarded (stub and real model) | [phase7.md](reports/phase7.md) |
 
 ## Quickstart
 
@@ -259,7 +278,7 @@ tiny-llm/
     └── ...                     # best.pt, latest.pt, log.csv (generated, gitignored)
 ```
 
-## What's implemented today (Phase 1)
+## Phase 1: from-scratch core (done)
 
 - **Byte-level BPE tokenizer** — learned from scratch on the corpus; encodes any UTF-8 text with no `<unk>` token.
 - **GPT decoder-only transformer** — pre-norm blocks, causal multi-head self-attention, weight tying between the input embedding and output head, GPT-2 initialization.

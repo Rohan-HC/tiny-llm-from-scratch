@@ -1,0 +1,15 @@
+# Reports
+
+Every phase has a written report with the numbers, charts, caveats, and reproduce commands. Results JSON and PNG charts live alongside each report.
+
+| Phase | Report | Charts | Results JSON |
+|---|---|---|---|
+| 1 · From-scratch core | [phase1.md](phase1.md) | — | — |
+| 2 · Data curation | [phase2_overview.md](phase2_overview.md) · [phase2.md](phase2.md) · [10% noise](phase2_noise_ablation.md) · [50% noise](phase2_noise_ablation_50.md) | [val curve](phase2_val_curve.png) · [10% noise](phase2_noise_val_curve.png) · [50% noise](phase2_noise50_val_curve.png) | [phase2_results.json](phase2_results.json) · [noisy](phase2_noisy_results.json) · [noisy50](phase2_noisy50_results.json) |
+| 3 · Training craft | [phase3.md](phase3.md) | [scaling](phase3_scaling.png) · [LoRA](phase3_lora.png) | [scaling](phase3_scaling_results.json) · [LoRA](phase3_lora_results.json) |
+| 4 · Systems | [phase4.md](phase4.md) | [KV cache](phase4_kv_cache.png) · [quantization](phase4_quantization.png) · [speculative](phase4_speculative.png) · [Triton](phase4_triton.png) · [server](phase4_server.png) | [phase4_results.json](phase4_results.json) |
+| 5 · Evals | [phase5.md](phase5.md) | [calibration](phase5_calibration.png) · [failures](phase5_failures.png) · [seeds](phase5_seeds.png) | [phase5_results.json](phase5_results.json) |
+| 6 · Interpretability | [phase6.md](phase6.md) | [head scores](phase6_head_scores.png) · [attention](phase6_attention.png) · [patching](phase6_patching.png) · [ablation](phase6_ablation.png) | [phase6_results.json](phase6_results.json) |
+| 7 · Application layer | [phase7.md](phase7.md) | [red-team](phase7_redteam.png) · [guardrails](phase7_guardrails.png) · [budget](phase7_budget.png) | [phase7_results.json](phase7_results.json) |
+
+Regenerate any report from its results JSON, or re-run the phase's one-command pipeline (see the report's Reproduce section and the main [README](../README.md)).

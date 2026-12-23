@@ -5,7 +5,7 @@ from .model import GPT
 from .tokenizer import BPETokenizer
 from .utils import resolve_device, set_seed
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 
 __all__ = [
     "BPETokenizer",

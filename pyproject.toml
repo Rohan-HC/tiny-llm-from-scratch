@@ -4,10 +4,38 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tiny-llm"
-version = "0.1.0"
+version = "1.0.0"
 description = "A small GPT-style language model built end to end from scratch."
 readme = "README.md"
 requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Rohan HC" }]
+keywords = [
+    "llm",
+    "gpt",
+    "from-scratch",
+    "pytorch",
+    "transformer",
+    "bpe-tokenizer",
+    "lora",
+    "scaling-laws",
+    "kv-cache",
+    "quantization",
+    "speculative-decoding",
+    "triton",
+    "evals",
+    "interpretability",
+    "rag",
+    "prompt-injection",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 dependencies = [
     "torch>=2.3",
     "numpy>=1.26",
@@ -22,6 +50,11 @@ triton = [
     "triton>=3.0; sys_platform == 'linux'",
     "triton-windows>=3.0; sys_platform == 'win32'",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Rohan-HC/tiny-llm-from-scratch"
+Repository = "https://github.com/Rohan-HC/tiny-llm-from-scratch"
+Issues = "https://github.com/Rohan-HC/tiny-llm-from-scratch/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
