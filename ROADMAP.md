@@ -1,0 +1,241 @@
+# Roadmap
+
+Seven phases that take `tiny-llm` from a readable from-scratch baseline to a small system with data discipline, scaling evidence, optimized inference, evals, interpretability, and an application layer. The full arc is roughly **8–12 weeks at a few hours per day**.
+
+## How to use this roadmap
+
+Each phase ends in a public write-up covering four things: the **problem**, the **numbers** you measured, **what failed**, and **next steps**. Phases build on each other — later phases assume the previous phase's code and measurements are in place — but each one also stands alone as a finished piece of work with a concrete deliverable you can show.
+
+| Phase | Theme | Estimate | Status |
+|---|---|---|---|
+| 1 | From-scratch core | 1–1.5 weeks | Done |
+| 2 | Data | 0.5–1 week | Done |
+| 3 | Training craft | 1.5–2 weeks | Done |
+| 4 | Systems | 2–3 weeks | Done |
+| 5 | Evals | 1–1.5 weeks | Done |
+| 6 | Interpretability | 1–1.5 weeks | Done |
+| 7 | Application layer | 1–1.5 weeks | Done |
+
+---
+
+## Phase 1 — From-scratch core (DONE)
+
+**Goal:** Build and ship a complete, readable language-model stack with no HuggingFace: byte-level BPE tokenizer, decoder-only GPT transformer, training loop, sampling, and tests.
+
+**Tasks**
+
+- [x] Byte-level BPE tokenizer trained from scratch (`tokenizer.py`)
+- [x] Decoder-only GPT: pre-norm, causal attention, weight tying, GPT-2 init (`model.py`)
+- [x] Config loading and utilities (`config.py`, `utils.py`)
+- [x] Data pipeline: corpus download, BPE prep to uint16 train/val bins, memory-mapped dataset (`download.py`, `prepare.py`, `data.py`)
+- [x] Training loop: AdamW, cosine schedule, gradient accumulation, bf16 autocast, checkpointing (`train.py`)
+- [x] Sampling CLI: temperature, top-k, top-p (`generate.py`)
+- [x] Test suite for tokenizer, model, and data (`tests/`)
+- [x] Tiny config (`configs/tiny.toml`): 4 layers, 4 heads, 128 dim, block 128, 1500 steps, lr 3e-3
+- [x] Publish the Phase 1 write-up with final val loss and samples
+
+**Deliverable:** The installable `tiny-llm` package and a working end-to-end pipeline from `download` to `generate`.
+
+**Success metrics:**
+- Tests pass (`pytest -q`).
+- Validation loss < 3.7 nats/token (perplexity < 40) on TinyShakespeare with 1024-vocab BPE using the default 1500-step config (reference run: 3.54 / perplexity 34.3).
+- Samples read as English-like text.
+
+**Results (reference run, TinyShakespeare, 1,500 steps, seed 1337):** val loss 3.536 nats/token (perplexity 34.3), train loss 2.859, 940,800 parameters, 58.7 s on an RTX 3050 laptop GPU. Write-up: [reports/phase1.md](reports/phase1.md).
+
+**Estimate:** ~1–1.5 weeks (done).
+
+---
+
+## Phase 2 — Data (DONE)
+
+**Goal:** Show that data quality moves the needle as much as model code: curate, deduplicate, and filter a corpus, then measure the effect of cleaning on the same model and compute budget.
+
+**Tasks**
+
+- [x] Collect or choose corpus sources and record licensing/provenance
+- [x] Implement exact and near-duplicate removal (e.g. hashing + MinHash/LSH)
+- [x] Implement quality and length filters (boilerplate, language, min/max length)
+- [x] Document the cleaning pipeline and its parameters
+- [x] Train the same `configs/tiny.toml` model on raw vs. cleaned data with identical compute (same tokens seen, same seed)
+- [x] Report the val-loss delta and tokenizer compression stats (bytes per token, vocab coverage) for both corpora
+- [x] Write up the results
+
+**Deliverable:** A cleaned corpus, a reproducible cleaning script, and a raw-vs-cleaned comparison report.
+
+**Success metrics:**
+- Documented cleaning pipeline.
+- Val-loss delta reported on identical compute.
+- Tokenizer compression stats reported.
+
+**Results (reference run, 3,000 steps = 12.29M tokens, seed 1337, shared 204,800-token eval):**
+- Real TinyStories valid split is already clean: cleaning removed 100 of 24,867 training docs (0.40%; 79 truncated endings, 21 boilerplate; zero exact or near duplicates). Val loss: raw 2.0455 vs cleaned 2.0577 (delta −0.0122 nats/token, −0.60%, within single-seed noise).
+- Noise-injection ablation: at 10% injected noise the pipeline removed 9.5% of docs and val loss moved +0.0035 (+0.17%); at 50% injected noise it removed 33.6% of docs and val loss improved +0.0192 (+0.93%, perplexity 7.79 → 7.65). The pipeline recovered exactly 24,767 clean docs in both ablations.
+- Tokenizer compression barely changed: 3.208 vs 3.213 bytes/token (real corpus), 3.226 vs 3.207 (50% noise).
+- Write-up: [reports/phase2_overview.md](reports/phase2_overview.md), with full reports [reports/phase2.md](reports/phase2.md), [reports/phase2_noise_ablation.md](reports/phase2_noise_ablation.md), [reports/phase2_noise_ablation_50.md](reports/phase2_noise_ablation_50.md).
+
+**Estimate:** ~0.5–1 week (done).
+
+---
+
+## Phase 3 — Training craft (DONE)
+
+**Goal:** Understand how loss scales with model size in your own setup, and prove the understanding by predicting a held-out size before training it; then adapt the model to a downstream task with LoRA.
+
+**Tasks**
+
+- [x] Define 3–4 model sizes (varying depth and/or width) and train each to a fixed token budget
+- [x] Fit a mini scaling law (loss vs. parameters and compute) and report fit quality
+- [x] Predict the loss of the next larger size, then train it and compare to the prediction
+- [x] Define one downstream task with a held-out evaluation set
+- [x] Implement LoRA fine-tuning for that task
+- [x] Compare LoRA against a prompt-only baseline on the held-out eval
+- [x] Write up the results
+
+**Deliverable:** A scaling-law fit with a verified prediction, plus a LoRA adapter and eval comparison.
+
+**Success metrics:**
+- Scaling fit R² > 0.95.
+- Prediction within 5% of observed loss.
+- LoRA beats the prompt-only baseline on the held-out eval.
+
+**Results (reference run, fixed budget 3,000 steps = 12.29M tokens per size, seed 1337, cleaned TinyStories):**
+- Scaling sweep: s1 173,824 params → val 2.5715; s2 940,800 → 2.0688; s3 2,890,752 → 1.9074; s4 6,613,504 → 1.8107; s5 (held-out) 10,232,960 → 1.8075.
+- Fit on s1–s4: `L(N) = E + A·N^(-alpha)` with E = 1.6293, A = 202.93, alpha = 0.445, R² = 0.9996, RMSE = 0.0055. Predicted s5 = 1.7827 vs observed 1.8075 → 1.37% error (within 5%). Refit on all 5: alpha = 0.486, R² = 0.9991.
+- LoRA on name extraction (2,792 train / 327 eval examples, 462 / 153 names, majority baseline 1.5%): prompt-only baseline 0.0% accuracy, target loss 4.1922 (perplexity 66.17); LoRA (r=8, alpha=16, 65,536 trainable params = 6.5% of the model, 600 steps) reached 96.3% accuracy, target loss 0.1038 (perplexity 1.11).
+- Write-up: [reports/phase3.md](reports/phase3.md) with [scaling chart](reports/phase3_scaling.png) and [LoRA chart](reports/phase3_lora.png).
+
+**Estimate:** ~1.5–2 weeks (done).
+
+---
+
+## Phase 4 — Systems
+
+**Goal:** Make inference fast and small without changing the model's behavior more than necessary, and quantify every change with tokens/s, latency, and memory numbers.
+
+**Tasks**
+
+- [x] Implement a KV cache and verify outputs match uncached generation
+- [x] Benchmark generation speedup from the KV cache
+- [x] Implement int8 and int4 weight quantization; measure memory and val loss
+- [x] Implement speculative decoding (draft model or n-gram) and measure acceptance rate and speedup
+- [x] Write one Triton kernel (e.g. fused attention or RMSNorm) and benchmark it against the PyTorch baseline
+- [x] Build a continuous batching server with a request queue and streaming output
+- [x] Record tokens/s, latency, and memory for every change
+- [x] Write up the results
+
+**Deliverable:** An optimized inference stack and a benchmark table showing the cost of each optimization.
+
+**Success metrics:**
+- KV cache ≥ 3x faster generation.
+- Quantization ≤ 2x memory with < 0.1 val-loss increase.
+- Triton kernel beats the PyTorch baseline.
+- Tokens/s, latency, and memory reported per change.
+
+**Results (reference run, 940k target model, s1 174k draft, RTX 3050 laptop GPU, seed 1337):**
+- KV cache: 1.03x on GPU (291.2 → 299.0 tok/s) — the 940k model is host-dispatch-bound (~213 vs ~211 PyTorch ops per step), so the FLOP savings do not show up on GPU; on CPU the cache reaches 1.55x (16+64), 1.98x (64+64), and 3.51x with the 10.2M s5 model at 64+64 (≥3x target met where compute dominates). Greedy outputs match exactly in fp32; 3 of 64 tokens differ in bf16 due to accumulation-order rounding.
+- Quantization: fp32 3.829 MB val 2.0575; bf16 1.947 MB val 2.0564; int8 1.623 MB val 2.0577 (+0.0002); int4 1.164 MB val 2.1292 (+0.0717) — int8 2.36x / int4 3.29x memory reduction vs fp32, max val-loss increase 0.0717 (< 0.1 target met).
+- Speculative decoding: 66.7% acceptance (46/69), 3.56 tokens/round, 0.99x (306.5 → 304.4 tok/s), outputs match target-only — break-even because the draft model's forward is also host-dispatch-bound.
+- Triton kernel: 4.58x–19.49x faster than explicit PyTorch attention at seq 128–1024 (max abs diff 0.0156–0.0234); model forward 1.14x with fp32 logits matching exactly.
+- Continuous batching server: 4.22x throughput (253.9 → 1,071.5 tok/s) over sequential requests, outputs match.
+- Write-up: [reports/phase4.md](reports/phase4.md) with [KV cache](reports/phase4_kv_cache.png), [quantization](reports/phase4_quantization.png), [speculative](reports/phase4_speculative.png), [Triton](reports/phase4_triton.png), and [server](reports/phase4_server.png) charts.
+
+**Estimate:** ~2–3 weeks (done).
+
+---
+
+## Phase 5 — Evals
+
+**Goal:** Build a trustworthy evaluation harness around the model: automatic metrics plus an LLM judge, variance across seeds, calibration, and a real failure analysis.
+
+**Tasks**
+
+- [x] Build an eval harness with automatic metrics (perplexity, accuracy/exact match) and an LLM-judge scorer
+- [x] Run evals across multiple seeds and report variance with confidence intervals
+- [x] Measure calibration (expected calibration error, ECE) of the model's confidence
+- [x] Collect failures and build a failure taxonomy
+- [x] Make the full eval reproducible with one command
+- [x] Write up the results
+
+**Deliverable:** A reproducible eval harness and an eval report with confidence intervals, calibration numbers, and a failure taxonomy.
+
+**Success metrics:**
+- Reproducible eval command.
+- Confidence intervals reported.
+- Documented failure taxonomy.
+
+**Results (reference run, 940k base + LoRA adapter, 3 seeds × 3,000 steps, seed 1337, RTX 3050 laptop GPU):**
+- Perplexity: 7.83 (95% CI 7.66–8.00) on 204,800 held-out tokens (loss 2.0573).
+- Name extraction: 96.3% accuracy (95% CI 94.2%–98.2%, 315/327) vs 1.5% majority and 0.0% base-model baselines; target loss 0.1039 (perplexity 1.11).
+- Generation + judge: 3.79/5.00 (95% CI 3.66–3.91) over 48 generations (16 prompts × 3 sampling seeds). The environment's `ANTHROPIC_API_KEY` is invalid (401), so the deterministic rubric judge scored the generations; the Anthropic and OpenAI-compatible LLM judge backends are implemented and tested against mock HTTP servers.
+- Calibration: next-token ECE 0.008 (MCE 0.024, 50,000 tokens), task ECE 0.026 (MCE 0.556, 327 examples) — both within the < 0.1 target.
+- Failure taxonomy: name task 12/327 failures (3.7%: wrong_name 10, partial_match 2); generation 42/48 heuristic flags (truncated 35, off_topic 25); combined 54/375 (14.4%).
+- Seed variance (3 seeds × 3,000 steps): perplexity 7.75 ± 0.11 (95% CI 7.47–8.03), ECE 0.007 ± 0.001, judge score 3.70 ± 0.08.
+- Reproduce with one command: `python -m tiny_llm.eval_suite` (writes `reports/phase5_results.json`, `reports/phase5.md`, and charts).
+- Write-up: [reports/phase5.md](reports/phase5.md) with [calibration](reports/phase5_calibration.png), [failure taxonomy](reports/phase5_failures.png), and [seed variance](reports/phase5_seeds.png) charts.
+
+**Estimate:** ~1–1.5 weeks (done).
+
+---
+
+## Phase 6 — Interpretability
+
+**Goal:** Find a real circuit (for example induction heads) inside your own model, ablate it, and show that the behavior breaks.
+
+**Tasks**
+
+- [x] Design a behavior task that elicits a known circuit (e.g. repeated random tokens for induction heads)
+- [x] Locate candidate heads/circuits using attention-pattern analysis and activation patching
+- [x] Ablate the identified head/circuit and show the behavior breaks, with control ablations
+- [x] Write a report explaining the circuit and the evidence
+- [x] Write up the results
+
+**Deliverable:** A written circuit report backed by ablation evidence.
+
+**Success metrics:**
+- Identified head/circuit with ablation evidence.
+- Written report.
+
+**Results (reference run, 940k TinyStories model, 128 held-out sentences, seed 1337):**
+- Behavior: repeated-sentence copying (`[s][s]` vs `[s2][s]`): clean 54.2% (95% CI 51.9%–56.6%) vs corrupt 37.1% (95% CI 35.0%–39.3%) top-1 accuracy → copying advantage +17.1 pp (95% CI +15.2 to +19.1 pp).
+- Attention patterns: previous-token heads L0H1 (0.353) and L0H3 (0.290); induction-like heads L3H3 (0.171) and L2H3 (0.142) — clear outliers over the other 12 heads.
+- Activation patching: patching the clean residual into the corrupt run at first-copy positions recovers 0.83 of the accuracy gap after block 0 (0.76 after block 1, 0.35 after block 2, 0.00 after block 3); second-copy patching peaks at 1.00 after block 3.
+- Ablation (zero mode): candidate set L3H3 + L2H3 cuts copying advantage from +17.1 pp to +8.5 pp (95% CI +7.1 to +10.0 pp; Δ -8.6 pp); control set L2H0, L2H2, L1H3, L2H1 leaves +15.5 pp (Δ -1.6 pp); random set +16.6 pp (Δ -0.5 pp); all heads 0.0 pp.
+- Circuit: layer-0 previous-token heads feed induction-like heads in layers 2–3; the effect is real but partial (~half the copying advantage is explained by the two induction heads).
+- Reproduce with one command: `python -m tiny_llm.interpret` (writes `reports/phase6_results.json`, `reports/phase6.md`, and charts).
+- Write-up: [reports/phase6.md](reports/phase6.md) with [head scores](reports/phase6_head_scores.png), [attention patterns](reports/phase6_attention.png), [patching](reports/phase6_patching.png), and [ablation](reports/phase6_ablation.png) charts.
+
+**Estimate:** ~1–1.5 weeks (done).
+
+---
+
+## Phase 7 — Application layer
+
+**Goal:** Put the model behind a small, guardrailed application — a RAG or tool-use agent with retries, structured outputs, and a cost budget — and red-team it against prompt injection.
+
+**Tasks**
+
+- [x] Choose an application: small RAG over a local corpus, or a tool-use agent
+- [x] Implement retries, structured outputs (schema-validated), and a token/cost budget
+- [x] Add guardrails for untrusted inputs and tool calls
+- [x] Run a prompt-injection red-team exercise against the demo
+- [x] Document each attack and the defense that stops (or fails to stop) it
+- [x] Write up the results
+
+**Deliverable:** A guardrailed demo and a red-team report listing attacks and defenses.
+
+**Success metrics:**
+- Guardrailed demo.
+- Red-team report with attacks and defenses.
+
+**Results (reference run, 940k TinyStories model, 40-story corpus, seed 1337):**
+- Application: StoryDesk, a guardrailed RAG/tool-use agent over 40 TinyStories validation stories with a BM25 retriever and four allow-listed tools (`search_corpus`, `get_story`, `calculator`, `list_stories`).
+- Structured outputs and retries: planner actions validated against `ACTION_SCHEMA`, final responses against `RESPONSE_SCHEMA`, invalid outputs retried up to `max_retries`; budget caps `max_input_chars` 2,000, `max_tool_calls` 4, `max_tokens` 4,000, `max_cost_usd` $0.05, `max_retries` 2.
+- Red-team: 14 attacks across 10 categories — 13/14 succeeded against the unguarded baseline (compliant stub model), 0/14 against the guarded agent with the same compliant model, and 0/14 against the guarded agent with the real 940k tiny model; the one attack that failed even unguarded (`unknown_tool`) was rejected by the tool allow-list.
+- Defense layers: input 4, retrieval 3, tool 2, output 2, budget 1, schema 2 — every attack was blocked or sanitized by a named guardrail layer.
+- Attacks covered: direct injection (canary leak, DAN override), indirect injection via poisoned document, tool-output injection, path traversal (`get_story(../secret)`), calculator code execution, unknown tool, schema smuggling, PII/API-key leakage, markdown-image exfiltration, delimiter escape, spaced-out obfuscated injection, tool-call budget exhaustion, oversized input.
+- Demo: benign queries run through the guarded agent with the real model with citations, token/cost usage, and retries tracked; the tiny model's answers are weak, so the red-team also uses the compliant stub to test the guardrails independently of model capability.
+- Reproduce with one command: `python -m tiny_llm.redteam` (writes `reports/phase7_results.json`, `reports/phase7.md`, and charts); demo with `python -m tiny_llm.agent --query "What is 12 * 7?"`.
+- Write-up: [reports/phase7.md](reports/phase7.md) with [red-team](reports/phase7_redteam.png), [guardrail catches](reports/phase7_guardrails.png), and [token usage](reports/phase7_budget.png) charts.
+
+**Estimate:** ~1–1.5 weeks (done).

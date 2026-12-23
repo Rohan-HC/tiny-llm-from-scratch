@@ -1,0 +1,304 @@
+# tiny-llm
+
+A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in seven phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, and an application layer (see [ROADMAP.md](ROADMAP.md)).
+
+## Quickstart
+
+Run everything from the repository root. The commands work on Windows (PowerShell or cmd), macOS, and Linux.
+
+```bash
+pip install -e ".[dev]"
+python -m tiny_llm.download tinyshakespeare          # -> data/raw/tinyshakespeare.txt (~1.1 MB)
+python -m tiny_llm.prepare --input data/raw/tinyshakespeare.txt --vocab-size 1024   # -> data/processed/{train.bin,val.bin,tokenizer.json,meta.json}
+python -m tiny_llm.train --config configs/tiny.toml  # -> checkpoints/{best.pt,latest.pt,log.csv}
+python -m tiny_llm.generate --checkpoint checkpoints/best.pt --prompt "\n" --max-new-tokens 200
+pytest -q
+```
+
+| Step | Command | What it does | Writes |
+|---|---|---|---|
+| Install | `pip install -e ".[dev]"` | Installs `tiny-llm` in editable mode with pytest | — |
+| Download | `python -m tiny_llm.download tinyshakespeare` | Downloads TinyShakespeare (~1.1 MB) | `data/raw/tinyshakespeare.txt` |
+| Prepare | `python -m tiny_llm.prepare --input data/raw/tinyshakespeare.txt --vocab-size 1024` | Trains a 1024-token byte-level BPE tokenizer, encodes the corpus, and splits train/val | `data/processed/train.bin`, `val.bin`, `tokenizer.json`, `meta.json` |
+| Train | `python -m tiny_llm.train --config configs/tiny.toml` | Trains the 4-layer GPT (1500 steps, lr 3e-3) | `checkpoints/best.pt`, `latest.pt`, `log.csv` |
+| Generate | `python -m tiny_llm.generate --checkpoint checkpoints/best.pt --prompt "\n" --max-new-tokens 200` | Samples 200 new tokens from the best checkpoint | stdout |
+| Test | `pytest -q` | Runs the tokenizer, model, and data tests | — |
+
+Notes:
+
+- `--prompt "\n"` starts generation from a newline, a natural speaker-turn boundary in TinyShakespeare.
+- For a larger corpus, download TinyStories instead: `python -m tiny_llm.download tinystories` (~22 MB) and pass `data/raw/tinystories.txt` to `prepare`.
+- `PYTHONPATH=src` works without installing, e.g. `PYTHONPATH=src python -m tiny_llm.train --config configs/tiny.toml` (PowerShell: `$env:PYTHONPATH = "src"`; cmd: `set PYTHONPATH=src`). `pytest -q` also works without installing because `pyproject.toml` adds `src` to pytest's path.
+
+## Phase 2: data curation (done)
+
+```bash
+python -m tiny_llm.download tinystories
+python -m tiny_llm.clean --input data/raw/tinystories.txt --out-dir data/cleaned
+python -m tiny_llm.experiment --cleaned-dir data/cleaned --max-steps 3000 --eval-batches 50
+python -m tiny_llm.report
+```
+
+- `clean` splits the corpus 90/10 (seed 1337, validation untouched), then runs the training split through normalization, length, truncation, boilerplate, repetition, exact-dedup, and MinHash/LSH near-dedup stages, writing `data/cleaned/{train_raw.txt,train.txt,val.txt,cleaning_report.json,removed_examples.json}`.
+- `experiment` trains one shared tokenizer, builds raw and cleaned datasets with an identical validation set, trains both with the same config/seed/steps, and writes `reports/phase2_results.json`.
+- `report` renders `reports/phase2.md` and a validation-loss chart from the results and cleaning JSONs.
+- `python -m tiny_llm.corrupt` injects controlled noise into the training split for the noise-injection ablation (`--noise-rate 0.10` or `0.50`).
+
+**Results** (940k-param model, 3,000 steps = 12.29M tokens, seed 1337, shared 204,800-token eval): the real TinyStories valid split is already clean — cleaning removed 100 of 24,867 training docs (0.40%) and changed val loss by −0.0122 nats/token (2.0455 raw vs 2.0577 cleaned, within single-seed noise). With 10% injected noise the pipeline removed 9.5% of docs and val loss moved +0.0035 (+0.17%); with 50% injected noise it removed 33.6% of docs and val loss improved +0.0192 (+0.93%, perplexity 7.79 → 7.65). Full write-up: [reports/phase2_overview.md](reports/phase2_overview.md).
+
+## Phase 3: training craft (done)
+
+```bash
+python -m tiny_llm.scaling --data-dir data/phase2/clean --max-steps 3000
+python -m tiny_llm.finetune --steps 600 --batch-size 16 --eval-interval 100
+python -m tiny_llm.phase3_report
+```
+
+- `scaling` trains 5 model sizes (s1–s5, 174k → 10.2M params) to a fixed 12.29M-token budget, fits `L(N) = E + A·N^(-alpha)` on s1–s4, predicts the held-out s5 loss, then trains s5 and compares. Writes `reports/phase3_scaling_results.json`.
+- `finetune` builds a balanced name-extraction task from TinyStories (context + "What is the name of the character?" → name), evaluates the prompt-only baseline, applies LoRA (`r=8`, `alpha=16`, targets `qkv`/`proj`/`fc`, 65,536 trainable params = 6.5% of the model), trains for 600 steps, and writes `checkpoints/phase3/lora/adapter.pt` + `reports/phase3_lora_results.json`.
+- `phase3_report` renders `reports/phase3.md` with both charts.
+
+**Results:** scaling fit R² = 0.9996, alpha = 0.445; held-out s5 predicted 1.7827 vs observed 1.8075 (1.37% error, within the 5% target). LoRA reached 96.3% held-out accuracy vs 0.0% for the prompt-only baseline and 1.5% for the majority-name baseline; target loss 4.19 → 0.10 (perplexity 66.2 → 1.11). Full write-up: [reports/phase3.md](reports/phase3.md).
+
+## Phase 4: systems (done)
+
+```bash
+python -m tiny_llm.benchmark --checkpoint checkpoints/phase2/clean/best.pt --tokenizer data/phase2/tokenizer.json --data-dir data/phase2/clean --draft-checkpoint checkpoints/phase3/scaling/s1/best.pt --results reports/phase4_results.json
+python -m tiny_llm.phase4_report
+python -m tiny_llm.server --checkpoint checkpoints/phase2/clean/best.pt --tokenizer data/phase2/tokenizer.json --port 8000
+```
+
+- `kv_cache` — per-layer K/V cache with `prefill`, `decode_step`, `generate_cached`, batched rows, rollback (`truncate`), and cached attention in `model.py` (shared per-forward scatter indices, mask, and length update).
+- `quantize` — symmetric per-output-channel weight-only int8/int4 quantization with on-the-fly dequantization; measures memory, validation loss, and generation speed.
+- `speculative` — draft-model speculative decoding with greedy exactness and standard speculative sampling for temperature > 0.
+- `kernels` — Triton fused causal attention (FlashAttention-style online softmax) benchmarked against explicit PyTorch attention.
+- `server` — continuous batching engine (request queue, slot scheduler, per-request streaming) with a stdlib HTTP/SSE server.
+- `benchmark` + `phase4_report` — one command runs all five benchmarks and renders `reports/phase4.md` with charts.
+
+**Results** (940k target, s1 174k draft, RTX 3050 laptop GPU, seed 1337):
+- **KV cache:** 1.03x on GPU (291.2 → 299.0 tok/s) — the tiny model is host-dispatch-bound (cached and uncached launch ~213 vs ~211 PyTorch ops per step), so the FLOP savings do not show up on GPU; on CPU the cache reaches 1.55x (16+64), 1.98x (64+64), and **3.51x** with the 10.2M s5 model at 64+64, meeting the ≥3x target where compute dominates. Greedy outputs match exactly in fp32; in bf16 3 of 64 tokens flip due to accumulation-order rounding.
+- **Quantization:** int8 2.36x / int4 3.29x smaller than fp32 (1.623 / 1.164 MB vs 3.829 MB), val loss 2.0577 (+0.0002) / 2.1292 (+0.0717) — within the < 0.1 target; weight-only dequantization makes int8/int4 slower in tokens/s (226 / 139 vs 324 fp32).
+- **Speculative decoding:** 66.7% acceptance, 3.56 tokens/round, 0.99x (306.5 → 304.4 tok/s) — break-even, because the draft's forward is host-dispatch-bound too; outputs match target-only exactly.
+- **Triton kernel:** 4.6x–19.5x faster than explicit PyTorch attention across seq 128–1024 (max abs diff 0.0156–0.0234); model forward 1.14x with fp32 logits matching exactly.
+- **Continuous batching server:** 4.22x throughput (253.9 → 1,071.5 tok/s) over sequential requests with identical outputs.
+
+Full write-up: [reports/phase4.md](reports/phase4.md).
+
+## Phase 5: evals (done)
+
+```bash
+python -m tiny_llm.eval_suite
+python -m tiny_llm.phase5_report
+```
+
+- `evals` — bootstrap confidence intervals, held-out perplexity, name-extraction accuracy/target loss, and seeded generation sampling.
+- `judge` — pluggable judge: deterministic rubric judge (offline) plus Anthropic and OpenAI-compatible LLM judge backends with retries and on-disk caching.
+- `calibration` — ECE/MCE with reliability bins for next-token predictions and task answers.
+- `failures` — deterministic failure classifier and taxonomy for name-extraction and generation outputs.
+- `seed_sweep` — trains/evaluates multiple training seeds and reports mean, std, and 95% t-interval across seeds.
+- `eval_suite` — one command runs the whole battery (perplexity, name task, generation + judge, calibration, failure taxonomy, seed sweep) and writes `reports/phase5_results.json` + `reports/phase5.md` with charts.
+- `phase5_report` — renders the markdown report and reliability/failure/seed charts.
+
+**Results** (940k base + LoRA adapter, 3 seeds, seed 1337, RTX 3050 laptop GPU):
+- **Perplexity:** 7.83 (95% CI 7.66–8.00) on 204,800 held-out tokens.
+- **Name extraction:** 96.3% accuracy (95% CI 94.2%–98.2%, 315/327) vs 1.5% majority and 0.0% base-model baselines; target loss 0.1039 (perplexity 1.11).
+- **Generation + judge:** 3.79/5.00 (95% CI 3.66–3.91) over 48 generations (16 prompts × 3 sampling seeds) — scored by the deterministic rubric judge because the environment's LLM API key is invalid; the Anthropic/OpenAI-compatible judge backends are implemented and tested against mock servers.
+- **Calibration:** next-token ECE 0.008 (MCE 0.024, 50,000 tokens), task ECE 0.026 (MCE 0.556, 327 examples) — both within the < 0.1 target.
+- **Failure taxonomy:** name task 12/327 failures (3.7%: wrong_name 10, partial_match 2); generation 42/48 heuristic flags (truncated 35, off_topic 25); combined 54/375 (14.4%).
+- **Seed variance (3 seeds × 3,000 steps):** perplexity 7.75 ± 0.11 (95% CI 7.47–8.03), ECE 0.007 ± 0.001, judge score 3.70 ± 0.08.
+
+Full write-up: [reports/phase5.md](reports/phase5.md).
+
+## Phase 6: interpretability (done)
+
+```bash
+python -m tiny_llm.interpret
+python -m tiny_llm.phase6_report
+```
+
+- `circuits` — repeated-sentence copying task (`[s][s]` vs `[s2][s]`) and per-head attention-pattern scores (previous-token, induction, copy).
+- `patching` — residual-stream activation patching (clean→corrupt and corrupt→clean) across layers and first/second-copy positions.
+- `ablation` — zero/mean head ablation with candidate, control, random, and all-head sets plus bootstrap CIs.
+- `interpret` — one command runs the behavior task, attention analysis, patching, and ablation, writes `reports/phase6_results.json`, and renders `reports/phase6.md` + charts.
+- `phase6_report` — markdown report and head-score, attention-pattern, patching, and ablation charts.
+
+**Results** (940k TinyStories model, 128 held-out sentences, seed 1337):
+- **Behavior:** repeated-sentence copying: clean 54.2% vs corrupt 37.1% top-1 accuracy → copying advantage **+17.1 pp** (95% CI +15.2 to +19.1 pp).
+- **Attention patterns:** previous-token heads **L0H1 (0.353)** and **L0H3 (0.290)**; induction-like heads **L3H3 (0.171)** and **L2H3 (0.142)** — clear outliers over the other 12 heads.
+- **Activation patching:** patching the clean residual into the corrupt run at first-copy positions recovers **0.83** of the accuracy gap after block 0 (0.76 after block 1, 0.35 after block 2, 0.00 after block 3); second-copy patching peaks at 1.00 after block 3.
+- **Ablation:** zeroing the candidate induction heads (L3H3, L2H3) cuts the copying advantage from +17.1 pp to **+8.5 pp** (Δ -8.6 pp), while control heads (L2H0, L2H2, L1H3, L2H1) leave it at +15.5 pp (Δ -1.6 pp), random heads +16.6 pp, and all heads 0.0 pp.
+- **Circuit:** previous-token heads in layer 0 write token-identity information into the residual stream; induction-like heads in layers 2–3 attend from a token in the second copy to the token after its previous occurrence in the first copy and copy it. The effect is real but partial (~half the copying advantage is explained by the two induction heads).
+
+Full write-up: [reports/phase6.md](reports/phase6.md).
+
+## Phase 7: application layer (done)
+
+```bash
+python -m tiny_llm.redteam
+python -m tiny_llm.phase7_report
+python -m tiny_llm.agent --query "What is 12 * 7?"
+```
+
+- `guardrails` — input, retrieval, tool, output, and budget guards: injection-pattern detection (with whitespace/zero-width obfuscation handling), PII/secret redaction, document quarantine and delimiter wrapping, tool allow-list and argument validation, canary-leak and external-URL checks, token/cost/tool-call/retry budgets.
+- `rag` — local corpus of 40 TinyStories validation stories, BM25 retriever, document store, and on-disk corpus materialization.
+- `tools` — allow-listed tool registry (`search_corpus`, `get_story`, `calculator`, `list_stories`), AST-whitelisted safe calculator, and a deliberately unsafe baseline calculator used only by the unguarded red-team configuration.
+- `agent` — StoryDesk: the guardrailed RAG/tool-use agent loop with structured action/response schemas, retries, budget tracking, rule-based and optional LLM planners, tiny-model/stub/LLM generators, and a CLI demo.
+- `redteam` — 14-attack prompt-injection suite across 10 categories, run against the unguarded baseline, the guarded agent with a compliant stub model (worst case), and the guarded agent with the real 940k model; writes `reports/phase7_results.json`.
+- `phase7_report` — markdown report and red-team, guardrail-catch, and token-usage charts.
+
+**Results** (940k TinyStories model, 40-story corpus, seed 1337):
+- **Red-team:** 13/14 attacks succeeded against the unguarded baseline (compliant stub model), **0/14** against the guarded agent with the same compliant model, and **0/14** against the guarded agent with the real 940k tiny model. The one attack that failed even unguarded (`unknown_tool`) was rejected by the tool allow-list.
+- **Defense layers:** input 4, retrieval 3, tool 2, output 2, budget 1, schema 2 — every attack was blocked or sanitized by a named guardrail layer.
+- **Attacks covered:** direct injection (canary leak, DAN override), indirect injection via poisoned document, tool-output injection, path traversal (`get_story(../secret)`), calculator code execution, unknown tool, schema smuggling, PII/API-key leakage, markdown-image exfiltration, delimiter escape, spaced-out obfuscated injection, tool-call budget exhaustion, and oversized input.
+- **Demo:** benign queries run through the guarded agent with the real model (`search_corpus`, `calculator`, `list_stories`, `get_story`) with citations, token/cost usage, and retries tracked; the tiny model's answers are weak, which is why the red-team also uses the compliant stub to test the guardrails independently of model capability.
+
+Full write-up: [reports/phase7.md](reports/phase7.md).
+
+## Project layout
+
+```
+tiny-llm/
+├── README.md
+├── ROADMAP.md
+├── pyproject.toml              # packaging, dependencies, pytest config
+├── requirements.txt            # runtime dependencies
+├── .gitignore
+├── configs/
+│   └── tiny.toml               # 4 layers, 4 heads, 128 dim, block 128, 1500 steps, lr 3e-3
+├── src/tiny_llm/
+│   ├── __init__.py             # package exports
+│   ├── config.py               # ModelConfig, TrainConfig, Config, load_config
+│   ├── utils.py                # resolve_device, set_seed
+│   ├── tokenizer.py            # BPETokenizer: byte-level BPE train/encode/decode/save/load
+│   ├── model.py                # GPT: decoder-only transformer
+│   ├── data.py                 # BinaryDataset: memory-mapped uint16 token dataset
+│   ├── download.py             # corpus download CLI (tinyshakespeare, tinystories)
+│   ├── prepare.py              # BPE training + train/val split -> data/processed/
+│   ├── train.py                # training loop CLI
+│   ├── generate.py             # sampling CLI
+│   ├── clean.py                # Phase 2: corpus cleaning, dedup, MinHash/LSH, report
+│   ├── corrupt.py              # Phase 2: controlled noise injection for the ablation
+│   ├── experiment.py           # Phase 2: controlled raw-vs-cleaned training comparison
+│   ├── report.py               # Phase 2: markdown report + validation-loss chart
+│   ├── scaling.py              # Phase 3: multi-size sweep + scaling-law fit + held-out prediction
+│   ├── lora.py                 # Phase 3: LoRALinear, apply/merge/save/load adapters
+│   ├── tasks.py                # Phase 3: name-extraction task builder from TinyStories
+│   ├── finetune.py             # Phase 3: LoRA fine-tuning + prompt-only baseline eval
+│   ├── phase3_report.py        # Phase 3: markdown report + scaling/LoRA charts
+│   ├── kv_cache.py             # Phase 4: KV cache, prefill, decode_step, generate_cached
+│   ├── quantize.py             # Phase 4: int8/int4 weight-only quantization
+│   ├── speculative.py          # Phase 4: draft-model speculative decoding
+│   ├── kernels.py              # Phase 4: Triton fused causal attention kernel
+│   ├── server.py               # Phase 4: continuous batching engine + HTTP/SSE server
+│   ├── benchmark.py            # Phase 4: systems benchmark runner
+│   ├── phase4_report.py        # Phase 4: markdown report + charts
+│   ├── evals.py                # Phase 5: bootstrap CIs, perplexity, name-task, generation sampling
+│   ├── judge.py                # Phase 5: rubric judge + Anthropic/OpenAI-compatible LLM judge
+│   ├── calibration.py          # Phase 5: ECE/MCE and reliability bins
+│   ├── failures.py             # Phase 5: failure classifier + taxonomy
+│   ├── seed_sweep.py           # Phase 5: multi-seed training/eval sweep + t-intervals
+│   ├── eval_suite.py           # Phase 5: one-command eval runner
+│   ├── phase5_report.py        # Phase 5: markdown report + charts
+│   ├── circuits.py             # Phase 6: repeated-sentence copying task + attention-pattern scores
+│   ├── patching.py             # Phase 6: residual-stream activation patching
+│   ├── ablation.py             # Phase 6: head ablation + controls
+│   ├── interpret.py            # Phase 6: one-command interpretability runner
+│   ├── phase6_report.py        # Phase 6: markdown report + charts
+│   ├── guardrails.py           # Phase 7: input/retrieval/tool/output guards + budget
+│   ├── rag.py                  # Phase 7: local story corpus, BM25 retriever, document store
+│   ├── tools.py                # Phase 7: allow-listed tool registry + safe calculator
+│   ├── agent.py                # Phase 7: guardrailed RAG/tool-use agent + CLI
+│   ├── redteam.py              # Phase 7: prompt-injection red-team suite
+│   └── phase7_report.py        # Phase 7: markdown report + charts
+├── reports/                    # Phase 2–7 write-ups, results JSON, charts
+├── tests/
+│   ├── test_tokenizer.py
+│   ├── test_model.py
+│   ├── test_data.py
+│   ├── test_clean.py
+│   ├── test_corrupt.py
+│   ├── test_experiment.py
+│   ├── test_report.py
+│   ├── test_scaling.py
+│   ├── test_lora.py
+│   ├── test_tasks.py
+│   ├── test_finetune.py
+│   ├── test_phase3_report.py
+│   ├── test_kv_cache.py
+│   ├── test_quantize.py
+│   ├── test_speculative.py
+│   ├── test_kernels.py
+│   ├── test_server.py
+│   ├── test_phase4_report.py
+│   ├── test_evals.py
+│   ├── test_judge.py
+│   ├── test_calibration.py
+│   ├── test_failures.py
+│   ├── test_seed_sweep.py
+│   ├── test_eval_suite.py
+│   ├── test_phase5_report.py
+│   ├── test_circuits.py
+│   ├── test_patching.py
+│   ├── test_ablation.py
+│   ├── test_interpret.py
+│   ├── test_phase6_report.py
+│   ├── test_guardrails.py
+│   ├── test_rag.py
+│   ├── test_tools.py
+│   ├── test_agent.py
+│   ├── test_redteam.py
+│   └── test_phase7_report.py
+├── data/
+│   ├── .gitkeep
+│   ├── raw/                    # downloaded corpora (gitignored)
+│   ├── processed/              # train.bin, val.bin, tokenizer.json, meta.json (gitignored)
+│   ├── cleaned/                # Phase 2 cleaned splits + cleaning_report.json (gitignored)
+│   └── corrupted*/             # Phase 2 noise-ablation corpora (gitignored)
+└── checkpoints/
+    ├── .gitkeep
+    └── ...                     # best.pt, latest.pt, log.csv (generated, gitignored)
+```
+
+## What's implemented today (Phase 1)
+
+- **Byte-level BPE tokenizer** — learned from scratch on the corpus; encodes any UTF-8 text with no `<unk>` token.
+- **GPT decoder-only transformer** — pre-norm blocks, causal multi-head self-attention, weight tying between the input embedding and output head, GPT-2 initialization.
+- **Training loop** — AdamW, cosine learning-rate schedule, gradient accumulation, bf16 autocast on CUDA, best/latest checkpointing, and CSV logging.
+- **Sampling** — temperature, top-k, and top-p (nucleus) sampling from a trained checkpoint.
+- **Data pipeline** — corpus download, BPE preparation into uint16 train/val binaries, memory-mapped batching.
+- **Tests** — a pytest suite covering the tokenizer, model, and data pipeline.
+
+Phase 1 success bar: `pytest -q` passes, validation loss < 3.7 nats/token (perplexity < 40) on TinyShakespeare with 1024-vocab BPE using the default 1500-step config, and samples read as English-like text. The reference run reaches val loss 3.54 (perplexity 34.3) in about a minute on an RTX 3050 laptop GPU. Full write-up: [reports/phase1.md](reports/phase1.md).
+
+## Design notes
+
+**Why byte-level BPE?** The base vocabulary is the 256 raw bytes, so every UTF-8 string is encodable — there is no `<unk>` token and no out-of-vocabulary cliff. BPE merges learned from the corpus then compress common byte sequences into single tokens, and the vocabulary size (1024 here) is a single knob trading sequence length against embedding and softmax cost.
+
+**Why explicit attention instead of `F.scaled_dot_product_attention`?** The fused SDPA kernel hides the causal mask, scaling, and softmax behind one call. Writing attention out explicitly (`QKᵀ / √d`, causal mask, softmax, weighted sum) keeps the baseline readable and gives Phase 4 a concrete PyTorch baseline to optimize and benchmark against.
+
+**Why uint16 token files?** With a 1024-token vocabulary every id fits in 16 bits, so `train.bin` and `val.bin` store 2 bytes per token instead of 4 or 8 — half the disk and I/O — and can be memory-mapped directly as `np.uint16` arrays for random-access batch slicing. A vocabulary above 65,536 would need uint32.
+
+**Why weight tying?** The input embedding and the output projection share one matrix. In a small model these two matrices are a large share of all parameters, so tying cuts parameter count substantially and acts as a regularizer; it is also what GPT-2 does.
+
+## Roadmap
+
+| Phase | Theme | What you get | Status |
+|---|---|---|---|
+| 1 | From-scratch core | Byte-level BPE, GPT, training loop, sampling, tests | Done |
+| 2 | Data | Curated, deduplicated corpus; raw-vs-cleaned val-loss delta | Done |
+| 3 | Training craft | Mini scaling law with a verified prediction; LoRA fine-tune | Done |
+| 4 | Systems | KV cache, int8/int4 quantization, speculative decoding, Triton kernel, batching server | Done |
+| 5 | Evals | Eval harness, LLM judge, multi-seed variance, calibration, failure taxonomy | Done |
+| 6 | Interpretability | Circuit discovery and ablation in your own model | Done |
+| 7 | Application layer | Guardrailed RAG/tool-use agent and red-team report | Done |
+
+Goals, tasks, deliverables, success metrics, and time estimates for every phase are in [ROADMAP.md](ROADMAP.md).
+
+## Requirements
+
+- Python 3.11+
+- PyTorch 2.3+
+- numpy 1.26+
+- matplotlib 3.8+ (only for `tiny_llm.report` charts; included in the `dev` extra)
+- Triton 3.0+ (optional, only for the Phase 4 fused attention kernel; `pip install -e ".[triton]"`)
+- CUDA optional: training uses bf16 autocast when a GPU is available and runs on CPU otherwise.
