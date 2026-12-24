@@ -1,6 +1,6 @@
 # Roadmap
 
-Eight phases that take `tiny-llm` from a readable from-scratch baseline to a small production-style AI system with data discipline, scaling evidence, optimized inference, evals, interpretability, an application layer, and production AI engineering. The full arc is roughly **10–14 weeks at a few hours per day**.
+Nine phases that take `tiny-llm` from a readable from-scratch baseline to a small production-style AI system with data discipline, scaling evidence, optimized inference, evals, interpretability, an application layer, production AI engineering, and advanced LLM engineering. The full arc is roughly **12–18 weeks at a few hours per day**.
 
 ## How to use this roadmap
 
@@ -16,6 +16,7 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 | 6 | Interpretability | 1–1.5 weeks | Done |
 | 7 | Application layer | 1–1.5 weeks | Done |
 | 8 | Production AI engineering | 2–3 weeks | Done |
+| 9 | Advanced LLM engineering | 3–4 weeks | Done |
 
 ---
 
@@ -278,3 +279,44 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 - Write-up: [reports/phase8.md](reports/phase8.md) with [serving](reports/phase8_serving.png), [judge/golden](reports/phase8_judge.png), [RAG](reports/phase8_rag.png), [agents](reports/phase8_agents.png), and [gateway](reports/phase8_gateway.png) charts.
 
 **Estimate:** ~2–3 weeks (done).
+
+---
+
+## Phase 9 — Advanced LLM engineering
+
+**Goal:** Close the remaining gaps between a portfolio model and a production AI engineer's toolkit: RoPE and long-context evaluation, KV-cache quantization/offload, multi-LoRA serving, advanced weight quantization, QLoRA and alignment (DPO/GRPO), reasoning/test-time compute, distillation, MoE, multimodal, PDF RAG with paraphrased QA and citation verification, semantic memory and context engineering, prompt versioning, grammar-constrained decoding, a sandboxed coding agent, OpenTelemetry + replay, a real-model gateway, a vLLM comparison, and deployment extras.
+
+**Tasks**
+
+- [x] RoPE + sliding-window attention in the core model, long-context/lost-in-the-middle eval (`rope.py`, `long_context.py`)
+- [x] Attention backends, CUDA graphs, roofline analysis (`attention_backends.py`, `cuda_graphs.py`, `roofline.py`)
+- [x] KV-cache int8/int4 quantization, LRU eviction/CPU offload, multi-LoRA serving (`kv_quant.py`, `kv_offload.py`, `multi_lora.py`)
+- [x] AWQ-like/GPTQ-like int4 + FP8, NF4 QLoRA, full fine-tuning + forgetting, DPO, GRPO (`quant_advanced.py`, `qlora.py`, `post_training.py`)
+- [x] Reasoning/test-time compute, distillation, MoE, toy VLM + speech (`reasoning.py`, `distill.py`, `moe.py`, `multimodal.py`)
+- [x] PDF parsing, chunking, metadata filtering, paraphrased QA, RAG-vs-fine-tuning, citation verification + abstention (`rag_advanced.py`, `citation.py`)
+- [x] Semantic memory + summaries, context engineering, prompt registry, grammar-constrained decoding, coding agent (`memory_v2.py`, `context_engineering.py`, `prompt_registry.py`, `grammar_decoding.py`, `coding_agent.py`)
+- [x] OpenTelemetry + replay, real-model gateway, vLLM comparison, deployment extras (`otel_tracing.py`, `gateway_real.py`, `vllm_compare.py`, `deployment.py`, `deploy/`)
+- [x] One-command report with charts (`phase9_report.py`)
+- [x] Write up the results
+
+**Deliverable:** A Phase 9 stack of 27 modules, 27 test files, 26 results JSONs, 6 charts, and deploy manifests with a reproducible report.
+
+**Success metrics:**
+- RoPE/sliding-window verified with the learned path bit-identical.
+- KV-cache quantization and offload measured for memory, loss, and output match.
+- Quantization/post-training methods compared against fp32/LoRA/SFT baselines.
+- RAG, citation, memory, context, grammar, coding-agent, OTel, gateway, vLLM, and deployment metrics reported with honest caveats.
+
+**Results (reference run, RTX 3050 laptop GPU, seed 1337):**
+- Serving: RoPE/sliding-window 9/9 checks, learned path bit-identical; long-context RoPE 0.625 vs learned 0.697 at 224 tokens, and at 256 tokens RoPE 0.616 vs learned 0.425; SDPA mem_efficient 8.66× faster than explicit at seq 1,024 (max abs diff 1.61e-03); CUDA graphs 25.86× at batch 4 (385.7 → 9,975.4 tok/s), outputs match; roofline decode memory-bound (AI 0.49 vs ridge 40.2 fp32 / 321.4 fp16-tensor), prefill fp32 compute-bound at 128/512, fp16 tensor memory-bound at 128 and compute-bound at 512.
+- KV cache & LoRA: int8 KV 3.56× / int4 6.40× smaller (val loss 2.0568 → 2.0569 / 2.0674; greedy match 100% / 12.5%; decode 80.4 → 54.3 / 31.6 tok/s); LRU offload 12 vs 32 GPU blocks (2.67× smaller), 16 evictions / 8 reloads, exact outputs, 213.6 → 162.5 tok/s (0.76×); multi-LoRA 4 adapters 32/32 exact matches, 3.35× less memory, 1.06 ms/switch (0.72% overhead).
+- Quantization & post-training: AWQ int4 val loss 2.1015 (+0.0440) at 3.01× memory; GPTQ int4 2.0814 (+0.0239) at 3.05×; FP8 per-tensor 2.0668 (+0.0093) at 2.39×; QLoRA 96.3% vs LoRA 96.3% (target loss 0.1016 vs 0.1038; base memory 1.16 MB vs 3.83 MB, 3.31×); full FT 95.4% name accuracy with forgetting delta +1.9126 vs LoRA 93.6% / +0.2917; DPO 94.5% vs SFT 93.6% (win rate 96.6%); GRPO 88.7% → 87.8%.
+- Reasoning, distillation, MoE, multimodal: ARC-Easy 40 questions — direct 67.5%, CoT 20.0%, self-consistency 25.0%, verifier 27.5%, thinking budget 32/128/256 = 27.5%/20.0%/50.0%; distillation from Qwen2.5-0.5B-Instruct on 1,500 synthetic stories: student val loss 4.6119 (ppl 100.68) vs real-data 2.3365 (ppl 10.35); MoE (943,360 active / 1,470,720 total params) val loss 2.8184 vs dense active-matched 2.8962 and total-matched 2.9184, 73,221 tok/s; toy VLM 98.3% on 120 held-out synthetic images (96.7% shape, 100.0% color), speech WER 0.00.
+- RAG & citation: 20 PDFs / 50 chunks, parse fidelity 1.000; paraphrased retrieval best dense recall@3 0.700 (phrase BM25 1.000); RAG extractive 0.40 vs closed-book LoRA 0.00 (base 0.00); citation verification supported 1.000 of 40 grounded answers, flagged 0.975 of wrong citations / 1.000 of fabricated claims; abstention (combined_score ≥ 0.30) covers 0.740 of 50 questions at 0.622 accuracy with 0.000 false-answer rate on 10 unanswerable questions.
+- Agents & context: memory hard recall@3 keyword 0.0% vs semantic 100.0% vs semantic+summary 100.0%; Phase 8 demo recall 50.0% → 75.0%; dynamic retrieval saves 41.2% tokens vs trimming-only at F1 1.00 (trimming 0.52), compaction saves 26.1%; prompt registry 3 prompts / 4 versions with rollback/persistence, golden set 18/18; grammar-constrained decoding 100.0% valid JSON / 100.0% schema-valid vs 0.0% unconstrained, regex 100.0%, +16% per-token overhead; coding agent 2/2 toy tasks in 2 edit iterations, sandbox network/env/timeout/path-traversal checks pass.
+- Ops: OpenTelemetry 43 spans across 41 traces, replay verified 43/43 with 0 errors; real-model gateway 40 requests, cache hit rate 35.3%, 20 rate-limited, 4 over budget, 2 fallbacks, router accuracy 100%, p95 595.0 ms; vLLM 65.0 tok/s vs transformers 78.5 tok/s (0.83×), TTFT p50 111.8 vs 31.0 ms (WSL/eager/small-model overhead); 1,000-stream load test 5,989 streams/s (p95 21.6 ms, p99 40.4 ms); cold start 35 ms; failover success 100% (91 failovers); 8 deploy manifests validated, not applied (Docker daemon unavailable).
+- Caveats: shared 4 GB GPU contention affects timings; FlashAttention kernel unavailable on this GPU; vLLM ran in WSL with enforce_eager=True and is slower on the 0.5B model; multimodal uses synthetic images and a single speech demo; coding-agent tasks are toy; deploy manifests are not applied; distillation is sequence-level KD only (different tokenizers); quantization speedups do not show at 940k params because dequantization dominates; RAG/citation eval sets are small; OTel OTLP export is configured but only JSONL was exercised.
+- Reproduce: `python -m tiny_llm.rope`, `long_context`, `attention_backends`, `cuda_graphs`, `roofline`, `kv_quant`, `kv_offload`, `multi_lora`, `quant_advanced`, `qlora`, `post_training`, `reasoning`, `distill`, `moe`, `multimodal`, `rag_advanced`, `citation`, `memory_v2`, `context_engineering`, `prompt_registry`, `grammar_decoding`, `coding_agent`, `otel_tracing`, `gateway_real`, `vllm_compare`, `deployment`, `phase9_report`.
+- Write-up: [reports/phase9.md](reports/phase9.md) with [serving](reports/phase9_serving.png), [quantization](reports/phase9_quant.png), [reasoning](reports/phase9_reasoning.png), [RAG](reports/phase9_rag.png), [agents](reports/phase9_agents.png), and [ops](reports/phase9_ops.png) charts.
+
+**Estimate:** ~3–4 weeks (done).

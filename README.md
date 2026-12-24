@@ -3,9 +3,9 @@
 [![CI](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Tests: 1,572 passing](https://img.shields.io/badge/tests-1%2C572%20passing-brightgreen)
+![Tests: 2,108 passing](https://img.shields.io/badge/tests-2%2C108%20passing-brightgreen)
 
-A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in eight phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, an application layer, and production AI engineering (see [ROADMAP.md](ROADMAP.md)).
+A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in nine phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, an application layer, production AI engineering, and advanced LLM engineering (see [ROADMAP.md](ROADMAP.md)).
 
 ## Results at a glance
 
@@ -21,6 +21,7 @@ All numbers are from the reference runs in `reports/` (940,800-parameter GPT unl
 | 6 · Interpretability | Circuit discovery, patching, ablation | Copying advantage +17.1 pp; candidate ablation Δ −8.6 pp vs control Δ −1.6 pp; patching recovery 0.83 | [phase6.md](reports/phase6.md) |
 | 7 · Application | Guardrailed RAG/tool agent + red-team | 14 attacks: 13/14 unguarded → 0/14 guarded (stub and real model) | [phase7.md](reports/phase7.md) |
 | 8 · Production | Paged KV, local judge, golden set, RAG v2, MCP/memory/multi-agent, gateway | Paged KV 3.58× (523.1 tok/s), golden set 18/18, RAG faithfulness 1.00, gateway p95 2.4 ms | [phase8.md](reports/phase8.md) |
+| 9 · Advanced | RoPE/long context, KV quant/offload, multi-LoRA, AWQ/GPTQ/FP8, QLoRA, DPO/GRPO, reasoning, distillation, MoE, VLM, RAG v3, citation, memory v2, grammar decoding, coding agent, OTel, vLLM | CUDA graphs 25.86×, SDPA 8.66×, KV int8 3.56×, GPTQ +0.024, QLoRA 96.3%, DPO 94.5%, vLLM 0.83× vs transformers, 1,000-stream 5,989/s | [phase9.md](reports/phase9.md) |
 
 ## Quickstart
 
@@ -204,6 +205,59 @@ python -m tiny_llm.phase8_report
 
 Full write-up: [reports/phase8.md](reports/phase8.md).
 
+## Phase 9: advanced LLM engineering (done)
+
+```bash
+python -m tiny_llm.rope
+python -m tiny_llm.long_context
+python -m tiny_llm.attention_backends
+python -m tiny_llm.cuda_graphs
+python -m tiny_llm.roofline
+python -m tiny_llm.kv_quant
+python -m tiny_llm.kv_offload
+python -m tiny_llm.multi_lora
+python -m tiny_llm.quant_advanced
+python -m tiny_llm.qlora
+python -m tiny_llm.post_training
+python -m tiny_llm.reasoning
+python -m tiny_llm.distill
+python -m tiny_llm.moe
+python -m tiny_llm.multimodal
+python -m tiny_llm.rag_advanced
+python -m tiny_llm.citation
+python -m tiny_llm.memory_v2
+python -m tiny_llm.context_engineering
+python -m tiny_llm.prompt_registry
+python -m tiny_llm.grammar_decoding
+python -m tiny_llm.coding_agent
+python -m tiny_llm.otel_tracing
+python -m tiny_llm.gateway_real
+python -m tiny_llm.vllm_compare
+python -m tiny_llm.deployment
+python -m tiny_llm.phase9_report
+```
+
+- `rope` + `long_context` — RoPE and sliding-window attention in the core GPT (learned path bit-identical), needle-in-a-haystack / lost-in-the-middle depth eval, RoPE vs learned at 224 and 256 tokens.
+- `attention_backends` + `cuda_graphs` + `roofline` — explicit vs SDPA backends, CUDA-graph decode capture, analytical FLOPs/bytes roofline.
+- `kv_quant` + `kv_offload` + `multi_lora` — int8/int4 KV cache, LRU CPU offload/eviction on the paged cache, multi-adapter LoRA serving.
+- `quant_advanced` + `qlora` + `post_training` — AWQ-like/GPTQ-like int4 and FP8, NF4 QLoRA, full fine-tuning with catastrophic-forgetting eval, DPO, GRPO.
+- `reasoning` + `distill` + `moe` + `multimodal` — test-time compute on ARC-Easy with Qwen2.5-0.5B, teacher→student distillation, tiny MoE, toy VLM + speech demo.
+- `rag_advanced` + `citation` — PDF parsing, chunking with overlap, metadata filtering, paraphrased QA, RAG-vs-fine-tuning, citation entailment and abstention tuning.
+- `memory_v2` + `context_engineering` + `prompt_registry` + `grammar_decoding` + `coding_agent` — semantic memory + summaries, context compaction/dynamic retrieval, versioned prompts, JSON-schema logits masking, sandboxed coding agent.
+- `otel_tracing` + `gateway_real` + `vllm_compare` + `deployment` — OpenTelemetry spans + JSONL replay, real-model gateway, vLLM vs transformers in WSL2, 1,000-stream load test, cold start, failover, deploy manifests.
+- `phase9_report` — one command renders `reports/phase9.md` and six charts from the 26 results JSONs.
+
+**Results** (RTX 3050 laptop GPU, seed 1337):
+- **Serving:** RoPE/sliding-window 9/9 checks, learned path bit-identical; long-context RoPE 0.625 vs learned 0.697 at 224 tokens, and at 256 tokens RoPE 0.616 vs learned 0.425; SDPA mem_efficient 8.66× faster than explicit at seq 1,024; CUDA graphs 25.86× at batch 4 (385.7 → 9,975.4 tok/s), outputs match; roofline decode memory-bound (AI 0.49 vs ridge 40.2 fp32 / 321.4 fp16-tensor).
+- **KV cache & LoRA:** int8 KV 3.56× / int4 6.40× smaller (val loss 2.0568 → 2.0569 / 2.0674; greedy match 100% / 12.5%); LRU offload 12 vs 32 GPU blocks (2.67× smaller), exact outputs, 0.76× throughput; multi-LoRA 4 adapters 32/32 exact matches, 3.35× less memory, 1.06 ms/switch.
+- **Quantization & post-training:** AWQ int4 +0.0440 val loss at 3.01× memory, GPTQ int4 +0.0239 at 3.05×, FP8 per-tensor +0.0093 at 2.39×; QLoRA 96.3% vs LoRA 96.3% (base memory 3.31× smaller); full FT 95.4% with forgetting +1.9126 vs LoRA 93.6% / +0.2917; DPO 94.5% vs SFT 93.6% (win rate 96.6%); GRPO 88.7% → 87.8%.
+- **Reasoning, distillation, MoE, multimodal:** ARC-Easy 40 questions — direct 67.5%, CoT 20.0%, self-consistency 25.0%, verifier 27.5% (test-time compute did not beat direct for the 0.5B model); distillation on 1,500 synthetic stories val loss 4.6119 vs real 2.3365; MoE val loss 2.8184 vs dense 2.8962/2.9184; toy VLM 98.3% on 120 held-out synthetic images, speech WER 0.00.
+- **RAG & citation:** 20 PDFs / 50 chunks, parse fidelity 1.000; paraphrased retrieval best dense recall@3 0.700 (phrase BM25 1.000); RAG extractive 0.40 vs closed-book LoRA 0.00; citation verification 1.000 supported / 0.975 wrong-citation detection / 1.000 fabricated-claim detection; abstention covers 74.0% at 62.2% accuracy with 0.000 false-answer rate.
+- **Agents & context:** memory hard recall@3 keyword 0.0% vs semantic 100.0% (Phase 8 demo 50% → 75%); dynamic retrieval saves 41.2% tokens at F1 1.00; prompt registry 3 prompts / 4 versions, golden set 18/18; grammar-constrained decoding 100% valid JSON vs 0% unconstrained (+16% per-token overhead); coding agent 2/2 toy tasks, sandbox checks pass.
+- **Ops:** OpenTelemetry 43 spans / 41 traces, replay 43/43; real-model gateway 40 requests, cache hit rate 35.3%, 20 rate-limited, 2 fallbacks, p95 595 ms; vLLM 65.0 tok/s vs transformers 78.5 tok/s (0.83×, WSL/eager/small-model overhead); 1,000-stream load test 5,989 streams/s, cold start 35 ms, failover 100% (91 failovers), 8 manifests validated (not applied).
+
+Full write-up: [reports/phase9.md](reports/phase9.md).
+
 ## Project layout
 
 ```
@@ -270,8 +324,36 @@ tiny-llm/
 │   ├── multi_agent.py          # Phase 8: planner/researcher/critic orchestrator
 │   ├── observability.py        # Phase 8: spans, traces, metrics
 │   ├── gateway.py              # Phase 8: rate limits, cache, budgets, fallback, router
-│   └── phase8_report.py        # Phase 8: markdown report + charts
-├── reports/                    # Phase 2–8 write-ups, results JSON, charts
+│   ├── phase8_report.py        # Phase 8: markdown report + charts
+│   ├── rope.py                 # Phase 9: rotary embeddings + verification CLI
+│   ├── long_context.py         # Phase 9: needle-in-a-haystack / lost-in-the-middle eval
+│   ├── attention_backends.py   # Phase 9: explicit vs SDPA backend benchmark
+│   ├── cuda_graphs.py          # Phase 9: CUDA-graph decode capture + benchmark
+│   ├── roofline.py             # Phase 9: FLOPs/bytes/arithmetic-intensity roofline
+│   ├── kv_quant.py             # Phase 9: int8/int4 KV-cache quantization
+│   ├── kv_offload.py           # Phase 9: LRU KV eviction + CPU offload
+│   ├── multi_lora.py           # Phase 9: multi-adapter LoRA serving
+│   ├── quant_advanced.py       # Phase 9: AWQ-like/GPTQ-like int4 + FP8
+│   ├── qlora.py                # Phase 9: NF4 QLoRA
+│   ├── post_training.py        # Phase 9: full FT + forgetting, DPO, GRPO
+│   ├── reasoning.py            # Phase 9: CoT, self-consistency, verifier, thinking budget
+│   ├── distill.py              # Phase 9: teacher -> student distillation
+│   ├── moe.py                  # Phase 9: tiny mixture-of-experts
+│   ├── multimodal.py           # Phase 9: toy VLM + speech demo
+│   ├── rag_advanced.py         # Phase 9: PDF parsing, chunking, metadata, paraphrased QA, RAG vs FT
+│   ├── citation.py             # Phase 9: citation verification + abstention tuning
+│   ├── memory_v2.py            # Phase 9: semantic memory + summaries
+│   ├── context_engineering.py  # Phase 9: trimming, compaction, dynamic retrieval
+│   ├── prompt_registry.py      # Phase 9: versioned prompt registry
+│   ├── grammar_decoding.py     # Phase 9: JSON-schema/regex logits masking
+│   ├── coding_agent.py         # Phase 9: sandboxed coding agent
+│   ├── otel_tracing.py         # Phase 9: OpenTelemetry spans + JSONL replay
+│   ├── gateway_real.py         # Phase 9: real-model gateway benchmark
+│   ├── vllm_compare.py         # Phase 9: vLLM vs transformers benchmark
+│   ├── deployment.py           # Phase 9: load test, cold start, failover, manifests
+│   └── phase9_report.py        # Phase 9: markdown report + charts
+├── deploy/                     # Phase 9: k8s/KEDA/Prometheus/Grafana/OTel manifests (not applied)
+├── reports/                    # Phase 2–9 write-ups, results JSON, charts
 ├── tests/
 │   ├── test_tokenizer.py
 │   ├── test_model.py
@@ -319,7 +401,34 @@ tiny-llm/
 │   ├── test_multi_agent.py
 │   ├── test_observability.py
 │   ├── test_gateway.py
-│   └── test_phase8_report.py
+│   ├── test_phase8_report.py
+│   ├── test_rope.py
+│   ├── test_long_context.py
+│   ├── test_attention_backends.py
+│   ├── test_cuda_graphs.py
+│   ├── test_roofline.py
+│   ├── test_kv_quant.py
+│   ├── test_kv_offload.py
+│   ├── test_multi_lora.py
+│   ├── test_quant_advanced.py
+│   ├── test_qlora.py
+│   ├── test_post_training.py
+│   ├── test_reasoning.py
+│   ├── test_distill.py
+│   ├── test_moe.py
+│   ├── test_multimodal.py
+│   ├── test_rag_advanced.py
+│   ├── test_citation.py
+│   ├── test_memory_v2.py
+│   ├── test_context_engineering.py
+│   ├── test_prompt_registry.py
+│   ├── test_grammar_decoding.py
+│   ├── test_coding_agent.py
+│   ├── test_otel_tracing.py
+│   ├── test_gateway_real.py
+│   ├── test_vllm_compare.py
+│   ├── test_deployment.py
+│   └── test_phase9_report.py
 ├── data/
 │   ├── .gitkeep
 │   ├── raw/                    # downloaded corpora (gitignored)
@@ -364,6 +473,7 @@ Phase 1 success bar: `pytest -q` passes, validation loss < 3.7 nats/token (perpl
 | 6 | Interpretability | Circuit discovery and ablation in your own model | Done |
 | 7 | Application layer | Guardrailed RAG/tool-use agent and red-team report | Done |
 | 8 | Production AI engineering | Paged KV + prefix caching + chunked prefill, local LLM judge + golden set, RAG v2 + RAGAS-style evals, MCP/memory/multi-agent, observability + gateway | Done |
+| 9 | Advanced LLM engineering | RoPE/long context, KV quant/offload, multi-LoRA, AWQ/GPTQ/FP8, QLoRA, DPO/GRPO, reasoning, distillation, MoE, VLM, RAG v3, citation, memory v2, grammar decoding, coding agent, OTel, vLLM, deployment | Done |
 
 Goals, tasks, deliverables, success metrics, and time estimates for every phase are in [ROADMAP.md](ROADMAP.md).
 
@@ -374,5 +484,6 @@ Goals, tasks, deliverables, success metrics, and time estimates for every phase 
 - numpy 1.26+
 - matplotlib 3.8+ (only for `tiny_llm.report` charts; included in the `dev` extra)
 - Triton 3.0+ (optional, only for the Phase 4 fused attention kernel; `pip install -e ".[triton]"`)
-- Phase 8 production extras: `mcp`, `chromadb`, `transformers`, `prometheus-client` (`pip install -e ".[production]"`); the local judge and RAG models download from HuggingFace on first use and fall back to offline heuristics when unavailable.
+- Phase 8 production extras: `mcp`, `chromadb`, `transformers`, `prometheus-client`, `opentelemetry-api`, `opentelemetry-sdk`, `pyyaml`, `pillow` (`pip install -e ".[production]"`); the local judge and RAG models download from HuggingFace on first use and fall back to offline heuristics when unavailable.
+- Phase 9 extras: `pymupdf`, `pypdf`, `pandas`, `faster-whisper` (`pip install -e ".[phase9]"`); vLLM comparison runs in WSL2 and is optional.
 - CUDA optional: training uses bf16 autocast when a GPU is available and runs on CPU otherwise.
