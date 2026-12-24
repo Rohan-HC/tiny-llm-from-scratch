@@ -1,0 +1,29 @@
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: tiny-llm-gateway
+  labels:
+    app: tiny-llm-gateway
+spec:
+  scaleTargetRef:
+    name: tiny-llm-gateway
+  minReplicaCount: 2
+  maxReplicaCount: 20
+  pollingInterval: 15
+  cooldownPeriod: 300
+  idleReplicaCount: 1
+  fallback:
+    failureThreshold: 3
+    replicas: 4
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring.svc.cluster.local:9090
+        metricName: tiny_llm_requests_per_second
+        query: sum(rate(requests_total[1m]))
+        threshold: "20"
+        activationThreshold: "2"
+    - type: cpu
+      metricType: Utilization
+      metadata:
+        value: "70"
