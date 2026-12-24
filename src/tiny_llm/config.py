@@ -17,6 +17,37 @@ class ModelConfig:
     n_embd: int = 128
     dropout: float = 0.0
     tie_weights: bool = True
+    pos_encoding: str = "learned"
+    rope_theta: float = 10000.0
+    sliding_window: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.pos_encoding not in ("learned", "rope"):
+            raise ValueError(
+                f"pos_encoding must be 'learned' or 'rope', got {self.pos_encoding!r}"
+            )
+        if isinstance(self.rope_theta, bool) or not isinstance(
+            self.rope_theta, (int, float)
+        ):
+            raise ValueError(
+                f"rope_theta must be a positive number, got {self.rope_theta!r}"
+            )
+        if self.rope_theta <= 0:
+            raise ValueError(
+                f"rope_theta must be positive, got {self.rope_theta}"
+            )
+        if self.sliding_window is not None:
+            if isinstance(self.sliding_window, bool) or not isinstance(
+                self.sliding_window, int
+            ):
+                raise ValueError(
+                    "sliding_window must be an int or None, got "
+                    f"{self.sliding_window!r}"
+                )
+            if self.sliding_window < 1:
+                raise ValueError(
+                    f"sliding_window must be >= 1, got {self.sliding_window}"
+                )
 
 
 @dataclass

@@ -111,6 +111,7 @@ def _prepare_cache_step(
     n_head: int,
     head_dim: int,
     seq_len: int,
+    sliding_window: int | None = None,
 ) -> _CacheStep:
     """Build scatter indices, attention mask, and next length once per forward."""
     batch_size = positions.shape[0]
@@ -119,6 +120,11 @@ def _prepare_cache_step(
     )
     if seq_len == 1:
         mask = cache.causal_mask[positions[:, 0]]
+        if sliding_window is not None:
+            mask = mask & (
+                cache.key_positions[None, :]
+                > positions[:, 0:1] - sliding_window
+            )
         if batch_size > 1:
             mask = mask[:, None, None, :]
     else:
@@ -126,6 +132,11 @@ def _prepare_cache_step(
             cache.key_positions[None, None, None, :]
             <= positions[:, None, :, None]
         )
+        if sliding_window is not None:
+            mask = mask & (
+                cache.key_positions[None, None, None, :]
+                > positions[:, None, :, None] - sliding_window
+            )
     new_length = positions.max(dim=1).values + 1
     return _CacheStep(write_idx, ~mask, new_length)
 
@@ -143,6 +154,8 @@ class CausalSelfAttention(nn.Module):
         self.n_embd = cfg.n_embd
         self.head_dim = cfg.n_embd // cfg.n_head
         self.block_size = cfg.block_size
+        self.pos_encoding = cfg.pos_encoding
+        self.sliding_window = cfg.sliding_window
         self.qkv = nn.Linear(cfg.n_embd, 3 * cfg.n_embd)
         self.proj = nn.Linear(cfg.n_embd, cfg.n_embd)
         self.attn_dropout = nn.Dropout(cfg.dropout)
@@ -152,6 +165,24 @@ class CausalSelfAttention(nn.Module):
             torch.tril(torch.ones(cfg.block_size, cfg.block_size, dtype=torch.bool)),
             persistent=False,
         )
+        if cfg.sliding_window is not None:
+            idx = torch.arange(cfg.block_size)
+            window_mask = (idx[None, :] <= idx[:, None]) & (
+                idx[:, None] - idx[None, :] < cfg.sliding_window
+            )
+            self.register_buffer("window_mask", window_mask, persistent=False)
+        else:
+            self.window_mask = None
+        if cfg.pos_encoding == "rope":
+            from .rope import RotaryEmbedding
+
+            self.rotary = RotaryEmbedding(
+                self.head_dim,
+                max_seq_len=cfg.block_size,
+                theta=cfg.rope_theta,
+            )
+        else:
+            self.rotary = None
 
     def forward(
         self,
@@ -189,7 +220,12 @@ class CausalSelfAttention(nn.Module):
                 positions = cache.length[:, None] + torch.arange(T, device=x.device)
             if cache_step is None:
                 cache_step = _prepare_cache_step(
-                    cache, positions, self.n_head, self.head_dim, T
+                    cache,
+                    positions,
+                    self.n_head,
+                    self.head_dim,
+                    T,
+                    self.sliding_window,
                 )
 
         q, k, v = self.qkv(x).split(self.n_embd, dim=2)
@@ -197,9 +233,24 @@ class CausalSelfAttention(nn.Module):
         k = k.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
         v = v.view(B, T, self.n_head, self.head_dim).transpose(1, 2)
 
+        if self.rotary is not None:
+            from .rope import apply_rotary
+
+            rope_positions = positions
+            if rope_positions is None:
+                rope_positions = torch.arange(T, device=x.device)
+            cos, sin = self.rotary(rope_positions)
+            q = apply_rotary(q, cos, sin)
+            k = apply_rotary(k, cos, sin)
+
         if cache is None:
             att = (q @ k.transpose(-2, -1)) * (1.0 / math.sqrt(self.head_dim))
-            att = att.masked_fill(~self.causal_mask[:T, :T], float("-inf"))
+            mask = (
+                self.window_mask[:T, :T]
+                if self.window_mask is not None
+                else self.causal_mask[:T, :T]
+            )
+            att = att.masked_fill(~mask, float("-inf"))
             att = F.softmax(att, dim=-1)
             att = self.attn_dropout(att)
             y = att @ v
@@ -277,7 +328,8 @@ class GPT(nn.Module):
         super().__init__()
         self.cfg = cfg
         self.token_embedding = nn.Embedding(cfg.vocab_size, cfg.n_embd)
-        self.position_embedding = nn.Embedding(cfg.block_size, cfg.n_embd)
+        if cfg.pos_encoding == "learned":
+            self.position_embedding = nn.Embedding(cfg.block_size, cfg.n_embd)
         self.dropout = nn.Dropout(cfg.dropout)
         self.blocks = nn.ModuleList([Block(cfg) for _ in range(cfg.n_layer)])
         self.ln_f = nn.LayerNorm(cfg.n_embd)
@@ -316,9 +368,12 @@ class GPT(nn.Module):
             if positions is not None:
                 raise ValueError("positions can only be provided together with a cache")
             tok_emb = self.token_embedding(idx)
-            pos = torch.arange(T, device=idx.device)
-            pos_emb = self.position_embedding(pos)
-            x = self.dropout(tok_emb + pos_emb)
+            if self.cfg.pos_encoding == "rope":
+                x = self.dropout(tok_emb)
+            else:
+                pos = torch.arange(T, device=idx.device)
+                pos_emb = self.position_embedding(pos)
+                x = self.dropout(tok_emb + pos_emb)
             for block in self.blocks:
                 x = block(x)
         else:
@@ -350,11 +405,19 @@ class GPT(nn.Module):
                 positions, B, T, cache, self.cfg.block_size, idx.device
             )
             cache_step = _prepare_cache_step(
-                cache, positions, self.cfg.n_head, self.cfg.n_embd // self.cfg.n_head, T
+                cache,
+                positions,
+                self.cfg.n_head,
+                self.cfg.n_embd // self.cfg.n_head,
+                T,
+                self.cfg.sliding_window,
             )
             tok_emb = self.token_embedding(idx)
-            pos_emb = self.position_embedding(positions)
-            x = self.dropout(tok_emb + pos_emb)
+            if self.cfg.pos_encoding == "rope":
+                x = self.dropout(tok_emb)
+            else:
+                pos_emb = self.position_embedding(positions)
+                x = self.dropout(tok_emb + pos_emb)
             last_layer = len(self.blocks) - 1
             for layer_idx, block in enumerate(self.blocks):
                 x = block(
@@ -400,6 +463,8 @@ class GPT(nn.Module):
         """Count parameters; optionally exclude token and position embeddings."""
         total = sum(p.numel() for p in self.parameters())
         if non_embedding:
-            total -= self.position_embedding.weight.numel()
+            pos_emb = getattr(self, "position_embedding", None)
+            if pos_emb is not None:
+                total -= pos_emb.weight.numel()
             total -= self.token_embedding.weight.numel()
         return total
