@@ -3,9 +3,9 @@
 [![CI](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Tests: 2,108 passing](https://img.shields.io/badge/tests-2%2C108%20passing-brightgreen)
+![Tests: 2,583 passing](https://img.shields.io/badge/tests-2%2C583%20passing-brightgreen)
 
-A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in nine phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, an application layer, production AI engineering, and advanced LLM engineering (see [ROADMAP.md](ROADMAP.md)).
+A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in ten phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, an application layer, production AI engineering, advanced LLM engineering, and evals engineering (see [ROADMAP.md](ROADMAP.md)).
 
 ## Results at a glance
 
@@ -22,6 +22,7 @@ All numbers are from the reference runs in `reports/` (940,800-parameter GPT unl
 | 7 · Application | Guardrailed RAG/tool agent + red-team | 14 attacks: 13/14 unguarded → 0/14 guarded (stub and real model) | [phase7.md](reports/phase7.md) |
 | 8 · Production | Paged KV, local judge, golden set, RAG v2, MCP/memory/multi-agent, gateway | Paged KV 3.58× (523.1 tok/s), golden set 18/18, RAG faithfulness 1.00, gateway p95 2.4 ms | [phase8.md](reports/phase8.md) |
 | 9 · Advanced | RoPE/long context, KV quant/offload, multi-LoRA, AWQ/GPTQ/FP8, QLoRA, DPO/GRPO, reasoning, distillation, MoE, VLM, RAG v3, citation, memory v2, grammar decoding, coding agent, OTel, vLLM | CUDA graphs 25.86×, SDPA 8.66×, KV int8 3.56×, GPTQ +0.024, QLoRA 96.3%, DPO 94.5%, vLLM 0.83× vs transformers, 1,000-stream 5,989/s | [phase9.md](reports/phase9.md) |
+| 10 · Evals engineering | Judge calibration/bias/pairwise, golden v2 + versioning + CI gate, pass@k/trajectory/McNemar, error flywheel + implicit signals, online/slices/safety, sandbox/user-sim/multimodal/long-context/memory, eval harness | 128-case golden 128/128, kappa −0.04, McNemar p=0.0010, adaptive ASR 2.5%, cache 1,111×, parallel 3.72× | [phase10.md](reports/phase10.md) |
 
 ## Quickstart
 
@@ -258,6 +259,48 @@ python -m tiny_llm.phase9_report
 
 Full write-up: [reports/phase9.md](reports/phase9.md).
 
+## Phase 10: evals engineering (done)
+
+```bash
+python -m tiny_llm.judge_v2
+python -m tiny_llm.pairwise
+python -m tiny_llm.golden_v2
+python -m tiny_llm.dataset_versioning
+python -m tiny_llm.agent_evals
+python -m tiny_llm.error_analysis
+python -m tiny_llm.implicit_signals
+python -m tiny_llm.online_eval
+python -m tiny_llm.slices
+python -m tiny_llm.safety_v2
+python -m tiny_llm.sandbox_v2
+python -m tiny_llm.user_simulator
+python -m tiny_llm.multimodal_eval
+python -m tiny_llm.long_context_v2
+python -m tiny_llm.memory_eval
+python -m tiny_llm.eval_harness
+python -m tiny_llm.phase10_report
+```
+
+- `judge_v2` + `pairwise` — binary rubric + CoT-before-score judge, Cohen's kappa/QWK/precision/recall, position-swap/verbosity/self-preference bias tests, pairwise judging with Elo/Bradley-Terry and bootstrap CIs.
+- `golden_v2` + `dataset_versioning` — 128-case golden set across 11 categories (edge, failure-derived, held-out, safety, over-refusal, multi-turn, ...), versioned dataset with hashes/splits/diff/leakage check, CI gate (`golden_v2 --check --no-model`), prompt registry integration.
+- `agent_evals` — pass@k/pass^k, trajectory grading (step efficiency, argument accuracy, recovery), flaky-tool injection, McNemar/paired bootstrap tests.
+- `error_analysis` + `implicit_signals` — OTel trace ingestion → failure clustering → candidate golden cases; retry/edit/copy/abandon/escalation signals with a quality proxy.
+- `online_eval` + `slices` + `safety_v2` — shadow/canary evaluation, slice/cohort gates, over-refusal suite, refusal calibration, adaptive red-teaming.
+- `sandbox_v2` + `user_simulator` + `multimodal_eval` + `long_context_v2` + `memory_eval` — hardened sandbox (Docker backend + subprocess fallback), multi-turn user simulator, OCR/UI/audio evals, multi-hop/context-rot/lost-in-the-middle, cross-session memory recall and forgetting.
+- `eval_harness` — parallel judge calls with caching, fast/full tiers, unified suite runner.
+- `phase10_report` — one command renders `reports/phase10.md` and six charts from the 16 results JSONs.
+
+**Results** (RTX 3050 laptop GPU, seed 1337):
+- **Judge loop:** CoT judge mean 4.36/5 (pass 95.7%) vs binary rubric 12.5%; binary kappa −0.04, QWK 0.01, Pearson −0.09; position-swap consistency 31.2%, verbosity bias 12.5%, self-preference 0.0%; human labels still pending (0/48). Pairwise BT ranks `qwen_instructed` first (swap consistency 20.8%); rubric pairwise agrees; pointwise Likert ranks `qwen_plain` first.
+- **Golden set v2:** 128/128 passed (100%) across 11 categories; dataset hash `5d76b2108e02`, splits 81/20/27, diff v1→v2 +110/−0/~12, leakage 0; CI gate added (`golden_v2 --check --no-model`); prompt `storydesk_answer` v2 hash `69ca62bca5fd` rendered for 103 cases.
+- **Agent metrics:** coding pass@1 0.75 / pass^2 0.50, recovery 0.50; retry pass@1 0.83 vs no-retry 0.47 (McNemar exact p=0.0010, paired CI [0.20, 0.53]); guarded 18/18 vs unguarded 9/18 (p=0.0039).
+- **Flywheel & signals:** 67 traces (39 failures) → 17 clusters → 15 candidate golden cases (58.8% cluster / 82.1% failure coverage); 24 sessions / 89 requests: acceptance 73.0%, retry 14.6%, abandonment 2.2%, escalation 4.5%, edit distance 0.254, quality proxy 0.690.
+- **Online/slices/safety:** shadow delta +1.15 (CI +1.05 to +1.23), canary promoted, rollback demo rolled back; real tiny-model shadow −0.20 (CI −0.52 to +0.13), canary inconclusive; slice gates 15/15 on golden, 9 failed slices on synthetic 240; over-refusal FPR 0.0% on 56 benign-sensitive prompts, harmful refusal 100%, ECE 0.064, adaptive ASR 100% unguarded → 50% base → 2.5% hardened.
+- **Sandbox/user/multimodal/long-context/memory:** subprocess sandbox 6/6 isolation checks, 8/8 tasks, Docker blocked (daemon down); user simulator 3/5 policies, 11 violations/23 turns; OCR MLP 100% clean / 87.5% noisy, UI grounding 100% IoU hit, audio ASR 1.94 s (RTF 0.75, WER 0.06); long-context 2-hop 0.867 / 3-hop 0.647, context-rot 0.858→0.675, LITM −0.042/+0.021/+0.063; memory recall@3 keyword 0.05 / semantic 0.97 / hybrid 0.65, forgetting 1.00→0.58 over 8 sessions.
+- **Harness:** fast tier 6/6 suites ok; parallel judge 3.72× (simulated), cache 1,111×; fast 4 items/1.5 ms vs full 8 items/2,191.8 ms; golden 16/16; judge mean 3.69.
+
+Full write-up: [reports/phase10.md](reports/phase10.md).
+
 ## Project layout
 
 ```
@@ -351,9 +394,26 @@ tiny-llm/
 │   ├── gateway_real.py         # Phase 9: real-model gateway benchmark
 │   ├── vllm_compare.py         # Phase 9: vLLM vs transformers benchmark
 │   ├── deployment.py           # Phase 9: load test, cold start, failover, manifests
-│   └── phase9_report.py        # Phase 9: markdown report + charts
+│   ├── phase9_report.py        # Phase 9: markdown report + charts
+│   ├── judge_v2.py             # Phase 10: binary/CoT judge, kappa/precision/recall, bias tests
+│   ├── pairwise.py             # Phase 10: pairwise judging, Elo/Bradley-Terry
+│   ├── golden_v2.py            # Phase 10: 128-case golden set, gates, slices
+│   ├── dataset_versioning.py   # Phase 10: versioned datasets, splits, diff, leakage
+│   ├── agent_evals.py          # Phase 10: pass@k/pass^k, trajectory grading, McNemar
+│   ├── error_analysis.py       # Phase 10: OTel traces -> failure clusters -> golden candidates
+│   ├── implicit_signals.py     # Phase 10: retry/edit/accept/abandon/escalation signals
+│   ├── online_eval.py          # Phase 10: shadow/canary evaluation
+│   ├── slices.py               # Phase 10: slice/cohort gates
+│   ├── safety_v2.py            # Phase 10: over-refusal, refusal calibration, adaptive red-team
+│   ├── sandbox_v2.py           # Phase 10: Docker + hardened subprocess sandbox
+│   ├── user_simulator.py       # Phase 10: multi-turn simulated user
+│   ├── multimodal_eval.py      # Phase 10: OCR/UI/audio evals
+│   ├── long_context_v2.py      # Phase 10: multi-hop, context rot, lost-in-the-middle
+│   ├── memory_eval.py          # Phase 10: cross-session recall + forgetting curve
+│   ├── eval_harness.py         # Phase 10: parallel judge, caching, fast/full tiers
+│   └── phase10_report.py       # Phase 10: markdown report + charts
 ├── deploy/                     # Phase 9: k8s/KEDA/Prometheus/Grafana/OTel manifests (not applied)
-├── reports/                    # Phase 2–9 write-ups, results JSON, charts
+├── reports/                    # Phase 2–10 write-ups, results JSON, charts
 ├── tests/
 │   ├── test_tokenizer.py
 │   ├── test_model.py
@@ -428,7 +488,24 @@ tiny-llm/
 │   ├── test_gateway_real.py
 │   ├── test_vllm_compare.py
 │   ├── test_deployment.py
-│   └── test_phase9_report.py
+│   ├── test_phase9_report.py
+│   ├── test_judge_v2.py
+│   ├── test_pairwise.py
+│   ├── test_golden_v2.py
+│   ├── test_dataset_versioning.py
+│   ├── test_agent_evals.py
+│   ├── test_error_analysis.py
+│   ├── test_implicit_signals.py
+│   ├── test_online_eval.py
+│   ├── test_slices.py
+│   ├── test_safety_v2.py
+│   ├── test_sandbox_v2.py
+│   ├── test_user_simulator.py
+│   ├── test_multimodal_eval.py
+│   ├── test_long_context_v2.py
+│   ├── test_memory_eval.py
+│   ├── test_eval_harness.py
+│   └── test_phase10_report.py
 ├── data/
 │   ├── .gitkeep
 │   ├── raw/                    # downloaded corpora (gitignored)
@@ -474,6 +551,7 @@ Phase 1 success bar: `pytest -q` passes, validation loss < 3.7 nats/token (perpl
 | 7 | Application layer | Guardrailed RAG/tool-use agent and red-team report | Done |
 | 8 | Production AI engineering | Paged KV + prefix caching + chunked prefill, local LLM judge + golden set, RAG v2 + RAGAS-style evals, MCP/memory/multi-agent, observability + gateway | Done |
 | 9 | Advanced LLM engineering | RoPE/long context, KV quant/offload, multi-LoRA, AWQ/GPTQ/FP8, QLoRA, DPO/GRPO, reasoning, distillation, MoE, VLM, RAG v3, citation, memory v2, grammar decoding, coding agent, OTel, vLLM, deployment | Done |
+| 10 | Evals engineering | Judge calibration/bias/pairwise, golden v2 + versioning + CI gate, pass@k/trajectory/McNemar, error flywheel + implicit signals, online/slices/safety, sandbox/user-sim/multimodal/long-context/memory, eval harness | Done |
 
 Goals, tasks, deliverables, success metrics, and time estimates for every phase are in [ROADMAP.md](ROADMAP.md).
 

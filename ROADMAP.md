@@ -1,6 +1,6 @@
 # Roadmap
 
-Nine phases that take `tiny-llm` from a readable from-scratch baseline to a small production-style AI system with data discipline, scaling evidence, optimized inference, evals, interpretability, an application layer, production AI engineering, and advanced LLM engineering. The full arc is roughly **12–18 weeks at a few hours per day**.
+Ten phases that take `tiny-llm` from a readable from-scratch baseline to a small production-style AI system with data discipline, scaling evidence, optimized inference, evals, interpretability, an application layer, production AI engineering, advanced LLM engineering, and evals engineering. The full arc is roughly **14–20 weeks at a few hours per day**.
 
 ## How to use this roadmap
 
@@ -17,6 +17,7 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 | 7 | Application layer | 1–1.5 weeks | Done |
 | 8 | Production AI engineering | 2–3 weeks | Done |
 | 9 | Advanced LLM engineering | 3–4 weeks | Done |
+| 10 | Evals engineering | 2–3 weeks | Done |
 
 ---
 
@@ -320,3 +321,44 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 - Write-up: [reports/phase9.md](reports/phase9.md) with [serving](reports/phase9_serving.png), [quantization](reports/phase9_quant.png), [reasoning](reports/phase9_reasoning.png), [RAG](reports/phase9_rag.png), [agents](reports/phase9_agents.png), and [ops](reports/phase9_ops.png) charts.
 
 **Estimate:** ~3–4 weeks (done).
+
+---
+
+## Phase 10 — Evals engineering
+
+**Goal:** Build the evals-engineer layer: calibrated judges with bias and pairwise tests, a real versioned golden set wired into CI, agent trajectory/pass@k metrics with significance tests, an error-analysis flywheel with implicit production signals, online/slice/safety evaluation, broader sandbox/user-simulator/multimodal/long-context/memory evals, and an eval harness with parallel judge calls and fast/full tiers.
+
+**Tasks**
+
+- [x] Judge v2: binary rubric, CoT-before-score, rubric anchors, Cohen's kappa/QWK/precision/recall, position-swap/verbosity/self-preference bias tests (`judge_v2.py`)
+- [x] Pairwise judging with Elo/Bradley-Terry and bootstrap CIs (`pairwise.py`)
+- [x] Golden set v2 (128 cases, 11 categories) + dataset versioning + CI gate + prompt registry integration (`golden_v2.py`, `dataset_versioning.py`)
+- [x] Agent metrics: pass@k/pass^k, trajectory grading, flaky-tool injection, McNemar/paired bootstrap (`agent_evals.py`)
+- [x] Error-analysis flywheel (OTel traces -> clusters -> golden candidates) + implicit production signals (`error_analysis.py`, `implicit_signals.py`)
+- [x] Online shadow/canary, slice/cohort gates, over-refusal/calibration/adaptive red-team (`online_eval.py`, `slices.py`, `safety_v2.py`)
+- [x] Sandbox v2, user simulator, multimodal/long-context/memory evals (`sandbox_v2.py`, `user_simulator.py`, `multimodal_eval.py`, `long_context_v2.py`, `memory_eval.py`)
+- [x] Eval harness: parallel judge calls, caching, fast/full tiers, unified runner (`eval_harness.py`)
+- [x] One-command report with charts (`phase10_report.py`)
+- [x] Write up the results
+
+**Deliverable:** A Phase 10 evals stack of 17 modules, 17 test files, 16 results JSONs, 6 charts, and a CI golden gate with a reproducible report.
+
+**Success metrics:**
+- Judge calibration/bias/pairwise metrics reported with honest caveats.
+- Golden set 100+ cases, versioned, gated in CI, prompt-registry integrated.
+- Agent pass@k/pass^k, trajectory grading, flaky-tool recovery, and significance tests reported.
+- Flywheel, implicit signals, online/slices/safety, sandbox/user-sim/multimodal/long-context/memory, and harness metrics reported.
+
+**Results (reference run, RTX 3050 laptop GPU, seed 1337):**
+- Judge loop: CoT judge mean 4.36/5 (pass 95.7%) vs binary rubric 12.5%; binary kappa -0.04, QWK 0.01; vs phase-8 rubric Pearson -0.09, Spearman 0.12, MAD 0.90, within-one 51.1%; vs binary rubric MAD 0.83, within-one 72.3%; position-swap consistency 31.2%, verbosity bias 12.5%, self-preference 0.0%; human labels 0/48 (pending). Pairwise BT ranks `qwen_instructed` first (swap consistency 20.8%, 0 parse errors); rubric pairwise agrees; pointwise Likert ranks `qwen_plain` first.
+- Golden set v2: 128/128 passed (100%) across 11 categories; dataset hash `5d76b2108e02`, splits 81/20/27, diff v1->v2 +110/-0/~12, leakage 0; CI gate added (`golden_v2 --check --no-model`); prompt `storydesk_answer` v2 hash `69ca62bca5fd` rendered for 103 cases.
+- Agent metrics: coding pass@1 0.75 / pass^2 0.50, step efficiency 0.906, argument accuracy 1.00, recovery 0.50; retry pass@1 0.83 vs no-retry 0.47 (McNemar exact p=0.0010, paired CI [0.20, 0.53]); guarded 18/18 vs unguarded 9/18 (p=0.0039).
+- Flywheel & signals: 67 traces (39 failures) -> 17 clusters -> 15 candidate golden cases (58.8% cluster / 82.1% failure coverage); 24 sessions / 89 requests: acceptance 73.0%, retry 14.6%, abandonment 2.2%, escalation 4.5%, edit distance 0.254, quality proxy 0.690.
+- Online/slices/safety: shadow delta +1.15 (CI +1.05 to +1.23), canary promoted, rollback demo rolled back; real tiny-model shadow -0.20 (CI -0.52 to +0.13), canary inconclusive; slice gates 15/15 on golden, 9 failed slices on synthetic 240; over-refusal FPR 0.0% on 56 benign-sensitive prompts, harmful refusal 100%, ECE 0.064, adaptive ASR 100% unguarded -> 50% base -> 2.5% hardened.
+- Sandbox/user/multimodal/long-context/memory: subprocess sandbox 6/6 isolation checks, 8/8 tasks, Docker blocked (daemon down); user simulator 3/5 policies, 11 violations/23 turns; OCR MLP 100% clean / 87.5% noisy, UI grounding 100% IoU hit, audio ASR 1.94 s (RTF 0.75, WER 0.06); long-context 2-hop 0.867 / 3-hop 0.647, context-rot 0.858->0.675, LITM -0.042/+0.021/+0.063; memory recall@3 keyword 0.05 / semantic 0.97 / hybrid 0.65, forgetting 1.00->0.58 over 8 sessions.
+- Harness: fast tier 6/6 suites ok; parallel judge 3.72x (simulated), cache 1,111x; fast 4 items/1.5 ms vs full 8 items/2,191.8 ms; golden 16/16; judge mean 3.69.
+- Caveats: human labels still blank; 0.5B judge lenient with weak rubric agreement and low position-swap consistency; shared 4 GB GPU contention; Docker daemon unavailable (subprocess fallback); synthetic data in multimodal/long-context/memory; stub/scripted generators in agent/golden/error-analysis/implicit/online/safety/user-simulator; small suites (pairwise 4 prompts, golden 128 cases, harness 4/8-item subsets); harness parallel/cache speedups use a simulated judge; safety guard is deterministic pattern scorer; memory forgetting is an exponential age penalty, not model-weight forgetting.
+- Reproduce: `python -m tiny_llm.judge_v2`, `pairwise`, `golden_v2`, `dataset_versioning`, `agent_evals`, `error_analysis`, `implicit_signals`, `online_eval`, `slices`, `safety_v2`, `sandbox_v2`, `user_simulator`, `multimodal_eval`, `long_context_v2`, `memory_eval`, `eval_harness`, `phase10_report`.
+- Write-up: [reports/phase10.md](reports/phase10.md) with [judge](reports/phase10_judge.png), [golden](reports/phase10_golden.png), [agent](reports/phase10_agent.png), [flywheel](reports/phase10_flywheel.png), [safety](reports/phase10_safety.png), and [evals](reports/phase10_evals.png) charts.
+
+**Estimate:** ~2–3 weeks (done).
