@@ -483,10 +483,11 @@ def test_evaluate_hard_recall_with_case_embedder():
     assert len(summarization["summaries"]) == 5
 
 
-def test_run_memory_v2_evaluation_offline(tmp_path):
+def test_run_memory_v2_evaluation_offline(tmp_path, corpus_dir):
     results_path = tmp_path / "memory_results.json"
     results = run_memory_v2_evaluation(
         results_path=results_path,
+        corpus_dir=corpus_dir,
         use_models=False,
         k=3,
     )
@@ -513,10 +514,18 @@ def test_run_memory_v2_evaluation_offline(tmp_path):
     assert payload["summary"] == summary
 
 
-def test_cli_main_offline(tmp_path, capsys):
+def test_cli_main_offline(tmp_path, capsys, corpus_dir):
     results_path = tmp_path / "cli_memory.json"
     code = memory_v2_module.main(
-        ["--no-models", "--results", str(results_path), "--k", "3"]
+        [
+            "--no-models",
+            "--results",
+            str(results_path),
+            "--k",
+            "3",
+            "--corpus-dir",
+            str(corpus_dir),
+        ]
     )
     assert code == 0
     assert results_path.exists()
