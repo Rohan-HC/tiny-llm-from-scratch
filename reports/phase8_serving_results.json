@@ -1,0 +1,75 @@
+{
+  "config": {
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "device": "cuda",
+    "block_size": 16,
+    "chunk_size": 32,
+    "max_batch_size": 8,
+    "num_requests": 24,
+    "prompt_tokens": 16,
+    "new_tokens": 32,
+    "seed": 1337
+  },
+  "engines": {
+    "baseline_contiguous": {
+      "throughput_tok_s": 146.10255177648366,
+      "ttft_ms_p50": 7.293800008483231,
+      "ttft_ms_p95": 11.357800103724003,
+      "latency_ms_p50": 216.16859990172088,
+      "latency_ms_p95": 273.8015000941232,
+      "total_s": 5.256581700057723,
+      "kv_memory_bytes": 196608,
+      "outputs_match": true
+    },
+    "paged": {
+      "throughput_tok_s": 523.1219920460406,
+      "ttft_ms_p50": 575.4453999688849,
+      "ttft_ms_p95": 1069.2725999979302,
+      "latency_ms_p50": 1011.4409000379965,
+      "latency_ms_p95": 1467.7373999729753,
+      "total_s": 1.4681088000070304,
+      "kv_memory_bytes": 16777216,
+      "outputs_match": true
+    },
+    "paged_prefix_cache": {
+      "throughput_tok_s": 491.75673563391206,
+      "ttft_ms_p50": 513.3687000488862,
+      "ttft_ms_p95": 1035.6828999938443,
+      "latency_ms_p50": 960.1084000896662,
+      "latency_ms_p95": 1561.0431000823155,
+      "total_s": 1.5617477999767289,
+      "kv_memory_bytes": 16777216,
+      "outputs_match": true
+    },
+    "paged_chunked_prefill": {
+      "throughput_tok_s": 170.0563871982106,
+      "ttft_ms_p50": 657.064100028947,
+      "ttft_ms_p95": 2506.5140000078827,
+      "latency_ms_p50": 2275.830600061454,
+      "latency_ms_p95": 4514.671000069939,
+      "total_s": 4.516149100032635,
+      "kv_memory_bytes": 16777216,
+      "outputs_match": true
+    }
+  },
+  "prefix_cache": {
+    "hit_rate": 0.3333333333333333,
+    "hits": 8,
+    "misses": 16,
+    "saved_prefill_tokens": 128
+  },
+  "chunked_prefill": {
+    "chunk_size": 32,
+    "chunks": 16,
+    "ttft_ms_p50": 657.064100028947,
+    "throughput_tok_s": 170.0563871982106
+  },
+  "summary": {
+    "best_throughput_engine": "paged",
+    "best_throughput_tok_s": 523.1219920460406,
+    "speedup_vs_baseline": 3.5805123571444777,
+    "prefix_cache_hit_rate": 0.3333333333333333,
+    "notes": "Paged KV cache with whole-block prefix caching and chunked prefill; baseline_contiguous runs requests sequentially with a per-request contiguous KVCache. Paged TTFT/latency include queueing for requests admitted in later waves. Baseline kv_memory_bytes is one request's contiguous cache; paged kv_memory_bytes is the block pool capacity. The shared benchmark prefix is rounded up to a whole block (min(prompt_tokens, max(8, block_size))) so the whole-block prefix cache can hit. vLLM/SGLang comparison requires a Linux/CUDA environment."
+  }
+}

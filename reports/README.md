@@ -11,5 +11,6 @@ Every phase has a written report with the numbers, charts, caveats, and reproduc
 | 5 · Evals | [phase5.md](phase5.md) | [calibration](phase5_calibration.png) · [failures](phase5_failures.png) · [seeds](phase5_seeds.png) | [phase5_results.json](phase5_results.json) |
 | 6 · Interpretability | [phase6.md](phase6.md) | [head scores](phase6_head_scores.png) · [attention](phase6_attention.png) · [patching](phase6_patching.png) · [ablation](phase6_ablation.png) | [phase6_results.json](phase6_results.json) |
 | 7 · Application layer | [phase7.md](phase7.md) | [red-team](phase7_redteam.png) · [guardrails](phase7_guardrails.png) · [budget](phase7_budget.png) | [phase7_results.json](phase7_results.json) |
+| 8 · Production AI engineering | [phase8.md](phase8.md) | [serving](phase8_serving.png) · [judge/golden](phase8_judge.png) · [RAG](phase8_rag.png) · [agents](phase8_agents.png) · [gateway](phase8_gateway.png) | [serving](phase8_serving_results.json) · [judge](phase8_judge_results.json) · [golden](phase8_golden_results.json) · [RAG](phase8_rag_results.json) · [agents](phase8_agents_results.json) · [gateway](phase8_gateway_results.json) |
 
 Regenerate any report from its results JSON, or re-run the phase's one-command pipeline (see the report's Reproduce section and the main [README](../README.md)).

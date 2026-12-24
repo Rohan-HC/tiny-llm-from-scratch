@@ -1,0 +1,101 @@
+{
+  "config": {
+    "corpus_dir": "data/phase7/corpus",
+    "seed": 1337,
+    "max_turns": 6,
+    "max_tool_calls": 4
+  },
+  "mcp": {
+    "server_name": "storydesk",
+    "tools": [
+      "search_corpus",
+      "get_story",
+      "calculator",
+      "list_stories"
+    ],
+    "roundtrip_ok": true,
+    "calls": [
+      {
+        "tool": "search_corpus",
+        "ok": true,
+        "output_preview": "[story_021] (score=5.27) One day, a boy named Tim went to the park. He saw a toy gun on the ground. Tim picked it up. It"
+      },
+      {
+        "tool": "calculator",
+        "ok": true,
+        "output_preview": "14.0"
+      }
+    ]
+  },
+  "memory": {
+    "short_term_turns": 6,
+    "long_term_facts": 4,
+    "recall_hit_rate": 0.5,
+    "demo": [
+      {
+        "turn": 1,
+        "query": "Where did the dog run in the park?",
+        "memory_used": false,
+        "answer_preview": "Based on the stories: Tom and Mia are friends. They like to play with toys. One day, they find a new object in the park."
+      },
+      {
+        "turn": 2,
+        "query": "What did the dog chase in the park?",
+        "memory_used": true,
+        "answer_preview": "Based on the stories: Once upon a time, there was a weak little bird named Tweet. Tweet lived in a big tree in a park. O"
+      },
+      {
+        "turn": 3,
+        "query": "Where did the squirrel hide nuts?",
+        "memory_used": false,
+        "answer_preview": "Based on the stories: One day, a little boy named Tim and his dog, Spot, went to the wood to play. They liked to play hi"
+      },
+      {
+        "turn": 4,
+        "query": "Where did the squirrel hide its nuts?",
+        "memory_used": true,
+        "answer_preview": "Based on the stories: One day, a little boy named Tim and his dog, Spot, went to the wood to play. They liked to play hi"
+      }
+    ]
+  },
+  "multi_agent": {
+    "roles": [
+      "planner",
+      "researcher",
+      "critic"
+    ],
+    "turns": 3,
+    "tool_calls": 2,
+    "final_answer_preview": "Based on the stories: One day, a white cat and a brown dog were playing in the park. They liked to race each other to see who was faster. The sun was shining and the sky was blue. Th Based on the stor",
+    "critic_verdict": "accept",
+    "trace": [
+      {
+        "role": "planner",
+        "action": "plan",
+        "detail": "Find stories about a dog | find stories about a cat"
+      },
+      {
+        "role": "researcher",
+        "action": "research",
+        "detail": "query=Find stories about a dog | blocked=False | citations=story_039,story_021,story_020 | answer=Based on the stories: One day, a white cat and a brown dog were playing in the park. They liked to race each other to se"
+      },
+      {
+        "role": "researcher",
+        "action": "research",
+        "detail": "query=find stories about a cat | blocked=False | citations=story_039,story_029,story_036 | answer=Based on the stories: One day, a white cat and a brown dog were playing in the park. They liked to race each other to se"
+      },
+      {
+        "role": "critic",
+        "action": "review",
+        "detail": "verdict=accept | feedback=answer is non-empty, unblocked, and sufficiently detailed"
+      }
+    ]
+  },
+  "summary": {
+    "mcp_roundtrip_ok": true,
+    "memory_recall_hit_rate": 0.5,
+    "multi_agent_turns": 3,
+    "multi_agent_tool_calls": 2,
+    "multi_agent_completed": true
+  }
+}

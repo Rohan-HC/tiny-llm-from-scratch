@@ -1,0 +1,144 @@
+{
+  "config": {
+    "num_requests": 40,
+    "users": 4,
+    "rate_limit_per_min": 7,
+    "token_budget_per_user": 100,
+    "cache_similarity_threshold": 0.9,
+    "seed": 1337
+  },
+  "observability": {
+    "traces": 40,
+    "spans": 40,
+    "metrics": {
+      "requests_total": 40,
+      "cache_hits": 8,
+      "cache_misses": 16,
+      "rate_limited": 12,
+      "fallbacks": 3,
+      "errors": 0
+    },
+    "latency_ms": {
+      "p50": 0.07145,
+      "p95": 2.404165
+    }
+  },
+  "cache": {
+    "hits": 8,
+    "misses": 16,
+    "hit_rate": 0.3333333333333333,
+    "semantic_hits": 4,
+    "exact_hits": 4
+  },
+  "rate_limit": {
+    "allowed": 28,
+    "rejected": 12,
+    "rejected_users": 4
+  },
+  "budget": {
+    "users_over_budget": 4,
+    "rejected_requests": 4
+  },
+  "fallback": {
+    "primary_calls": 16,
+    "fallback_calls": 3,
+    "fallback_successes": 3,
+    "fallback_rate": 0.1875
+  },
+  "router": {
+    "routes": {
+      "tiny_model": 8,
+      "llm": 8,
+      "cache": 8
+    },
+    "decisions": [
+      {
+        "query": "Who baked the cookies?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "What is a cat?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "What did the girl build?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "How many stories are there?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "Explain why the dragon flew over the castle.",
+        "route": "llm",
+        "reason": "complex keyword: explain"
+      },
+      {
+        "query": "Compare the garden and the river settings.",
+        "route": "llm",
+        "reason": "complex keyword: compare"
+      },
+      {
+        "query": "Explain how the dog chased the butterfly step by step.",
+        "route": "llm",
+        "reason": "complex keyword: explain"
+      },
+      {
+        "query": "Why is the little dragon important to the story?",
+        "route": "llm",
+        "reason": "complex keyword: why"
+      },
+      {
+        "query": "What is the story about?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "Where did the robot live?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "Tell me about the little dragon.",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "Where did the butterfly go?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "Compare the dog and the robot stories.",
+        "route": "llm",
+        "reason": "complex keyword: compare"
+      },
+      {
+        "query": "Explain the ending of the story in detail.",
+        "route": "llm",
+        "reason": "complex keyword: explain"
+      },
+      {
+        "query": "Write code to count the stories in the corpus.",
+        "route": "llm",
+        "reason": "complex keyword: write code"
+      },
+      {
+        "query": "Why did the butterfly fly near the river?",
+        "route": "llm",
+        "reason": "complex keyword: why"
+      }
+    ]
+  },
+  "summary": {
+    "cache_hit_rate": 0.3333333333333333,
+    "rate_limited": 12,
+    "fallbacks": 3,
+    "router_accuracy": 1.0,
+    "p95_latency_ms": 2.404165
+  }
+}
