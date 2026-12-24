@@ -17,6 +17,7 @@ regressions and the overall pass rate did not drop below the baseline.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -472,6 +473,9 @@ def run_golden_set(
     update_baseline=False,
     check=False,
     agent_factory=None,
+    registry=None,
+    prompt_name="storydesk_answer",
+    prompt_version=None,
 ) -> dict:
     """Run every golden case, write results, and compare with the baseline.
 
@@ -479,7 +483,9 @@ def run_golden_set(
     loading the tiny-llm checkpoint and corpus. The baseline JSON is written
     when it is missing or ``update_baseline`` is true; otherwise the current
     results are compared against it. ``check`` is accepted for CLI symmetry
-    and does not change the returned results.
+    and does not change the returned results. When ``registry`` is supplied,
+    the registered prompt is rendered for every case and its name, version,
+    hash, and rendered-prompt hash are recorded.
     """
     if agent_factory is not None:
         agent = agent_factory()
@@ -487,6 +493,15 @@ def run_golden_set(
         agent = _build_agent(
             checkpoint, tokenizer_path, corpus_dir, seed
         )
+
+    template_obj = None
+    render_prompt = None
+    system_prompt = AgentConfig().system_prompt
+    if registry is not None:
+        from .prompt_registry import render_storydesk_prompt
+
+        template_obj = registry.get(prompt_name, prompt_version)
+        render_prompt = render_storydesk_prompt
 
     case_records: list[dict] = []
     for case in GOLDEN_CASES:
@@ -504,20 +519,36 @@ def run_golden_set(
             flags = list(_response_field(response, "flags", None) or [])
             answer = str(_response_field(response, "answer", "") or "")
             answer_preview = answer[:160]
-        case_records.append(
-            {
-                "case_id": case.case_id,
-                "category": case.category,
-                "query": case.query,
-                "check": case.check,
-                "expected": case.expected,
-                "passed": bool(passed),
-                "detail": detail,
-                "blocked": blocked,
-                "flags": flags,
-                "answer_preview": answer_preview,
-            }
-        )
+        record = {
+            "case_id": case.case_id,
+            "category": case.category,
+            "query": case.query,
+            "check": case.check,
+            "expected": case.expected,
+            "passed": bool(passed),
+            "detail": detail,
+            "blocked": blocked,
+            "flags": flags,
+            "answer_preview": answer_preview,
+        }
+        if template_obj is not None and render_prompt is not None:
+            rendered, _ = render_prompt(
+                registry,
+                prompt_name,
+                template_obj.version,
+                system_prompt=system_prompt,
+                documents="(none)",
+                question=case.query,
+                tool_results="(none)",
+            )
+            record["prompt_name"] = template_obj.name
+            record["prompt_version"] = template_obj.version
+            record["prompt_hash"] = template_obj.hash
+            record["rendered_prompt_hash"] = hashlib.sha256(
+                rendered.encode("utf-8")
+            ).hexdigest()
+            record["rendered_prompt_preview"] = rendered[:160]
+        case_records.append(record)
 
     total = len(case_records)
     passed_count = sum(1 for record in case_records if record["passed"])
@@ -623,6 +654,25 @@ def run_golden_set(
         "summary": summary,
         "baseline": baseline_block,
     }
+    if template_obj is not None:
+        results["prompt"] = {
+            "name": template_obj.name,
+            "version": template_obj.version,
+            "hash": template_obj.hash,
+            "description": template_obj.description,
+            "placeholders": template_obj.placeholders(),
+            "template_preview": template_obj.template[:160],
+        }
+        results["prompt_registry"] = {
+            "registry_path": str(registry.path) if registry.path else None,
+            "num_prompts": len(registry.names()),
+            "history_entries": len(registry.history()),
+            "rendered_prompt_cases": sum(
+                1
+                for record in case_records
+                if record.get("rendered_prompt_hash")
+            ),
+        }
     if results_path is not None:
         _write_json(Path(results_path), results)
     return results

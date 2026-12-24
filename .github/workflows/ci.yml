@@ -24,3 +24,5 @@ jobs:
         run: pip install -e ".[dev,production]"
       - name: Run tests
         run: python -m pytest -q
+      - name: Run golden v2 gate (offline stub mode)
+        run: python -m tiny_llm.golden_v2 --check --no-model

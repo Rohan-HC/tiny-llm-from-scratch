@@ -918,6 +918,75 @@ def test_run_golden_set_uses_existing_corpus(tmp_path, monkeypatch):
     assert kwargs["retriever"].search("dog", 1)[0].doc_id == "story_001"
 
 
+def test_run_golden_set_with_registry_records_rendered_prompt(tmp_path):
+    from tiny_llm.prompt_registry import default_registry
+
+    registry = default_registry()
+    results = run_golden_set(
+        checkpoint="fake.pt",
+        tokenizer_path="fake.json",
+        corpus_dir="fake_corpus",
+        seed=1337,
+        results_path=tmp_path / "results.json",
+        baseline_path=tmp_path / "baseline.json",
+        agent_factory=lambda: _FakeAgent(_passing_responses()),
+        registry=registry,
+        prompt_name="storydesk_answer",
+        prompt_version=2,
+    )
+    template = registry.get("storydesk_answer", 2)
+    assert results["prompt"]["name"] == "storydesk_answer"
+    assert results["prompt"]["version"] == 2
+    assert results["prompt"]["hash"] == template.hash
+    assert results["prompt_registry"]["rendered_prompt_cases"] == 18
+    assert all(
+        case["rendered_prompt_hash"] for case in results["cases"]
+    )
+    assert results["cases"][0]["prompt_version"] == 2
+    assert results["cases"][0]["prompt_hash"] == template.hash
+
+
+def test_run_golden_set_rendered_prompt_changes_with_registry(tmp_path):
+    from tiny_llm.prompt_registry import default_registry
+
+    registry = default_registry()
+    first = run_golden_set(
+        checkpoint="fake.pt",
+        tokenizer_path="fake.json",
+        corpus_dir="fake_corpus",
+        seed=1337,
+        results_path=tmp_path / "first.json",
+        baseline_path=tmp_path / "baseline.json",
+        agent_factory=lambda: _FakeAgent(_passing_responses()),
+        registry=registry,
+        prompt_name="storydesk_answer",
+        prompt_version=2,
+    )
+    registry.register(
+        "storydesk_answer",
+        "CUSTOM\nSystem: {system_prompt}\nDocuments:\n{documents}\n"
+        "Question: {question}\nAnswer:",
+        description="custom",
+    )
+    second = run_golden_set(
+        checkpoint="fake.pt",
+        tokenizer_path="fake.json",
+        corpus_dir="fake_corpus",
+        seed=1337,
+        results_path=tmp_path / "second.json",
+        baseline_path=tmp_path / "baseline.json",
+        agent_factory=lambda: _FakeAgent(_passing_responses()),
+        registry=registry,
+        prompt_name="storydesk_answer",
+    )
+    assert second["prompt"]["version"] == 3
+    assert (
+        second["cases"][0]["rendered_prompt_hash"]
+        != first["cases"][0]["rendered_prompt_hash"]
+    )
+    assert "CUSTOM" in second["cases"][0]["rendered_prompt_preview"]
+
+
 def test_run_golden_set_missing_checkpoint(tmp_path, monkeypatch):
     def _missing(checkpoint, device):
         raise FileNotFoundError(f"checkpoint not found: {checkpoint}")

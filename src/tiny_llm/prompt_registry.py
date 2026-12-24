@@ -444,6 +444,27 @@ def default_registry(path: str | Path | None = None, clock=None) -> PromptRegist
     return registry
 
 
+def render_storydesk_prompt(
+    registry: PromptRegistry,
+    prompt_name: str = "storydesk_answer",
+    version: int | None = None,
+    *,
+    system_prompt: str,
+    documents: str,
+    question: str,
+    tool_results: str = "",
+) -> tuple[str, PromptTemplate]:
+    """Render a registered StoryDesk prompt with the standard placeholders."""
+    template_obj = registry.get(prompt_name, version)
+    rendered = template_obj.render(
+        system_prompt=system_prompt,
+        documents=documents,
+        question=question,
+        tool_results=tool_results,
+    )
+    return rendered, template_obj
+
+
 def attach_prompt_metadata(
     golden_results: dict,
     registry: PromptRegistry,
@@ -463,16 +484,20 @@ def attach_prompt_metadata(
     }
     result["prompt"] = prompt_info
     cases = result.get("cases")
+    rendered_count = 0
     if isinstance(cases, list):
         for case in cases:
             if isinstance(case, dict):
                 case["prompt_name"] = template_obj.name
                 case["prompt_version"] = template_obj.version
                 case["prompt_hash"] = template_obj.hash
+                if case.get("rendered_prompt_hash"):
+                    rendered_count += 1
     result["prompt_registry"] = {
         "registry_path": str(registry.path) if registry.path else None,
         "num_prompts": len(registry.names()),
         "history_entries": len(registry.history()),
+        "rendered_prompt_cases": rendered_count,
     }
     return result
 
@@ -503,6 +528,9 @@ def run_golden_with_prompt(
             results_path=None,
             baseline_path=baseline_path,
             agent_factory=agent_factory,
+            registry=registry,
+            prompt_name=prompt_name,
+            prompt_version=version,
         )
     except Exception as exc:  # noqa: BLE001 - fall back to stored results
         source = f"stored_fallback:{type(exc).__name__}"
@@ -523,6 +551,26 @@ def run_golden_with_prompt(
     )
     annotated["source"] = source
     return annotated
+
+
+def run_golden_v2_with_prompt(
+    registry: PromptRegistry,
+    prompt_name: str = "storydesk_answer",
+    version: int | None = None,
+    **kwargs,
+) -> dict:
+    """Run the Phase 10 golden v2 suite with a registered prompt."""
+    from .golden_v2 import run_golden_v2
+
+    kwargs.setdefault("results_path", None)
+    kwargs.setdefault("baseline_path", None)
+    kwargs.setdefault("dataset_results_path", None)
+    return run_golden_v2(
+        registry=registry,
+        prompt_name=prompt_name,
+        prompt_version=version,
+        **kwargs,
+    )
 
 
 def run_prompt_registry_demo(

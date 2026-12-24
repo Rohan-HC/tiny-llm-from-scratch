@@ -335,6 +335,101 @@ def test_run_golden_with_prompt_stub_agent(tmp_path):
     assert len(agent.queries) == 18
 
 
+def test_run_golden_with_prompt_renders_registered_prompt(tmp_path):
+    registry = default_registry(clock=_fixed_clock())
+    agent = _FakeGoldenAgent()
+    golden = run_golden_with_prompt(
+        registry,
+        prompt_name="storydesk_answer",
+        version=2,
+        agent_factory=lambda: agent,
+        baseline_path=str(tmp_path / "baseline.json"),
+    )
+    assert golden["prompt"]["version"] == 2
+    assert golden["prompt_registry"]["rendered_prompt_cases"] == 18
+    assert all(case["rendered_prompt_hash"] for case in golden["cases"])
+    assert golden["cases"][0]["rendered_prompt_preview"].startswith("System:")
+
+
+def test_render_storydesk_prompt_and_golden_v2_integration(tmp_path):
+    registry = default_registry(clock=_fixed_clock())
+    rendered, template = pr.render_storydesk_prompt(
+        registry,
+        "storydesk_answer",
+        2,
+        system_prompt="sys",
+        documents="docs",
+        question="q?",
+        tool_results="tools",
+    )
+    assert template.version == 2
+    assert "sys" in rendered
+    assert "docs" in rendered
+    assert "q?" in rendered
+    results = pr.run_golden_v2_with_prompt(
+        registry,
+        prompt_name="storydesk_answer",
+        version=2,
+        mode="stub",
+        results_path=None,
+        baseline_path=None,
+        dataset_results_path=None,
+        store_dir=tmp_path / "store",
+    )
+    assert results["prompt"]["name"] == "storydesk_answer"
+    assert results["prompt"]["version"] == 2
+    assert results["prompt"]["hash"] == template.hash
+    assert results["summary"]["passed"] == results["summary"]["total"]
+    assert results["summary"]["rendered_prompt_cases"] > 0
+    assert all(
+        case["prompt_version"] == 2 for case in results["cases"]
+    )
+
+
+def test_changing_registered_prompt_changes_golden_v2_rendered_prompt(tmp_path):
+    registry = default_registry(clock=_fixed_clock())
+    first = pr.run_golden_v2_with_prompt(
+        registry,
+        version=2,
+        mode="stub",
+        results_path=None,
+        baseline_path=None,
+        dataset_results_path=None,
+        store_dir=tmp_path / "first",
+    )
+    registry.register(
+        "storydesk_answer",
+        "CUSTOM PROMPT\nSystem: {system_prompt}\nDocuments:\n{documents}\n"
+        "Question: {question}\nAnswer:",
+        description="custom prompt",
+    )
+    second = pr.run_golden_v2_with_prompt(
+        registry,
+        mode="stub",
+        results_path=None,
+        baseline_path=None,
+        dataset_results_path=None,
+        store_dir=tmp_path / "second",
+    )
+    assert second["prompt"]["version"] == 3
+    assert second["prompt"]["hash"] != first["prompt"]["hash"]
+    first_case = next(
+        case
+        for case in first["cases"]
+        if case["case_id"] == "tool_use_calculator_called"
+    )
+    second_case = next(
+        case
+        for case in second["cases"]
+        if case["case_id"] == "tool_use_calculator_called"
+    )
+    assert (
+        second_case["rendered_prompt_hash"]
+        != first_case["rendered_prompt_hash"]
+    )
+    assert "CUSTOM PROMPT" in second_case["rendered_prompt_preview"]
+
+
 def test_run_prompt_registry_demo_with_stub_agent(tmp_path):
     results_path = tmp_path / "prompt_results.json"
     results = run_prompt_registry_demo(
