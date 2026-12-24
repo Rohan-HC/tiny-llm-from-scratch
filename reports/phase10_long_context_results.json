@@ -1,0 +1,1553 @@
+{
+  "verdict": "Multi-hop long-context: model 2-hop 0.867 / 3-hop 0.647 vs pattern 1.000/1.000; context-rot 128->512 0.858->0.675 (drop +0.183); LITM middle-minus-edges 128:-0.042, 256:+0.021, 512:+0.063",
+  "summary": {
+    "model_2hop_mean_accuracy": 0.8666666666666668,
+    "model_3hop_mean_accuracy": 0.6466666666666667,
+    "model_overall_mean_accuracy": 0.7566666666666668,
+    "pattern_2hop_mean_accuracy": 1.0,
+    "pattern_3hop_mean_accuracy": 1.0,
+    "context_rot_first_length": 128,
+    "context_rot_last_length": 512,
+    "context_rot_first_accuracy": 0.8583333333333333,
+    "context_rot_last_accuracy": 0.675,
+    "context_rot_drop": 0.18333333333333324,
+    "chance_accuracy": 0.16666666666666666,
+    "steps": 2000,
+    "eval_examples": 12,
+    "context_lengths": [
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "litm_lengths": [
+      128,
+      256,
+      512
+    ],
+    "context_rot_128_overall": 0.8583333333333333,
+    "context_rot_512_overall": 0.675,
+    "lost_in_middle_128_middle_minus_edges": -0.04166666666666674,
+    "lost_in_middle_256_middle_minus_edges": 0.02083333333333337,
+    "lost_in_middle_512_middle_minus_edges": 0.06250000000000011
+  },
+  "config": {
+    "data_dir": "data\\phase2\\clean",
+    "tokenizer": "data\\phase2\\clean\\tokenizer.json",
+    "steps": 2000,
+    "batch_size": 8,
+    "learning_rate": 0.003,
+    "eval_examples": 12,
+    "answer_loss_weight": 16.0,
+    "hop_prob": 0.5,
+    "context_lengths": [
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "litm_lengths": [
+      128,
+      256,
+      512
+    ],
+    "n_layer": 6,
+    "n_head": 4,
+    "n_embd": 128,
+    "block_size": 512,
+    "seed": 1337,
+    "device": "auto",
+    "resolved_device": "cuda"
+  },
+  "task": {
+    "door_colors": [
+      "red",
+      "blue",
+      "green",
+      "gold",
+      "black",
+      "white"
+    ],
+    "key_names": [
+      "alpha",
+      "beta",
+      "gamma",
+      "delta",
+      "omega",
+      "sigma"
+    ],
+    "chest_types": [
+      "box",
+      "safe",
+      "house",
+      "car",
+      "tree",
+      "ball"
+    ],
+    "room_names": [
+      "garden",
+      "attic",
+      "cellar",
+      "garage",
+      "kitchen",
+      "study"
+    ],
+    "templates": {
+      "hop1": "The {door} door uses the {key} key.",
+      "hop2": "The {key} key opens the {chest}.",
+      "hop3": "The {chest} is in the {room}.",
+      "query_2hop": "The key for the {door} door opens the",
+      "query_3hop": "The key for the {door} door opens the chest in the"
+    },
+    "context_lengths": [
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "litm_lengths": [
+      128,
+      256,
+      512
+    ],
+    "depths": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "depth_labels": [
+      "0%",
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "eval_examples": 12,
+    "eval_source": "data\\phase2\\clean\\val.bin",
+    "training_haystack_source": "data\\phase2\\clean\\train.bin",
+    "training_recipe": "mixed 2-hop/3-hop examples across context lengths; loss = LM CE + 16.0 * answer-token CE at the final query position"
+  },
+  "model": {
+    "config": {
+      "vocab_size": 1024,
+      "block_size": 512,
+      "n_layer": 6,
+      "n_head": 4,
+      "n_embd": 128,
+      "dropout": 0.0,
+      "tie_weights": true,
+      "pos_encoding": "rope",
+      "rope_theta": 10000.0,
+      "sliding_window": null
+    },
+    "params": 1320960,
+    "non_embedding_params": 1189888
+  },
+  "training": {
+    "steps": 2000,
+    "batch_size": 8,
+    "learning_rate": 0.003,
+    "min_lr": 0.0003,
+    "warmup_steps": 50,
+    "answer_loss_weight": 16.0,
+    "hop_prob": 0.5,
+    "train_lengths": [
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "seed": 1337,
+    "device": "cuda",
+    "amp_bf16": true,
+    "elapsed_s": 80.96354430005886,
+    "history": [
+      {
+        "step": 100,
+        "context_tokens": 512,
+        "loss": 46.733036041259766,
+        "lm_loss": 5.977458953857422,
+        "answer_loss": 2.5472235679626465,
+        "lr": 0.0029957956302501367,
+        "elapsed_s": 4.7829237000551075
+      },
+      {
+        "step": 200,
+        "context_tokens": 512,
+        "loss": 33.308067321777344,
+        "lm_loss": 5.816205978393555,
+        "answer_loss": 1.7182413339614868,
+        "lr": 0.0029612902515168847,
+        "elapsed_s": 8.435373699991032
+      },
+      {
+        "step": 300,
+        "context_tokens": 512,
+        "loss": 29.32916831970215,
+        "lm_loss": 5.763202667236328,
+        "answer_loss": 1.4728728532791138,
+        "lr": 0.002892823144058415,
+        "elapsed_s": 13.142912899958901
+      },
+      {
+        "step": 400,
+        "context_tokens": 512,
+        "loss": 29.225322723388672,
+        "lm_loss": 5.865124225616455,
+        "answer_loss": 1.460012435913086,
+        "lr": 0.0027921675699937856,
+        "elapsed_s": 18.694323000032455
+      },
+      {
+        "step": 500,
+        "context_tokens": 512,
+        "loss": 43.890174865722656,
+        "lm_loss": 5.9169158935546875,
+        "answer_loss": 2.373328685760498,
+        "lr": 0.002661930455819331,
+        "elapsed_s": 22.885840700007975
+      },
+      {
+        "step": 600,
+        "context_tokens": 512,
+        "loss": 33.92372131347656,
+        "lm_loss": 5.710902214050293,
+        "answer_loss": 1.7633012533187866,
+        "lr": 0.002505484874381761,
+        "elapsed_s": 27.050825800048187
+      },
+      {
+        "step": 700,
+        "context_tokens": 512,
+        "loss": 28.225238800048828,
+        "lm_loss": 5.809525012969971,
+        "answer_loss": 1.400982141494751,
+        "lr": 0.0023268826840632272,
+        "elapsed_s": 30.87630150001496
+      },
+      {
+        "step": 800,
+        "context_tokens": 512,
+        "loss": 30.151412963867188,
+        "lm_loss": 5.842194557189941,
+        "answer_loss": 1.5193262100219727,
+        "lr": 0.002130749587777567,
+        "elapsed_s": 34.7230974000413
+      },
+      {
+        "step": 900,
+        "context_tokens": 512,
+        "loss": 24.421934127807617,
+        "lm_loss": 5.7401652336120605,
+        "answer_loss": 1.1676105260849,
+        "lr": 0.0019221653296946043,
+        "elapsed_s": 39.150902200024575
+      },
+      {
+        "step": 1000,
+        "context_tokens": 512,
+        "loss": 32.42229080200195,
+        "lm_loss": 5.851040363311768,
+        "answer_loss": 1.660703182220459,
+        "lr": 0.0017065321325344194,
+        "elapsed_s": 42.696120899985544
+      },
+      {
+        "step": 1100,
+        "context_tokens": 512,
+        "loss": 40.29677963256836,
+        "lm_loss": 5.682178974151611,
+        "answer_loss": 2.163412570953369,
+        "lr": 0.0014894347828365562,
+        "elapsed_s": 46.31707310001366
+      },
+      {
+        "step": 1200,
+        "context_tokens": 512,
+        "loss": 26.479055404663086,
+        "lm_loss": 5.598505020141602,
+        "answer_loss": 1.3050343990325928,
+        "lr": 0.0012764959879221988,
+        "elapsed_s": 49.94086309999693
+      },
+      {
+        "step": 1300,
+        "context_tokens": 512,
+        "loss": 26.910593032836914,
+        "lm_loss": 5.577627182006836,
+        "answer_loss": 1.3333103656768799,
+        "lr": 0.001073230750728028,
+        "elapsed_s": 53.446978699998
+      },
+      {
+        "step": 1400,
+        "context_tokens": 512,
+        "loss": 33.091129302978516,
+        "lm_loss": 5.589387893676758,
+        "answer_loss": 1.7188588380813599,
+        "lr": 0.0008849035341270582,
+        "elapsed_s": 57.24409409996588
+      },
+      {
+        "step": 1500,
+        "context_tokens": 512,
+        "loss": 24.349361419677734,
+        "lm_loss": 5.4706034660339355,
+        "answer_loss": 1.179922342300415,
+        "lr": 0.000716391914105519,
+        "elapsed_s": 61.09299190004822
+      },
+      {
+        "step": 1600,
+        "context_tokens": 512,
+        "loss": 12.517498970031738,
+        "lm_loss": 5.506989479064941,
+        "answer_loss": 0.4381568431854248,
+        "lr": 0.0005720602531068886,
+        "elapsed_s": 64.8672227000352
+      },
+      {
+        "step": 1700,
+        "context_tokens": 512,
+        "loss": 20.930381774902344,
+        "lm_loss": 5.419679164886475,
+        "answer_loss": 0.9694188833236694,
+        "lr": 0.00045564666533709974,
+        "elapsed_s": 68.94100540003274
+      },
+      {
+        "step": 1800,
+        "context_tokens": 512,
+        "loss": 22.532470703125,
+        "lm_loss": 5.3843793869018555,
+        "answer_loss": 1.0717556476593018,
+        "lr": 0.0003701662015701454,
+        "elapsed_s": 73.20813000004273
+      },
+      {
+        "step": 1900,
+        "context_tokens": 512,
+        "loss": 22.262062072753906,
+        "lm_loss": 5.366415977478027,
+        "answer_loss": 1.0559778213500977,
+        "lr": 0.00031783276091676925,
+        "elapsed_s": 77.1093455000082
+      },
+      {
+        "step": 2000,
+        "context_tokens": 512,
+        "loss": 15.103418350219727,
+        "lm_loss": 5.315629959106445,
+        "answer_loss": 0.6117367744445801,
+        "lr": 0.00030000175200040226,
+        "elapsed_s": 80.96314909995999
+      }
+    ]
+  },
+  "context_rot": {
+    "lengths": [
+      128,
+      192,
+      256,
+      384,
+      512
+    ],
+    "depths": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "depth_labels": [
+      "0%",
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "by_length": {
+      "128": {
+        "2hop": {
+          "mean_accuracy": 1.0,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9675200780232748,
+              "mrr": 1.0
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9671109517415365,
+              "mrr": 1.0
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9662609895070394,
+              "mrr": 1.0
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9678989251454672,
+              "mrr": 1.0
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9676201343536377,
+              "mrr": 1.0
+            }
+          },
+          "summary": {
+            "mean_accuracy": 1.0,
+            "edge_accuracy": 1.0,
+            "middle_accuracy": 1.0,
+            "middle_minus_edges": 0.0,
+            "best_depth": "0%",
+            "best_accuracy": 1.0,
+            "worst_depth": "0%",
+            "worst_accuracy": 1.0
+          }
+        },
+        "3hop": {
+          "mean_accuracy": 0.7166666666666666,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5399481455485026,
+              "mrr": 0.875
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.539516806602478,
+              "mrr": 0.8333333333333334
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5121674140294393,
+              "mrr": 0.8125
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5167632897694906,
+              "mrr": 0.875
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5285791556040446,
+              "mrr": 0.875
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.7166666666666666,
+            "edge_accuracy": 0.75,
+            "middle_accuracy": 0.6666666666666666,
+            "middle_minus_edges": -0.08333333333333337,
+            "best_depth": "0%",
+            "best_accuracy": 0.75,
+            "worst_depth": "25%",
+            "worst_accuracy": 0.6666666666666666
+          }
+        },
+        "overall_mean_accuracy": 0.8583333333333333
+      },
+      "192": {
+        "2hop": {
+          "mean_accuracy": 0.9833333333333334,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9028077125549316,
+              "mrr": 1.0
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9014976819356283,
+              "mrr": 1.0
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.8808034261067709,
+              "mrr": 1.0
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.9166666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.8339967727661133,
+              "mrr": 0.9583333333333334
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9076453844706217,
+              "mrr": 1.0
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.9833333333333334,
+            "edge_accuracy": 1.0,
+            "middle_accuracy": 1.0,
+            "middle_minus_edges": 0.0,
+            "best_depth": "0%",
+            "best_accuracy": 1.0,
+            "worst_depth": "75%",
+            "worst_accuracy": 0.9166666666666666
+          }
+        },
+        "3hop": {
+          "mean_accuracy": 0.8166666666666668,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.4922958215077718,
+              "mrr": 0.8333333333333334
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.538346529006958,
+              "mrr": 0.9027777512868246
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5396059354146322,
+              "mrr": 0.9027777512868246
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5528752009073893,
+              "mrr": 0.9027777512868246
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.548225482304891,
+              "mrr": 0.9027777512868246
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.8166666666666668,
+            "edge_accuracy": 0.7916666666666667,
+            "middle_accuracy": 0.8333333333333334,
+            "middle_minus_edges": 0.04166666666666663,
+            "best_depth": "25%",
+            "best_accuracy": 0.8333333333333334,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.75
+          }
+        },
+        "overall_mean_accuracy": 0.9000000000000001
+      },
+      "256": {
+        "2hop": {
+          "mean_accuracy": 0.8333333333333334,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.9166666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7786696751912435,
+              "mrr": 0.9375
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.8061995506286621,
+              "mrr": 0.9027777512868246
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7299052079518636,
+              "mrr": 0.9027778307596842
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7456453641255697,
+              "mrr": 0.875
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7477900981903076,
+              "mrr": 0.9027777512868246
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.8333333333333334,
+            "edge_accuracy": 0.875,
+            "middle_accuracy": 0.8333333333333334,
+            "middle_minus_edges": -0.04166666666666663,
+            "best_depth": "0%",
+            "best_accuracy": 0.9166666666666666,
+            "worst_depth": "75%",
+            "worst_accuracy": 0.75
+          }
+        },
+        "3hop": {
+          "mean_accuracy": 0.6,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.5,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5550885995229086,
+              "mrr": 0.7222221692403158
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5660466353098551,
+              "mrr": 0.7638888359069824
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5997050603230795,
+              "mrr": 0.8333333333333334
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5811527570088705,
+              "mrr": 0.7777778307596842
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5870145956675211,
+              "mrr": 0.8194444179534912
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.6,
+            "edge_accuracy": 0.5833333333333333,
+            "middle_accuracy": 0.6666666666666666,
+            "middle_minus_edges": 0.08333333333333337,
+            "best_depth": "50%",
+            "best_accuracy": 0.6666666666666666,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.5
+          }
+        },
+        "overall_mean_accuracy": 0.7166666666666667
+      },
+      "384": {
+        "2hop": {
+          "mean_accuracy": 0.7333333333333333,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6348790327707926,
+              "mrr": 0.8333333333333334
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.690738836924235,
+              "mrr": 0.875
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6939171155293783,
+              "mrr": 0.875
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6911117235819498,
+              "mrr": 0.875
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6923060417175293,
+              "mrr": 0.875
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.7333333333333333,
+            "edge_accuracy": 0.7083333333333333,
+            "middle_accuracy": 0.75,
+            "middle_minus_edges": 0.04166666666666674,
+            "best_depth": "25%",
+            "best_accuracy": 0.75,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.6666666666666666
+          }
+        },
+        "3hop": {
+          "mean_accuracy": 0.5333333333333334,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.5,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.4232178529103597,
+              "mrr": 0.6833333174387614
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.4398821194966634,
+              "mrr": 0.7388888994852701
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.48550577958424884,
+              "mrr": 0.7249999841054281
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.5,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.4899659554163615,
+              "mrr": 0.6763888994852701
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.5,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5206308762232462,
+              "mrr": 0.7152777512868246
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.5333333333333334,
+            "edge_accuracy": 0.5,
+            "middle_accuracy": 0.5833333333333334,
+            "middle_minus_edges": 0.08333333333333337,
+            "best_depth": "25%",
+            "best_accuracy": 0.5833333333333334,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.5
+          }
+        },
+        "overall_mean_accuracy": 0.6333333333333333
+      },
+      "512": {
+        "2hop": {
+          "mean_accuracy": 0.7833333333333334,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6490163008371989,
+              "mrr": 0.8402778307596842
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6488854885101318,
+              "mrr": 0.8402778307596842
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7157204945882162,
+              "mrr": 0.881944497426351
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7168301741282145,
+              "mrr": 0.881944497426351
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6657601197560629,
+              "mrr": 0.8402778307596842
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.7833333333333334,
+            "edge_accuracy": 0.75,
+            "middle_accuracy": 0.8333333333333334,
+            "middle_minus_edges": 0.08333333333333337,
+            "best_depth": "50%",
+            "best_accuracy": 0.8333333333333334,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.75
+          }
+        },
+        "3hop": {
+          "mean_accuracy": 0.5666666666666667,
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.4166666666666667,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.34408247470855713,
+              "mrr": 0.6111111243565878
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.5,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.35462069511413574,
+              "mrr": 0.6736111640930176
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.41798444588979083,
+              "mrr": 0.7222222487131754
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5479888916015625,
+              "mrr": 0.8055555820465088
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5572976271311442,
+              "mrr": 0.819444497426351
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.5666666666666667,
+            "edge_accuracy": 0.5416666666666666,
+            "middle_accuracy": 0.5833333333333334,
+            "middle_minus_edges": 0.04166666666666674,
+            "best_depth": "75%",
+            "best_accuracy": 0.6666666666666666,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.4166666666666667
+          }
+        },
+        "overall_mean_accuracy": 0.675
+      }
+    },
+    "overall_curve": [
+      {
+        "length": 128,
+        "overall_mean_accuracy": 0.8583333333333333,
+        "2hop_mean_accuracy": 1.0,
+        "3hop_mean_accuracy": 0.7166666666666666
+      },
+      {
+        "length": 192,
+        "overall_mean_accuracy": 0.9000000000000001,
+        "2hop_mean_accuracy": 0.9833333333333334,
+        "3hop_mean_accuracy": 0.8166666666666668
+      },
+      {
+        "length": 256,
+        "overall_mean_accuracy": 0.7166666666666667,
+        "2hop_mean_accuracy": 0.8333333333333334,
+        "3hop_mean_accuracy": 0.6
+      },
+      {
+        "length": 384,
+        "overall_mean_accuracy": 0.6333333333333333,
+        "2hop_mean_accuracy": 0.7333333333333333,
+        "3hop_mean_accuracy": 0.5333333333333334
+      },
+      {
+        "length": 512,
+        "overall_mean_accuracy": 0.675,
+        "2hop_mean_accuracy": 0.7833333333333334,
+        "3hop_mean_accuracy": 0.5666666666666667
+      }
+    ],
+    "drop_first_to_last": 0.18333333333333324
+  },
+  "lost_in_the_middle": {
+    "lengths": [
+      128,
+      256,
+      512
+    ],
+    "depths": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "depth_labels": [
+      "0%",
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "by_length": {
+      "128": {
+        "2hop": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9675200780232748,
+              "mrr": 1.0
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9671109517415365,
+              "mrr": 1.0
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9662609895070394,
+              "mrr": 1.0
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9678989251454672,
+              "mrr": 1.0
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 1.0,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.9676201343536377,
+              "mrr": 1.0
+            }
+          },
+          "summary": {
+            "mean_accuracy": 1.0,
+            "edge_accuracy": 1.0,
+            "middle_accuracy": 1.0,
+            "middle_minus_edges": 0.0,
+            "best_depth": "0%",
+            "best_accuracy": 1.0,
+            "worst_depth": "0%",
+            "worst_accuracy": 1.0
+          }
+        },
+        "3hop": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5399481455485026,
+              "mrr": 0.875
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.539516806602478,
+              "mrr": 0.8333333333333334
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5121674140294393,
+              "mrr": 0.8125
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5167632897694906,
+              "mrr": 0.875
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5285791556040446,
+              "mrr": 0.875
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.7166666666666666,
+            "edge_accuracy": 0.75,
+            "middle_accuracy": 0.6666666666666666,
+            "middle_minus_edges": -0.08333333333333337,
+            "best_depth": "0%",
+            "best_accuracy": 0.75,
+            "worst_depth": "25%",
+            "worst_accuracy": 0.6666666666666666
+          }
+        },
+        "overall": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 24,
+              "accuracy": 0.875,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7537341117858887,
+              "mrr": 0.9375
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 24,
+              "accuracy": 0.8333333333333333,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7533138791720073,
+              "mrr": 0.9166666666666667
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 24,
+              "accuracy": 0.8333333333333333,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7392142017682394,
+              "mrr": 0.90625
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 24,
+              "accuracy": 0.875,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7423311074574789,
+              "mrr": 0.9375
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 24,
+              "accuracy": 0.875,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7480996449788411,
+              "mrr": 0.9375
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.8583333333333332,
+            "edge_accuracy": 0.875,
+            "middle_accuracy": 0.8333333333333333,
+            "middle_minus_edges": -0.04166666666666674,
+            "best_depth": "0%",
+            "best_accuracy": 0.875,
+            "worst_depth": "25%",
+            "worst_accuracy": 0.8333333333333333
+          }
+        }
+      },
+      "256": {
+        "2hop": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.9166666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7786696751912435,
+              "mrr": 0.9375
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.8061995506286621,
+              "mrr": 0.9027777512868246
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7299052079518636,
+              "mrr": 0.9027778307596842
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7456453641255697,
+              "mrr": 0.875
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7477900981903076,
+              "mrr": 0.9027777512868246
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.8333333333333334,
+            "edge_accuracy": 0.875,
+            "middle_accuracy": 0.8333333333333334,
+            "middle_minus_edges": -0.04166666666666663,
+            "best_depth": "0%",
+            "best_accuracy": 0.9166666666666666,
+            "worst_depth": "75%",
+            "worst_accuracy": 0.75
+          }
+        },
+        "3hop": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.5,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5550885995229086,
+              "mrr": 0.7222221692403158
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5660466353098551,
+              "mrr": 0.7638888359069824
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5997050603230795,
+              "mrr": 0.8333333333333334
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5811527570088705,
+              "mrr": 0.7777778307596842
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5870145956675211,
+              "mrr": 0.8194444179534912
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.6,
+            "edge_accuracy": 0.5833333333333333,
+            "middle_accuracy": 0.6666666666666666,
+            "middle_minus_edges": 0.08333333333333337,
+            "best_depth": "50%",
+            "best_accuracy": 0.6666666666666666,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.5
+          }
+        },
+        "overall": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 24,
+              "accuracy": 0.7083333333333333,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.666879137357076,
+              "mrr": 0.829861084620158
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 24,
+              "accuracy": 0.7083333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6861230929692586,
+              "mrr": 0.8333332935969036
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 24,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6648051341374716,
+              "mrr": 0.8680555820465088
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 24,
+              "accuracy": 0.6666666666666667,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6633990605672201,
+              "mrr": 0.826388915379842
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 24,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6674023469289143,
+              "mrr": 0.861111084620158
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.7166666666666667,
+            "edge_accuracy": 0.7291666666666666,
+            "middle_accuracy": 0.75,
+            "middle_minus_edges": 0.02083333333333337,
+            "best_depth": "50%",
+            "best_accuracy": 0.75,
+            "worst_depth": "75%",
+            "worst_accuracy": 0.6666666666666667
+          }
+        }
+      },
+      "512": {
+        "2hop": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6490163008371989,
+              "mrr": 0.8402778307596842
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6488854885101318,
+              "mrr": 0.8402778307596842
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7157204945882162,
+              "mrr": 0.881944497426351
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.8333333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.7168301741282145,
+              "mrr": 0.881944497426351
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6657601197560629,
+              "mrr": 0.8402778307596842
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.7833333333333334,
+            "edge_accuracy": 0.75,
+            "middle_accuracy": 0.8333333333333334,
+            "middle_minus_edges": 0.08333333333333337,
+            "best_depth": "50%",
+            "best_accuracy": 0.8333333333333334,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.75
+          }
+        },
+        "3hop": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 12,
+              "accuracy": 0.4166666666666667,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.34408247470855713,
+              "mrr": 0.6111111243565878
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 12,
+              "accuracy": 0.5,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.35462069511413574,
+              "mrr": 0.6736111640930176
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 12,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.41798444588979083,
+              "mrr": 0.7222222487131754
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5479888916015625,
+              "mrr": 0.8055555820465088
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 12,
+              "accuracy": 0.6666666666666666,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5572976271311442,
+              "mrr": 0.819444497426351
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.5666666666666667,
+            "edge_accuracy": 0.5416666666666666,
+            "middle_accuracy": 0.5833333333333334,
+            "middle_minus_edges": 0.04166666666666674,
+            "best_depth": "75%",
+            "best_accuracy": 0.6666666666666666,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.4166666666666667
+          }
+        },
+        "overall": {
+          "depth_curves": {
+            "0%": {
+              "depth": 0.0,
+              "n": 24,
+              "accuracy": 0.5833333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.496549387772878,
+              "mrr": 0.725694477558136
+            },
+            "25%": {
+              "depth": 0.25,
+              "n": 24,
+              "accuracy": 0.625,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5017530918121338,
+              "mrr": 0.7569444974263508
+            },
+            "50%": {
+              "depth": 0.5,
+              "n": 24,
+              "accuracy": 0.7083333333333334,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.5668524702390035,
+              "mrr": 0.8020833730697632
+            },
+            "75%": {
+              "depth": 0.75,
+              "n": 24,
+              "accuracy": 0.75,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6324095328648884,
+              "mrr": 0.8437500397364299
+            },
+            "100%": {
+              "depth": 1.0,
+              "n": 24,
+              "accuracy": 0.7083333333333333,
+              "top5_accuracy": 1.0,
+              "mean_answer_prob": 0.6115288734436035,
+              "mrr": 0.8298611640930176
+            }
+          },
+          "summary": {
+            "mean_accuracy": 0.675,
+            "edge_accuracy": 0.6458333333333333,
+            "middle_accuracy": 0.7083333333333334,
+            "middle_minus_edges": 0.06250000000000011,
+            "best_depth": "75%",
+            "best_accuracy": 0.75,
+            "worst_depth": "0%",
+            "worst_accuracy": 0.5833333333333334
+          }
+        }
+      }
+    }
+  },
+  "pattern_baseline": {
+    "by_length": {
+      "128": {
+        "2hop": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "3hop": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      },
+      "192": {
+        "2hop": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "3hop": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      },
+      "256": {
+        "2hop": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "3hop": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      },
+      "384": {
+        "2hop": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "3hop": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      },
+      "512": {
+        "2hop": {
+          "n": 60,
+          "accuracy": 1.0
+        },
+        "3hop": {
+          "n": 60,
+          "accuracy": 1.0
+        }
+      }
+    },
+    "2hop_mean_accuracy": 1.0,
+    "3hop_mean_accuracy": 1.0
+  },
+  "caveats": [
+    "The model is a 6-layer 128-dim GPT trained from scratch on synthetic multi-hop templates; it is a small-scale probe, not a frontier long-context model.",
+    "Haystacks come from the TinyStories validation split; needles are inserted as a contiguous block at the chosen depth.",
+    "The pattern baseline is a regex retriever over decoded context text and is an oracle-like upper bound for these templates, not a neural baseline.",
+    "Context-rot accuracy averages the five depth curves for each length; lost-in-the-middle uses the same depth curves at 128, 256, and 512 tokens."
+  ]
+}

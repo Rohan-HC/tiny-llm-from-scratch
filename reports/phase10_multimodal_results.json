@@ -1,0 +1,6539 @@
+{
+  "verdict": "OCR MLP 100.0% clean / 87.5% noisy; UI grounding 100.0% IoU hit (100.0% center); audio ok: ASR mean 1.94s (RTF 0.75), response start 2.24s, WER 0.06.",
+  "summary": {
+    "ocr_mlp_clean_accuracy": 1.0,
+    "ocr_mlp_noisy_accuracy": 0.875,
+    "ocr_centroid_clean_accuracy": 0.595,
+    "ocr_centroid_noisy_accuracy": 0.53,
+    "ocr_num_train": 800,
+    "ocr_num_test": 200,
+    "ocr_params": 50890,
+    "ui_iou_hit_rate": 1.0,
+    "ui_text_query_accuracy": 1.0,
+    "ui_description_query_accuracy": 1.0,
+    "ui_center_hit_rate": 1.0,
+    "ui_label_resolution_accuracy": 1.0,
+    "ui_mean_iou": 0.9861248513419439,
+    "ui_mean_center_distance_px": 25.43200899906754,
+    "ui_num_queries": 144,
+    "ui_num_screens": 12,
+    "ui_center_prior_center_hit_rate": 0.0,
+    "audio_status": "ok",
+    "audio_blocked": false,
+    "audio_blocker": null,
+    "audio_num_utterances": 3,
+    "asr_mean_latency_s": 1.9449409333368142,
+    "asr_mean_rtf": 0.7469124451571538,
+    "audio_mean_wer": 0.05555555555555555,
+    "turn_taking_mean_response_start_s": 2.2449447666605313,
+    "turn_taking_mean_latency_s": 2.939454566679584,
+    "turn_taking_success_rate": 0.0,
+    "turn_taking_success_rate_at_5s": 1.0
+  },
+  "config": {
+    "seed": 1337,
+    "num_train_digits": 800,
+    "num_test_digits": 200,
+    "ocr_epochs": 12,
+    "num_ui_screens": 12,
+    "skip_audio": false,
+    "audio_device": "cpu",
+    "audio_compute_type": "int8",
+    "whisper_model": "base",
+    "audio_timeout": 60
+  },
+  "ocr": {
+    "num_train": 800,
+    "num_test": 200,
+    "image_size": 28,
+    "noise_level": 0.35,
+    "model": {
+      "type": "numpy_mlp",
+      "input_dim": 784,
+      "hidden_dim": 64,
+      "classes": 10,
+      "params": 50890
+    },
+    "train": {
+      "epochs": 12,
+      "batch_size": 32,
+      "lr": 0.01,
+      "final_loss": 0.0016197329480201006,
+      "elapsed_s": 0.24432449997402728
+    },
+    "mlp": {
+      "clean_accuracy": 1.0,
+      "noisy_accuracy": 0.875,
+      "per_digit_accuracy": {
+        "0": 1.0,
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "7": 1.0,
+        "8": 1.0,
+        "9": 1.0
+      },
+      "confusion": [
+        [
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          20
+        ]
+      ]
+    },
+    "centroid": {
+      "clean_accuracy": 0.595,
+      "noisy_accuracy": 0.53
+    },
+    "chance_accuracy": 0.1
+  },
+  "ui_grounding": {
+    "num_screens": 12,
+    "num_queries": 144,
+    "iou_threshold": 0.5,
+    "overall": {
+      "n": 144,
+      "iou_hit_rate": 1.0,
+      "center_hit_rate": 1.0,
+      "label_resolution_accuracy": 1.0,
+      "mean_iou": 0.9861248513419439,
+      "mean_center_distance_px": 25.43200899906754,
+      "mean_score": 0.9999777669224683
+    },
+    "by_query_type": {
+      "text": {
+        "n": 72,
+        "iou_hit_rate": 1.0,
+        "center_hit_rate": 1.0,
+        "label_resolution_accuracy": 1.0,
+        "mean_iou": 0.9861248513419439,
+        "mean_center_distance_px": 25.43200899906754,
+        "mean_score": 0.9999777669224683
+      },
+      "description": {
+        "n": 72,
+        "iou_hit_rate": 1.0,
+        "center_hit_rate": 1.0,
+        "label_resolution_accuracy": 1.0,
+        "mean_iou": 0.9861248513419439,
+        "mean_center_distance_px": 25.43200899906754,
+        "mean_score": 0.9999777669224683
+      }
+    },
+    "by_kind": {
+      "button": {
+        "n": 52,
+        "iou_hit_rate": 1.0,
+        "center_hit_rate": 1.0,
+        "label_resolution_accuracy": 1.0,
+        "mean_iou": 0.9921280642434489,
+        "mean_center_distance_px": 0.21153846153846154,
+        "mean_score": 0.9999826544007598
+      },
+      "field": {
+        "n": 52,
+        "iou_hit_rate": 1.0,
+        "center_hit_rate": 1.0,
+        "label_resolution_accuracy": 1.0,
+        "mean_iou": 0.977075973700101,
+        "mean_center_distance_px": 63.44230769230769,
+        "mean_score": 0.9999825124492804
+      },
+      "checkbox": {
+        "n": 24,
+        "iou_hit_rate": 1.0,
+        "center_hit_rate": 1.0,
+        "label_resolution_accuracy": 1.0,
+        "mean_iou": 0.993411000763942,
+        "mean_center_distance_px": 14.342053994405239,
+        "mean_score": 0.9999481365543379
+      },
+      "label": {
+        "n": 16,
+        "iou_hit_rate": 1.0,
+        "center_hit_rate": 1.0,
+        "label_resolution_accuracy": 1.0,
+        "mean_iou": 0.985094037615046,
+        "mean_center_distance_px": 0.5,
+        "mean_score": 0.999990905208077
+      }
+    },
+    "center_prior": {
+      "center_hit_rate": 0.0,
+      "iou_hit_rate": 0.0
+    },
+    "screens": [
+      {
+        "screen_id": "screen_00",
+        "theme": "light",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_00_0",
+            "kind": "button",
+            "text": "Save",
+            "description": "the button that stores your changes",
+            "element_bbox": [
+              19,
+              63,
+              96,
+              96
+            ],
+            "text_bbox": [
+              37,
+              73,
+              78,
+              86
+            ]
+          },
+          {
+            "element_id": "screen_00_1",
+            "kind": "button",
+            "text": "Cancel",
+            "description": "the button that closes without saving",
+            "element_bbox": [
+              251,
+              60,
+              343,
+              93
+            ],
+            "text_bbox": [
+              269,
+              70,
+              325,
+              83
+            ]
+          },
+          {
+            "element_id": "screen_00_2",
+            "kind": "button",
+            "text": "Submit",
+            "description": "the button that sends the form",
+            "element_bbox": [
+              19,
+              149,
+              111,
+              182
+            ],
+            "text_bbox": [
+              37,
+              159,
+              93,
+              172
+            ]
+          },
+          {
+            "element_id": "screen_00_3",
+            "kind": "button",
+            "text": "Delete",
+            "description": "the button that removes the selected item",
+            "element_bbox": [
+              251,
+              142,
+              339,
+              175
+            ],
+            "text_bbox": [
+              269,
+              152,
+              321,
+              165
+            ]
+          },
+          {
+            "element_id": "screen_00_4",
+            "kind": "button",
+            "text": "Settings",
+            "description": "the control for preferences",
+            "element_bbox": [
+              22,
+              230,
+              123,
+              267
+            ],
+            "text_bbox": [
+              40,
+              240,
+              105,
+              257
+            ]
+          },
+          {
+            "element_id": "screen_00_5",
+            "kind": "field",
+            "text": "Search",
+            "description": "the box for finding content",
+            "element_bbox": [
+              246,
+              235,
+              456,
+              270
+            ],
+            "text_bbox": [
+              256,
+              246,
+              313,
+              259
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_01",
+        "theme": "dark",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_01_0",
+            "kind": "button",
+            "text": "Delete",
+            "description": "the button that removes the selected item",
+            "element_bbox": [
+              17,
+              62,
+              105,
+              95
+            ],
+            "text_bbox": [
+              35,
+              72,
+              87,
+              85
+            ]
+          },
+          {
+            "element_id": "screen_01_1",
+            "kind": "button",
+            "text": "Settings",
+            "description": "the control for preferences",
+            "element_bbox": [
+              244,
+              60,
+              345,
+              97
+            ],
+            "text_bbox": [
+              262,
+              70,
+              327,
+              87
+            ]
+          },
+          {
+            "element_id": "screen_01_2",
+            "kind": "field",
+            "text": "Search",
+            "description": "the box for finding content",
+            "element_bbox": [
+              10,
+              143,
+              220,
+              178
+            ],
+            "text_bbox": [
+              20,
+              154,
+              77,
+              167
+            ]
+          },
+          {
+            "element_id": "screen_01_3",
+            "kind": "field",
+            "text": "Email",
+            "description": "the field for your mail address",
+            "element_bbox": [
+              249,
+              143,
+              459,
+              178
+            ],
+            "text_bbox": [
+              259,
+              154,
+              304,
+              167
+            ]
+          },
+          {
+            "element_id": "screen_01_4",
+            "kind": "field",
+            "text": "Password",
+            "description": "the field for your secret passcode",
+            "element_bbox": [
+              10,
+              229,
+              220,
+              264
+            ],
+            "text_bbox": [
+              20,
+              240,
+              99,
+              253
+            ]
+          },
+          {
+            "element_id": "screen_01_5",
+            "kind": "field",
+            "text": "Username",
+            "description": "the field for your account name",
+            "element_bbox": [
+              250,
+              225,
+              460,
+              260
+            ],
+            "text_bbox": [
+              260,
+              236,
+              343,
+              249
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_02",
+        "theme": "light",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_02_0",
+            "kind": "field",
+            "text": "Email",
+            "description": "the field for your mail address",
+            "element_bbox": [
+              14,
+              61,
+              224,
+              96
+            ],
+            "text_bbox": [
+              24,
+              72,
+              69,
+              85
+            ]
+          },
+          {
+            "element_id": "screen_02_1",
+            "kind": "field",
+            "text": "Password",
+            "description": "the field for your secret passcode",
+            "element_bbox": [
+              251,
+              57,
+              461,
+              92
+            ],
+            "text_bbox": [
+              261,
+              68,
+              340,
+              81
+            ]
+          },
+          {
+            "element_id": "screen_02_2",
+            "kind": "field",
+            "text": "Username",
+            "description": "the field for your account name",
+            "element_bbox": [
+              22,
+              141,
+              232,
+              176
+            ],
+            "text_bbox": [
+              32,
+              152,
+              115,
+              165
+            ]
+          },
+          {
+            "element_id": "screen_02_3",
+            "kind": "field",
+            "text": "Phone",
+            "description": "the field for your telephone number",
+            "element_bbox": [
+              251,
+              142,
+              461,
+              177
+            ],
+            "text_bbox": [
+              261,
+              153,
+              313,
+              166
+            ]
+          },
+          {
+            "element_id": "screen_02_4",
+            "kind": "field",
+            "text": "Address",
+            "description": "the field for your street location",
+            "element_bbox": [
+              11,
+              233,
+              221,
+              268
+            ],
+            "text_bbox": [
+              21,
+              244,
+              88,
+              257
+            ]
+          },
+          {
+            "element_id": "screen_02_5",
+            "kind": "checkbox",
+            "text": "Remember me",
+            "description": "the checkbox to stay signed in",
+            "element_bbox": [
+              241,
+              234,
+              388,
+              252
+            ],
+            "text_bbox": [
+              269,
+              236,
+              388,
+              249
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_03",
+        "theme": "dark",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_03_0",
+            "kind": "field",
+            "text": "Phone",
+            "description": "the field for your telephone number",
+            "element_bbox": [
+              13,
+              61,
+              223,
+              96
+            ],
+            "text_bbox": [
+              23,
+              72,
+              75,
+              85
+            ]
+          },
+          {
+            "element_id": "screen_03_1",
+            "kind": "field",
+            "text": "Address",
+            "description": "the field for your street location",
+            "element_bbox": [
+              241,
+              56,
+              451,
+              91
+            ],
+            "text_bbox": [
+              251,
+              67,
+              318,
+              80
+            ]
+          },
+          {
+            "element_id": "screen_03_2",
+            "kind": "checkbox",
+            "text": "Remember me",
+            "description": "the checkbox to stay signed in",
+            "element_bbox": [
+              21,
+              142,
+              168,
+              160
+            ],
+            "text_bbox": [
+              49,
+              144,
+              168,
+              157
+            ]
+          },
+          {
+            "element_id": "screen_03_3",
+            "kind": "checkbox",
+            "text": "Subscribe",
+            "description": "the checkbox for newsletter updates",
+            "element_bbox": [
+              241,
+              144,
+              349,
+              162
+            ],
+            "text_bbox": [
+              269,
+              146,
+              349,
+              159
+            ]
+          },
+          {
+            "element_id": "screen_03_4",
+            "kind": "checkbox",
+            "text": "Dark mode",
+            "description": "the checkbox for night theme",
+            "element_bbox": [
+              13,
+              230,
+              129,
+              248
+            ],
+            "text_bbox": [
+              41,
+              232,
+              129,
+              245
+            ]
+          },
+          {
+            "element_id": "screen_03_5",
+            "kind": "label",
+            "text": "Profile",
+            "description": "the section for your account",
+            "element_bbox": [
+              241,
+              225,
+              300,
+              246
+            ],
+            "text_bbox": [
+              245,
+              229,
+              296,
+              242
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_04",
+        "theme": "light",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_04_0",
+            "kind": "checkbox",
+            "text": "Subscribe",
+            "description": "the checkbox for newsletter updates",
+            "element_bbox": [
+              10,
+              57,
+              118,
+              75
+            ],
+            "text_bbox": [
+              38,
+              59,
+              118,
+              72
+            ]
+          },
+          {
+            "element_id": "screen_04_1",
+            "kind": "checkbox",
+            "text": "Dark mode",
+            "description": "the checkbox for night theme",
+            "element_bbox": [
+              249,
+              59,
+              365,
+              77
+            ],
+            "text_bbox": [
+              277,
+              61,
+              365,
+              74
+            ]
+          },
+          {
+            "element_id": "screen_04_2",
+            "kind": "label",
+            "text": "Profile",
+            "description": "the section for your account",
+            "element_bbox": [
+              6,
+              141,
+              65,
+              162
+            ],
+            "text_bbox": [
+              10,
+              145,
+              61,
+              158
+            ]
+          },
+          {
+            "element_id": "screen_04_3",
+            "kind": "label",
+            "text": "Notifications",
+            "description": "the section for alerts",
+            "element_bbox": [
+              247,
+              140,
+              353,
+              161
+            ],
+            "text_bbox": [
+              251,
+              144,
+              349,
+              157
+            ]
+          },
+          {
+            "element_id": "screen_04_4",
+            "kind": "button",
+            "text": "Save",
+            "description": "the button that stores your changes",
+            "element_bbox": [
+              14,
+              228,
+              91,
+              261
+            ],
+            "text_bbox": [
+              32,
+              238,
+              73,
+              251
+            ]
+          },
+          {
+            "element_id": "screen_04_5",
+            "kind": "button",
+            "text": "Cancel",
+            "description": "the button that closes without saving",
+            "element_bbox": [
+              250,
+              235,
+              342,
+              268
+            ],
+            "text_bbox": [
+              268,
+              245,
+              324,
+              258
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_05",
+        "theme": "dark",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_05_0",
+            "kind": "label",
+            "text": "Notifications",
+            "description": "the section for alerts",
+            "element_bbox": [
+              13,
+              57,
+              119,
+              78
+            ],
+            "text_bbox": [
+              17,
+              61,
+              115,
+              74
+            ]
+          },
+          {
+            "element_id": "screen_05_1",
+            "kind": "button",
+            "text": "Save",
+            "description": "the button that stores your changes",
+            "element_bbox": [
+              246,
+              59,
+              323,
+              92
+            ],
+            "text_bbox": [
+              264,
+              69,
+              305,
+              82
+            ]
+          },
+          {
+            "element_id": "screen_05_2",
+            "kind": "button",
+            "text": "Cancel",
+            "description": "the button that closes without saving",
+            "element_bbox": [
+              18,
+              141,
+              110,
+              174
+            ],
+            "text_bbox": [
+              36,
+              151,
+              92,
+              164
+            ]
+          },
+          {
+            "element_id": "screen_05_3",
+            "kind": "button",
+            "text": "Submit",
+            "description": "the button that sends the form",
+            "element_bbox": [
+              250,
+              143,
+              342,
+              176
+            ],
+            "text_bbox": [
+              268,
+              153,
+              324,
+              166
+            ]
+          },
+          {
+            "element_id": "screen_05_4",
+            "kind": "button",
+            "text": "Delete",
+            "description": "the button that removes the selected item",
+            "element_bbox": [
+              18,
+              232,
+              106,
+              265
+            ],
+            "text_bbox": [
+              36,
+              242,
+              88,
+              255
+            ]
+          },
+          {
+            "element_id": "screen_05_5",
+            "kind": "button",
+            "text": "Settings",
+            "description": "the control for preferences",
+            "element_bbox": [
+              241,
+              235,
+              342,
+              272
+            ],
+            "text_bbox": [
+              259,
+              245,
+              324,
+              262
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_06",
+        "theme": "light",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_06_0",
+            "kind": "button",
+            "text": "Submit",
+            "description": "the button that sends the form",
+            "element_bbox": [
+              11,
+              61,
+              103,
+              94
+            ],
+            "text_bbox": [
+              29,
+              71,
+              85,
+              84
+            ]
+          },
+          {
+            "element_id": "screen_06_1",
+            "kind": "button",
+            "text": "Delete",
+            "description": "the button that removes the selected item",
+            "element_bbox": [
+              247,
+              55,
+              335,
+              88
+            ],
+            "text_bbox": [
+              265,
+              65,
+              317,
+              78
+            ]
+          },
+          {
+            "element_id": "screen_06_2",
+            "kind": "button",
+            "text": "Settings",
+            "description": "the control for preferences",
+            "element_bbox": [
+              14,
+              141,
+              115,
+              178
+            ],
+            "text_bbox": [
+              32,
+              151,
+              97,
+              168
+            ]
+          },
+          {
+            "element_id": "screen_06_3",
+            "kind": "field",
+            "text": "Search",
+            "description": "the box for finding content",
+            "element_bbox": [
+              251,
+              148,
+              461,
+              183
+            ],
+            "text_bbox": [
+              261,
+              159,
+              318,
+              172
+            ]
+          },
+          {
+            "element_id": "screen_06_4",
+            "kind": "field",
+            "text": "Email",
+            "description": "the field for your mail address",
+            "element_bbox": [
+              18,
+              234,
+              228,
+              269
+            ],
+            "text_bbox": [
+              28,
+              245,
+              73,
+              258
+            ]
+          },
+          {
+            "element_id": "screen_06_5",
+            "kind": "field",
+            "text": "Password",
+            "description": "the field for your secret passcode",
+            "element_bbox": [
+              244,
+              233,
+              454,
+              268
+            ],
+            "text_bbox": [
+              254,
+              244,
+              333,
+              257
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_07",
+        "theme": "dark",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_07_0",
+            "kind": "field",
+            "text": "Search",
+            "description": "the box for finding content",
+            "element_bbox": [
+              15,
+              56,
+              225,
+              91
+            ],
+            "text_bbox": [
+              25,
+              67,
+              82,
+              80
+            ]
+          },
+          {
+            "element_id": "screen_07_1",
+            "kind": "field",
+            "text": "Email",
+            "description": "the field for your mail address",
+            "element_bbox": [
+              240,
+              63,
+              450,
+              98
+            ],
+            "text_bbox": [
+              250,
+              74,
+              295,
+              87
+            ]
+          },
+          {
+            "element_id": "screen_07_2",
+            "kind": "field",
+            "text": "Password",
+            "description": "the field for your secret passcode",
+            "element_bbox": [
+              22,
+              142,
+              232,
+              177
+            ],
+            "text_bbox": [
+              32,
+              153,
+              111,
+              166
+            ]
+          },
+          {
+            "element_id": "screen_07_3",
+            "kind": "field",
+            "text": "Username",
+            "description": "the field for your account name",
+            "element_bbox": [
+              241,
+              146,
+              451,
+              181
+            ],
+            "text_bbox": [
+              251,
+              157,
+              334,
+              170
+            ]
+          },
+          {
+            "element_id": "screen_07_4",
+            "kind": "field",
+            "text": "Phone",
+            "description": "the field for your telephone number",
+            "element_bbox": [
+              14,
+              231,
+              224,
+              266
+            ],
+            "text_bbox": [
+              24,
+              242,
+              76,
+              255
+            ]
+          },
+          {
+            "element_id": "screen_07_5",
+            "kind": "field",
+            "text": "Address",
+            "description": "the field for your street location",
+            "element_bbox": [
+              242,
+              233,
+              452,
+              268
+            ],
+            "text_bbox": [
+              252,
+              244,
+              319,
+              257
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_08",
+        "theme": "light",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_08_0",
+            "kind": "field",
+            "text": "Username",
+            "description": "the field for your account name",
+            "element_bbox": [
+              16,
+              56,
+              226,
+              91
+            ],
+            "text_bbox": [
+              26,
+              67,
+              109,
+              80
+            ]
+          },
+          {
+            "element_id": "screen_08_1",
+            "kind": "field",
+            "text": "Phone",
+            "description": "the field for your telephone number",
+            "element_bbox": [
+              247,
+              60,
+              457,
+              95
+            ],
+            "text_bbox": [
+              257,
+              71,
+              309,
+              84
+            ]
+          },
+          {
+            "element_id": "screen_08_2",
+            "kind": "field",
+            "text": "Address",
+            "description": "the field for your street location",
+            "element_bbox": [
+              20,
+              141,
+              230,
+              176
+            ],
+            "text_bbox": [
+              30,
+              152,
+              97,
+              165
+            ]
+          },
+          {
+            "element_id": "screen_08_3",
+            "kind": "checkbox",
+            "text": "Remember me",
+            "description": "the checkbox to stay signed in",
+            "element_bbox": [
+              242,
+              145,
+              389,
+              163
+            ],
+            "text_bbox": [
+              270,
+              147,
+              389,
+              160
+            ]
+          },
+          {
+            "element_id": "screen_08_4",
+            "kind": "checkbox",
+            "text": "Subscribe",
+            "description": "the checkbox for newsletter updates",
+            "element_bbox": [
+              19,
+              229,
+              127,
+              247
+            ],
+            "text_bbox": [
+              47,
+              231,
+              127,
+              244
+            ]
+          },
+          {
+            "element_id": "screen_08_5",
+            "kind": "checkbox",
+            "text": "Dark mode",
+            "description": "the checkbox for night theme",
+            "element_bbox": [
+              252,
+              226,
+              368,
+              244
+            ],
+            "text_bbox": [
+              280,
+              228,
+              368,
+              241
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_09",
+        "theme": "dark",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_09_0",
+            "kind": "checkbox",
+            "text": "Remember me",
+            "description": "the checkbox to stay signed in",
+            "element_bbox": [
+              13,
+              62,
+              160,
+              80
+            ],
+            "text_bbox": [
+              41,
+              64,
+              160,
+              77
+            ]
+          },
+          {
+            "element_id": "screen_09_1",
+            "kind": "checkbox",
+            "text": "Subscribe",
+            "description": "the checkbox for newsletter updates",
+            "element_bbox": [
+              242,
+              60,
+              350,
+              78
+            ],
+            "text_bbox": [
+              270,
+              62,
+              350,
+              75
+            ]
+          },
+          {
+            "element_id": "screen_09_2",
+            "kind": "checkbox",
+            "text": "Dark mode",
+            "description": "the checkbox for night theme",
+            "element_bbox": [
+              11,
+              145,
+              127,
+              163
+            ],
+            "text_bbox": [
+              39,
+              147,
+              127,
+              160
+            ]
+          },
+          {
+            "element_id": "screen_09_3",
+            "kind": "label",
+            "text": "Profile",
+            "description": "the section for your account",
+            "element_bbox": [
+              247,
+              139,
+              306,
+              160
+            ],
+            "text_bbox": [
+              251,
+              143,
+              302,
+              156
+            ]
+          },
+          {
+            "element_id": "screen_09_4",
+            "kind": "label",
+            "text": "Notifications",
+            "description": "the section for alerts",
+            "element_bbox": [
+              9,
+              224,
+              115,
+              245
+            ],
+            "text_bbox": [
+              13,
+              228,
+              111,
+              241
+            ]
+          },
+          {
+            "element_id": "screen_09_5",
+            "kind": "button",
+            "text": "Save",
+            "description": "the button that stores your changes",
+            "element_bbox": [
+              241,
+              234,
+              318,
+              267
+            ],
+            "text_bbox": [
+              259,
+              244,
+              300,
+              257
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_10",
+        "theme": "light",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_10_0",
+            "kind": "label",
+            "text": "Profile",
+            "description": "the section for your account",
+            "element_bbox": [
+              18,
+              54,
+              77,
+              75
+            ],
+            "text_bbox": [
+              22,
+              58,
+              73,
+              71
+            ]
+          },
+          {
+            "element_id": "screen_10_1",
+            "kind": "label",
+            "text": "Notifications",
+            "description": "the section for alerts",
+            "element_bbox": [
+              247,
+              57,
+              353,
+              78
+            ],
+            "text_bbox": [
+              251,
+              61,
+              349,
+              74
+            ]
+          },
+          {
+            "element_id": "screen_10_2",
+            "kind": "button",
+            "text": "Save",
+            "description": "the button that stores your changes",
+            "element_bbox": [
+              17,
+              146,
+              94,
+              179
+            ],
+            "text_bbox": [
+              35,
+              156,
+              76,
+              169
+            ]
+          },
+          {
+            "element_id": "screen_10_3",
+            "kind": "button",
+            "text": "Cancel",
+            "description": "the button that closes without saving",
+            "element_bbox": [
+              244,
+              144,
+              336,
+              177
+            ],
+            "text_bbox": [
+              262,
+              154,
+              318,
+              167
+            ]
+          },
+          {
+            "element_id": "screen_10_4",
+            "kind": "button",
+            "text": "Submit",
+            "description": "the button that sends the form",
+            "element_bbox": [
+              12,
+              226,
+              104,
+              259
+            ],
+            "text_bbox": [
+              30,
+              236,
+              86,
+              249
+            ]
+          },
+          {
+            "element_id": "screen_10_5",
+            "kind": "button",
+            "text": "Delete",
+            "description": "the button that removes the selected item",
+            "element_bbox": [
+              245,
+              228,
+              333,
+              261
+            ],
+            "text_bbox": [
+              263,
+              238,
+              315,
+              251
+            ]
+          }
+        ]
+      },
+      {
+        "screen_id": "screen_11",
+        "theme": "dark",
+        "width": 480,
+        "height": 320,
+        "elements": [
+          {
+            "element_id": "screen_11_0",
+            "kind": "button",
+            "text": "Cancel",
+            "description": "the button that closes without saving",
+            "element_bbox": [
+              16,
+              62,
+              108,
+              95
+            ],
+            "text_bbox": [
+              34,
+              72,
+              90,
+              85
+            ]
+          },
+          {
+            "element_id": "screen_11_1",
+            "kind": "button",
+            "text": "Submit",
+            "description": "the button that sends the form",
+            "element_bbox": [
+              246,
+              55,
+              338,
+              88
+            ],
+            "text_bbox": [
+              264,
+              65,
+              320,
+              78
+            ]
+          },
+          {
+            "element_id": "screen_11_2",
+            "kind": "button",
+            "text": "Delete",
+            "description": "the button that removes the selected item",
+            "element_bbox": [
+              19,
+              145,
+              107,
+              178
+            ],
+            "text_bbox": [
+              37,
+              155,
+              89,
+              168
+            ]
+          },
+          {
+            "element_id": "screen_11_3",
+            "kind": "button",
+            "text": "Settings",
+            "description": "the control for preferences",
+            "element_bbox": [
+              250,
+              147,
+              351,
+              184
+            ],
+            "text_bbox": [
+              268,
+              157,
+              333,
+              174
+            ]
+          },
+          {
+            "element_id": "screen_11_4",
+            "kind": "field",
+            "text": "Search",
+            "description": "the box for finding content",
+            "element_bbox": [
+              11,
+              234,
+              221,
+              269
+            ],
+            "text_bbox": [
+              21,
+              245,
+              78,
+              258
+            ]
+          },
+          {
+            "element_id": "screen_11_5",
+            "kind": "field",
+            "text": "Email",
+            "description": "the field for your mail address",
+            "element_bbox": [
+              250,
+              230,
+              460,
+              265
+            ],
+            "text_bbox": [
+              260,
+              241,
+              305,
+              254
+            ]
+          }
+        ]
+      }
+    ],
+    "records": [
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_0",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Save",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          37,
+          73,
+          78,
+          86
+        ],
+        "target_text_bbox": [
+          37,
+          73,
+          78,
+          86
+        ],
+        "target_element_bbox": [
+          19,
+          63,
+          96,
+          96
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999948160683592
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_0",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that stores your changes",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          37,
+          73,
+          78,
+          86
+        ],
+        "target_text_bbox": [
+          37,
+          73,
+          78,
+          86
+        ],
+        "target_element_bbox": [
+          19,
+          63,
+          96,
+          96
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999948160683592
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_1",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Cancel",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          269,
+          70,
+          324,
+          83
+        ],
+        "target_text_bbox": [
+          269,
+          70,
+          325,
+          83
+        ],
+        "target_element_bbox": [
+          251,
+          60,
+          343,
+          93
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9992533149175371
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_1",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that closes without saving",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          269,
+          70,
+          324,
+          83
+        ],
+        "target_text_bbox": [
+          269,
+          70,
+          325,
+          83
+        ],
+        "target_element_bbox": [
+          251,
+          60,
+          343,
+          93
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9992533149175371
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_2",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Submit",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          37,
+          159,
+          93,
+          172
+        ],
+        "target_text_bbox": [
+          37,
+          159,
+          93,
+          172
+        ],
+        "target_element_bbox": [
+          19,
+          149,
+          111,
+          182
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000023229063071
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_2",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that sends the form",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          37,
+          159,
+          93,
+          172
+        ],
+        "target_text_bbox": [
+          37,
+          159,
+          93,
+          172
+        ],
+        "target_element_bbox": [
+          19,
+          149,
+          111,
+          182
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000023229063071
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_3",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Delete",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          270,
+          152,
+          321,
+          165
+        ],
+        "target_text_bbox": [
+          269,
+          152,
+          321,
+          165
+        ],
+        "target_element_bbox": [
+          251,
+          142,
+          339,
+          175
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999668023371244
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_3",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that removes the selected item",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          270,
+          152,
+          321,
+          165
+        ],
+        "target_text_bbox": [
+          269,
+          152,
+          321,
+          165
+        ],
+        "target_element_bbox": [
+          251,
+          142,
+          339,
+          175
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999668023371244
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_4",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Settings",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          40,
+          240,
+          105,
+          257
+        ],
+        "target_text_bbox": [
+          40,
+          240,
+          105,
+          257
+        ],
+        "target_element_bbox": [
+          22,
+          230,
+          123,
+          267
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000014990444374
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_4",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the control for preferences",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          40,
+          240,
+          105,
+          257
+        ],
+        "target_text_bbox": [
+          40,
+          240,
+          105,
+          257
+        ],
+        "target_element_bbox": [
+          22,
+          230,
+          123,
+          267
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000014990444374
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_5",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Search",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          256,
+          246,
+          312,
+          259
+        ],
+        "target_text_bbox": [
+          256,
+          246,
+          313,
+          259
+        ],
+        "target_element_bbox": [
+          246,
+          235,
+          456,
+          270
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 1.0002429547493406
+      },
+      {
+        "screen_id": "screen_00",
+        "element_id": "screen_00_5",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the box for finding content",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          256,
+          246,
+          312,
+          259
+        ],
+        "target_text_bbox": [
+          256,
+          246,
+          313,
+          259
+        ],
+        "target_element_bbox": [
+          246,
+          235,
+          456,
+          270
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 1.0002429547493406
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_0",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Delete",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          36,
+          72,
+          87,
+          85
+        ],
+        "target_text_bbox": [
+          35,
+          72,
+          87,
+          85
+        ],
+        "target_element_bbox": [
+          17,
+          62,
+          105,
+          95
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000026958266617
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_0",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that removes the selected item",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          36,
+          72,
+          87,
+          85
+        ],
+        "target_text_bbox": [
+          35,
+          72,
+          87,
+          85
+        ],
+        "target_element_bbox": [
+          17,
+          62,
+          105,
+          95
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000026958266617
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_1",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Settings",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          70,
+          327,
+          87
+        ],
+        "target_text_bbox": [
+          262,
+          70,
+          327,
+          87
+        ],
+        "target_element_bbox": [
+          244,
+          60,
+          345,
+          97
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000008642753964
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_1",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the control for preferences",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          70,
+          327,
+          87
+        ],
+        "target_text_bbox": [
+          262,
+          70,
+          327,
+          87
+        ],
+        "target_element_bbox": [
+          244,
+          60,
+          345,
+          97
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000008642753964
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_2",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Search",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          20,
+          154,
+          76,
+          167
+        ],
+        "target_text_bbox": [
+          20,
+          154,
+          77,
+          167
+        ],
+        "target_element_bbox": [
+          10,
+          143,
+          220,
+          178
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 0.9999883812391652
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_2",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the box for finding content",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          20,
+          154,
+          76,
+          167
+        ],
+        "target_text_bbox": [
+          20,
+          154,
+          77,
+          167
+        ],
+        "target_element_bbox": [
+          10,
+          143,
+          220,
+          178
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 0.9999883812391652
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_3",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Email",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          260,
+          154,
+          303,
+          167
+        ],
+        "target_text_bbox": [
+          259,
+          154,
+          304,
+          167
+        ],
+        "target_element_bbox": [
+          249,
+          143,
+          459,
+          178
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 1.000005414416831
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_3",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your mail address",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          260,
+          154,
+          303,
+          167
+        ],
+        "target_text_bbox": [
+          259,
+          154,
+          304,
+          167
+        ],
+        "target_element_bbox": [
+          249,
+          143,
+          459,
+          178
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 1.000005414416831
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_4",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Password",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          21,
+          240,
+          98,
+          253
+        ],
+        "target_text_bbox": [
+          20,
+          240,
+          99,
+          253
+        ],
+        "target_element_bbox": [
+          10,
+          229,
+          220,
+          264
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 1.0000001714066766
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_4",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your secret passcode",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          21,
+          240,
+          98,
+          253
+        ],
+        "target_text_bbox": [
+          20,
+          240,
+          99,
+          253
+        ],
+        "target_element_bbox": [
+          10,
+          229,
+          220,
+          264
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 1.0000001714066766
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_5",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Username",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          261,
+          236,
+          343,
+          249
+        ],
+        "target_text_bbox": [
+          260,
+          236,
+          343,
+          249
+        ],
+        "target_element_bbox": [
+          250,
+          225,
+          460,
+          260
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.9999985567466041
+      },
+      {
+        "screen_id": "screen_01",
+        "element_id": "screen_01_5",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your account name",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          261,
+          236,
+          343,
+          249
+        ],
+        "target_text_bbox": [
+          260,
+          236,
+          343,
+          249
+        ],
+        "target_element_bbox": [
+          250,
+          225,
+          460,
+          260
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.9999985567466041
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_0",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Email",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          25,
+          72,
+          68,
+          85
+        ],
+        "target_text_bbox": [
+          24,
+          72,
+          69,
+          85
+        ],
+        "target_element_bbox": [
+          14,
+          61,
+          224,
+          96
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 1.0000070189568047
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_0",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your mail address",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          25,
+          72,
+          68,
+          85
+        ],
+        "target_text_bbox": [
+          24,
+          72,
+          69,
+          85
+        ],
+        "target_element_bbox": [
+          14,
+          61,
+          224,
+          96
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 1.0000070189568047
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_1",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Password",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          68,
+          339,
+          81
+        ],
+        "target_text_bbox": [
+          261,
+          68,
+          340,
+          81
+        ],
+        "target_element_bbox": [
+          251,
+          57,
+          461,
+          92
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 0.9994897907988239
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_1",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your secret passcode",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          68,
+          339,
+          81
+        ],
+        "target_text_bbox": [
+          261,
+          68,
+          340,
+          81
+        ],
+        "target_element_bbox": [
+          251,
+          57,
+          461,
+          92
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 0.9994897907988239
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_2",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Username",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          33,
+          152,
+          115,
+          165
+        ],
+        "target_text_bbox": [
+          32,
+          152,
+          115,
+          165
+        ],
+        "target_element_bbox": [
+          22,
+          141,
+          232,
+          176
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.9999948778367467
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_2",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your account name",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          33,
+          152,
+          115,
+          165
+        ],
+        "target_text_bbox": [
+          32,
+          152,
+          115,
+          165
+        ],
+        "target_element_bbox": [
+          22,
+          141,
+          232,
+          176
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.9999948778367467
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_3",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Phone",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          153,
+          313,
+          166
+        ],
+        "target_text_bbox": [
+          261,
+          153,
+          313,
+          166
+        ],
+        "target_element_bbox": [
+          251,
+          142,
+          461,
+          177
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 0.9999379097328217
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_3",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your telephone number",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          153,
+          313,
+          166
+        ],
+        "target_text_bbox": [
+          261,
+          153,
+          313,
+          166
+        ],
+        "target_element_bbox": [
+          251,
+          142,
+          461,
+          177
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 0.9999379097328217
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_4",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Address",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          22,
+          244,
+          88,
+          257
+        ],
+        "target_text_bbox": [
+          21,
+          244,
+          88,
+          257
+        ],
+        "target_element_bbox": [
+          11,
+          233,
+          221,
+          268
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 1.0000822400808456
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_4",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your street location",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          22,
+          244,
+          88,
+          257
+        ],
+        "target_text_bbox": [
+          21,
+          244,
+          88,
+          257
+        ],
+        "target_element_bbox": [
+          11,
+          233,
+          221,
+          268
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 1.0000822400808456
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_5",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Remember me",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          270,
+          236,
+          388,
+          249
+        ],
+        "target_text_bbox": [
+          269,
+          236,
+          388,
+          249
+        ],
+        "target_element_bbox": [
+          241,
+          234,
+          388,
+          252
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9990857408314193
+      },
+      {
+        "screen_id": "screen_02",
+        "element_id": "screen_02_5",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox to stay signed in",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          270,
+          236,
+          388,
+          249
+        ],
+        "target_text_bbox": [
+          269,
+          236,
+          388,
+          249
+        ],
+        "target_element_bbox": [
+          241,
+          234,
+          388,
+          252
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9990857408314193
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_0",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Phone",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          24,
+          72,
+          75,
+          85
+        ],
+        "target_text_bbox": [
+          23,
+          72,
+          75,
+          85
+        ],
+        "target_element_bbox": [
+          13,
+          61,
+          223,
+          96
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 0.9999909382119905
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_0",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your telephone number",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          24,
+          72,
+          75,
+          85
+        ],
+        "target_text_bbox": [
+          23,
+          72,
+          75,
+          85
+        ],
+        "target_element_bbox": [
+          13,
+          61,
+          223,
+          96
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 0.9999909382119905
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_1",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Address",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          67,
+          318,
+          80
+        ],
+        "target_text_bbox": [
+          251,
+          67,
+          318,
+          80
+        ],
+        "target_element_bbox": [
+          241,
+          56,
+          451,
+          91
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 0.99997634531618
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_1",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your street location",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          67,
+          318,
+          80
+        ],
+        "target_text_bbox": [
+          251,
+          67,
+          318,
+          80
+        ],
+        "target_element_bbox": [
+          241,
+          56,
+          451,
+          91
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 0.99997634531618
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_2",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Remember me",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          50,
+          144,
+          168,
+          157
+        ],
+        "target_text_bbox": [
+          49,
+          144,
+          168,
+          157
+        ],
+        "target_element_bbox": [
+          21,
+          142,
+          168,
+          160
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 1.0000003344388897
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_2",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox to stay signed in",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          50,
+          144,
+          168,
+          157
+        ],
+        "target_text_bbox": [
+          49,
+          144,
+          168,
+          157
+        ],
+        "target_element_bbox": [
+          21,
+          142,
+          168,
+          160
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 1.0000003344388897
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_3",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Subscribe",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          269,
+          146,
+          349,
+          159
+        ],
+        "target_text_bbox": [
+          269,
+          146,
+          349,
+          159
+        ],
+        "target_element_bbox": [
+          241,
+          144,
+          349,
+          162
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 0.9999660440575752
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_3",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for newsletter updates",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          269,
+          146,
+          349,
+          159
+        ],
+        "target_text_bbox": [
+          269,
+          146,
+          349,
+          159
+        ],
+        "target_element_bbox": [
+          241,
+          144,
+          349,
+          162
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 0.9999660440575752
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_4",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Dark mode",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          42,
+          232,
+          129,
+          245
+        ],
+        "target_text_bbox": [
+          41,
+          232,
+          129,
+          245
+        ],
+        "target_element_bbox": [
+          13,
+          230,
+          129,
+          248
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9999936761665885
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_4",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for night theme",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          42,
+          232,
+          129,
+          245
+        ],
+        "target_text_bbox": [
+          41,
+          232,
+          129,
+          245
+        ],
+        "target_element_bbox": [
+          13,
+          230,
+          129,
+          248
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9999936761665885
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_5",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Profile",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          246,
+          229,
+          296,
+          242
+        ],
+        "target_text_bbox": [
+          245,
+          229,
+          296,
+          242
+        ],
+        "target_element_bbox": [
+          241,
+          225,
+          300,
+          246
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999787261219639
+      },
+      {
+        "screen_id": "screen_03",
+        "element_id": "screen_03_5",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for your account",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          246,
+          229,
+          296,
+          242
+        ],
+        "target_text_bbox": [
+          245,
+          229,
+          296,
+          242
+        ],
+        "target_element_bbox": [
+          241,
+          225,
+          300,
+          246
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999787261219639
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_0",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Subscribe",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          38,
+          59,
+          118,
+          72
+        ],
+        "target_text_bbox": [
+          38,
+          59,
+          118,
+          72
+        ],
+        "target_element_bbox": [
+          10,
+          57,
+          118,
+          75
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 1.0000050831410556
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_0",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for newsletter updates",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          38,
+          59,
+          118,
+          72
+        ],
+        "target_text_bbox": [
+          38,
+          59,
+          118,
+          72
+        ],
+        "target_element_bbox": [
+          10,
+          57,
+          118,
+          75
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 1.0000050831410556
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_1",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Dark mode",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          278,
+          61,
+          365,
+          74
+        ],
+        "target_text_bbox": [
+          277,
+          61,
+          365,
+          74
+        ],
+        "target_element_bbox": [
+          249,
+          59,
+          365,
+          77
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9996328642796808
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_1",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for night theme",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          278,
+          61,
+          365,
+          74
+        ],
+        "target_text_bbox": [
+          277,
+          61,
+          365,
+          74
+        ],
+        "target_element_bbox": [
+          249,
+          59,
+          365,
+          77
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9996328642796808
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_2",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Profile",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          11,
+          145,
+          61,
+          158
+        ],
+        "target_text_bbox": [
+          10,
+          145,
+          61,
+          158
+        ],
+        "target_element_bbox": [
+          6,
+          141,
+          65,
+          162
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999674632415454
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_2",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for your account",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          11,
+          145,
+          61,
+          158
+        ],
+        "target_text_bbox": [
+          10,
+          145,
+          61,
+          158
+        ],
+        "target_element_bbox": [
+          6,
+          141,
+          65,
+          162
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999674632415454
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_3",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Notifications",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          144,
+          349,
+          157
+        ],
+        "target_text_bbox": [
+          251,
+          144,
+          349,
+          157
+        ],
+        "target_element_bbox": [
+          247,
+          140,
+          353,
+          161
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0003036486408559
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_3",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for alerts",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          144,
+          349,
+          157
+        ],
+        "target_text_bbox": [
+          251,
+          144,
+          349,
+          157
+        ],
+        "target_element_bbox": [
+          247,
+          140,
+          353,
+          161
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0003036486408559
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_4",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Save",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          32,
+          238,
+          73,
+          251
+        ],
+        "target_text_bbox": [
+          32,
+          238,
+          73,
+          251
+        ],
+        "target_element_bbox": [
+          14,
+          228,
+          91,
+          261
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999973264568199
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_4",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that stores your changes",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          32,
+          238,
+          73,
+          251
+        ],
+        "target_text_bbox": [
+          32,
+          238,
+          73,
+          251
+        ],
+        "target_element_bbox": [
+          14,
+          228,
+          91,
+          261
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999973264568199
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_5",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Cancel",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          268,
+          245,
+          323,
+          258
+        ],
+        "target_text_bbox": [
+          268,
+          245,
+          324,
+          258
+        ],
+        "target_element_bbox": [
+          250,
+          235,
+          342,
+          268
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.000193330052952
+      },
+      {
+        "screen_id": "screen_04",
+        "element_id": "screen_04_5",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that closes without saving",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          268,
+          245,
+          323,
+          258
+        ],
+        "target_text_bbox": [
+          268,
+          245,
+          324,
+          258
+        ],
+        "target_element_bbox": [
+          250,
+          235,
+          342,
+          268
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.000193330052952
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_0",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Notifications",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          18,
+          61,
+          115,
+          74
+        ],
+        "target_text_bbox": [
+          17,
+          61,
+          115,
+          74
+        ],
+        "target_element_bbox": [
+          13,
+          57,
+          119,
+          78
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999979030004887
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_0",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for alerts",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          18,
+          61,
+          115,
+          74
+        ],
+        "target_text_bbox": [
+          17,
+          61,
+          115,
+          74
+        ],
+        "target_element_bbox": [
+          13,
+          57,
+          119,
+          78
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999979030004887
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_1",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Save",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          264,
+          69,
+          305,
+          82
+        ],
+        "target_text_bbox": [
+          264,
+          69,
+          305,
+          82
+        ],
+        "target_element_bbox": [
+          246,
+          59,
+          323,
+          92
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999985304203634
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_1",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that stores your changes",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          264,
+          69,
+          305,
+          82
+        ],
+        "target_text_bbox": [
+          264,
+          69,
+          305,
+          82
+        ],
+        "target_element_bbox": [
+          246,
+          59,
+          323,
+          92
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999985304203634
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_2",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Cancel",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          36,
+          151,
+          91,
+          164
+        ],
+        "target_text_bbox": [
+          36,
+          151,
+          92,
+          164
+        ],
+        "target_element_bbox": [
+          18,
+          141,
+          110,
+          174
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999950531794962
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_2",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that closes without saving",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          36,
+          151,
+          91,
+          164
+        ],
+        "target_text_bbox": [
+          36,
+          151,
+          92,
+          164
+        ],
+        "target_element_bbox": [
+          18,
+          141,
+          110,
+          174
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999950531794962
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_3",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Submit",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          268,
+          153,
+          324,
+          166
+        ],
+        "target_text_bbox": [
+          268,
+          153,
+          324,
+          166
+        ],
+        "target_element_bbox": [
+          250,
+          143,
+          342,
+          176
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.0000307646950095
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_3",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that sends the form",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          268,
+          153,
+          324,
+          166
+        ],
+        "target_text_bbox": [
+          268,
+          153,
+          324,
+          166
+        ],
+        "target_element_bbox": [
+          250,
+          143,
+          342,
+          176
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.0000307646950095
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_4",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Delete",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          37,
+          242,
+          88,
+          255
+        ],
+        "target_text_bbox": [
+          36,
+          242,
+          88,
+          255
+        ],
+        "target_element_bbox": [
+          18,
+          232,
+          106,
+          265
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999969388696126
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_4",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that removes the selected item",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          37,
+          242,
+          88,
+          255
+        ],
+        "target_text_bbox": [
+          36,
+          242,
+          88,
+          255
+        ],
+        "target_element_bbox": [
+          18,
+          232,
+          106,
+          265
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999969388696126
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_5",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Settings",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          259,
+          245,
+          324,
+          262
+        ],
+        "target_text_bbox": [
+          259,
+          245,
+          324,
+          262
+        ],
+        "target_element_bbox": [
+          241,
+          235,
+          342,
+          272
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.999959824832218
+      },
+      {
+        "screen_id": "screen_05",
+        "element_id": "screen_05_5",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the control for preferences",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          259,
+          245,
+          324,
+          262
+        ],
+        "target_text_bbox": [
+          259,
+          245,
+          324,
+          262
+        ],
+        "target_element_bbox": [
+          241,
+          235,
+          342,
+          272
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.999959824832218
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_0",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Submit",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          29,
+          71,
+          85,
+          84
+        ],
+        "target_text_bbox": [
+          29,
+          71,
+          85,
+          84
+        ],
+        "target_element_bbox": [
+          11,
+          61,
+          103,
+          94
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999845681466585
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_0",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that sends the form",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          29,
+          71,
+          85,
+          84
+        ],
+        "target_text_bbox": [
+          29,
+          71,
+          85,
+          84
+        ],
+        "target_element_bbox": [
+          11,
+          61,
+          103,
+          94
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999845681466585
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_1",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Delete",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          266,
+          65,
+          317,
+          78
+        ],
+        "target_text_bbox": [
+          265,
+          65,
+          317,
+          78
+        ],
+        "target_element_bbox": [
+          247,
+          55,
+          335,
+          88
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.000054040367567
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_1",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that removes the selected item",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          266,
+          65,
+          317,
+          78
+        ],
+        "target_text_bbox": [
+          265,
+          65,
+          317,
+          78
+        ],
+        "target_element_bbox": [
+          247,
+          55,
+          335,
+          88
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.000054040367567
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_2",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Settings",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          32,
+          151,
+          97,
+          168
+        ],
+        "target_text_bbox": [
+          32,
+          151,
+          97,
+          168
+        ],
+        "target_element_bbox": [
+          14,
+          141,
+          115,
+          178
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.0000537383810335
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_2",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the control for preferences",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          32,
+          151,
+          97,
+          168
+        ],
+        "target_text_bbox": [
+          32,
+          151,
+          97,
+          168
+        ],
+        "target_element_bbox": [
+          14,
+          141,
+          115,
+          178
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.0000537383810335
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_3",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Search",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          261,
+          159,
+          317,
+          172
+        ],
+        "target_text_bbox": [
+          261,
+          159,
+          318,
+          172
+        ],
+        "target_element_bbox": [
+          251,
+          148,
+          461,
+          183
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 0.9999670803671058
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_3",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the box for finding content",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          261,
+          159,
+          317,
+          172
+        ],
+        "target_text_bbox": [
+          261,
+          159,
+          318,
+          172
+        ],
+        "target_element_bbox": [
+          251,
+          148,
+          461,
+          183
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 0.9999670803671058
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_4",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Email",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          29,
+          245,
+          72,
+          258
+        ],
+        "target_text_bbox": [
+          28,
+          245,
+          73,
+          258
+        ],
+        "target_element_bbox": [
+          18,
+          234,
+          228,
+          269
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 1.0000770517734545
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_4",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your mail address",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          29,
+          245,
+          72,
+          258
+        ],
+        "target_text_bbox": [
+          28,
+          245,
+          73,
+          258
+        ],
+        "target_element_bbox": [
+          18,
+          234,
+          228,
+          269
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 1.0000770517734545
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_5",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Password",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          255,
+          244,
+          332,
+          257
+        ],
+        "target_text_bbox": [
+          254,
+          244,
+          333,
+          257
+        ],
+        "target_element_bbox": [
+          244,
+          233,
+          454,
+          268
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 0.9995500586325502
+      },
+      {
+        "screen_id": "screen_06",
+        "element_id": "screen_06_5",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your secret passcode",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          255,
+          244,
+          332,
+          257
+        ],
+        "target_text_bbox": [
+          254,
+          244,
+          333,
+          257
+        ],
+        "target_element_bbox": [
+          244,
+          233,
+          454,
+          268
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 0.9995500586325502
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_0",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Search",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          25,
+          67,
+          81,
+          80
+        ],
+        "target_text_bbox": [
+          25,
+          67,
+          82,
+          80
+        ],
+        "target_element_bbox": [
+          15,
+          56,
+          225,
+          91
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 0.9999948889177144
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_0",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the box for finding content",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          25,
+          67,
+          81,
+          80
+        ],
+        "target_text_bbox": [
+          25,
+          67,
+          82,
+          80
+        ],
+        "target_element_bbox": [
+          15,
+          56,
+          225,
+          91
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 0.9999948889177144
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_1",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Email",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          251,
+          74,
+          294,
+          87
+        ],
+        "target_text_bbox": [
+          250,
+          74,
+          295,
+          87
+        ],
+        "target_element_bbox": [
+          240,
+          63,
+          450,
+          98
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 0.9999722003713143
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_1",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your mail address",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          251,
+          74,
+          294,
+          87
+        ],
+        "target_text_bbox": [
+          250,
+          74,
+          295,
+          87
+        ],
+        "target_element_bbox": [
+          240,
+          63,
+          450,
+          98
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 0.9999722003713143
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_2",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Password",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          33,
+          153,
+          110,
+          166
+        ],
+        "target_text_bbox": [
+          32,
+          153,
+          111,
+          166
+        ],
+        "target_element_bbox": [
+          22,
+          142,
+          232,
+          177
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 1.000000297563685
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_2",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your secret passcode",
+        "target_label": "Password",
+        "resolved_label": "Password",
+        "label_correct": true,
+        "pred_bbox": [
+          33,
+          153,
+          110,
+          166
+        ],
+        "target_text_bbox": [
+          32,
+          153,
+          111,
+          166
+        ],
+        "target_element_bbox": [
+          22,
+          142,
+          232,
+          177
+        ],
+        "iou": 0.9746835443037974,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 55.5,
+        "score": 1.000000297563685
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_3",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Username",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          157,
+          334,
+          170
+        ],
+        "target_text_bbox": [
+          251,
+          157,
+          334,
+          170
+        ],
+        "target_element_bbox": [
+          241,
+          146,
+          451,
+          181
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.999954390393005
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_3",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your account name",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          157,
+          334,
+          170
+        ],
+        "target_text_bbox": [
+          251,
+          157,
+          334,
+          170
+        ],
+        "target_element_bbox": [
+          241,
+          146,
+          451,
+          181
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.999954390393005
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_4",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Phone",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          25,
+          242,
+          76,
+          255
+        ],
+        "target_text_bbox": [
+          24,
+          242,
+          76,
+          255
+        ],
+        "target_element_bbox": [
+          14,
+          231,
+          224,
+          266
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 0.9999947175840771
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_4",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your telephone number",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          25,
+          242,
+          76,
+          255
+        ],
+        "target_text_bbox": [
+          24,
+          242,
+          76,
+          255
+        ],
+        "target_element_bbox": [
+          14,
+          231,
+          224,
+          266
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 0.9999947175840771
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_5",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Address",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          253,
+          244,
+          319,
+          257
+        ],
+        "target_text_bbox": [
+          252,
+          244,
+          319,
+          257
+        ],
+        "target_element_bbox": [
+          242,
+          233,
+          452,
+          268
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 1.0000044758534754
+      },
+      {
+        "screen_id": "screen_07",
+        "element_id": "screen_07_5",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your street location",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          253,
+          244,
+          319,
+          257
+        ],
+        "target_text_bbox": [
+          252,
+          244,
+          319,
+          257
+        ],
+        "target_element_bbox": [
+          242,
+          233,
+          452,
+          268
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 1.0000044758534754
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_0",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Username",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          27,
+          67,
+          109,
+          80
+        ],
+        "target_text_bbox": [
+          26,
+          67,
+          109,
+          80
+        ],
+        "target_element_bbox": [
+          16,
+          56,
+          226,
+          91
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.9999855074050197
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_0",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your account name",
+        "target_label": "Username",
+        "resolved_label": "Username",
+        "label_correct": true,
+        "pred_bbox": [
+          27,
+          67,
+          109,
+          80
+        ],
+        "target_text_bbox": [
+          26,
+          67,
+          109,
+          80
+        ],
+        "target_element_bbox": [
+          16,
+          56,
+          226,
+          91
+        ],
+        "iou": 0.9879518072289156,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 53.0,
+        "score": 0.9999855074050197
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_1",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Phone",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          258,
+          71,
+          309,
+          84
+        ],
+        "target_text_bbox": [
+          257,
+          71,
+          309,
+          84
+        ],
+        "target_element_bbox": [
+          247,
+          60,
+          457,
+          95
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 1.0003454904197688
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_1",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your telephone number",
+        "target_label": "Phone",
+        "resolved_label": "Phone",
+        "label_correct": true,
+        "pred_bbox": [
+          258,
+          71,
+          309,
+          84
+        ],
+        "target_text_bbox": [
+          257,
+          71,
+          309,
+          84
+        ],
+        "target_element_bbox": [
+          247,
+          60,
+          457,
+          95
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 68.5,
+        "score": 1.0003454904197688
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_2",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Address",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          31,
+          152,
+          97,
+          165
+        ],
+        "target_text_bbox": [
+          30,
+          152,
+          97,
+          165
+        ],
+        "target_element_bbox": [
+          20,
+          141,
+          230,
+          176
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 1.0000072668353408
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_2",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your street location",
+        "target_label": "Address",
+        "resolved_label": "Address",
+        "label_correct": true,
+        "pred_bbox": [
+          31,
+          152,
+          97,
+          165
+        ],
+        "target_text_bbox": [
+          30,
+          152,
+          97,
+          165
+        ],
+        "target_element_bbox": [
+          20,
+          141,
+          230,
+          176
+        ],
+        "iou": 0.9850746268656716,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 61.0,
+        "score": 1.0000072668353408
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_3",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Remember me",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          271,
+          147,
+          389,
+          160
+        ],
+        "target_text_bbox": [
+          270,
+          147,
+          389,
+          160
+        ],
+        "target_element_bbox": [
+          242,
+          145,
+          389,
+          163
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 1.0009255265435788
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_3",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox to stay signed in",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          271,
+          147,
+          389,
+          160
+        ],
+        "target_text_bbox": [
+          270,
+          147,
+          389,
+          160
+        ],
+        "target_element_bbox": [
+          242,
+          145,
+          389,
+          163
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 1.0009255265435788
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_4",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Subscribe",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          47,
+          231,
+          127,
+          244
+        ],
+        "target_text_bbox": [
+          47,
+          231,
+          127,
+          244
+        ],
+        "target_element_bbox": [
+          19,
+          229,
+          127,
+          247
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 1.000010006665535
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_4",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for newsletter updates",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          47,
+          231,
+          127,
+          244
+        ],
+        "target_text_bbox": [
+          47,
+          231,
+          127,
+          244
+        ],
+        "target_element_bbox": [
+          19,
+          229,
+          127,
+          247
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 1.000010006665535
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_5",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Dark mode",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          281,
+          228,
+          368,
+          241
+        ],
+        "target_text_bbox": [
+          280,
+          228,
+          368,
+          241
+        ],
+        "target_element_bbox": [
+          252,
+          226,
+          368,
+          244
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9998227393658962
+      },
+      {
+        "screen_id": "screen_08",
+        "element_id": "screen_08_5",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for night theme",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          281,
+          228,
+          368,
+          241
+        ],
+        "target_text_bbox": [
+          280,
+          228,
+          368,
+          241
+        ],
+        "target_element_bbox": [
+          252,
+          226,
+          368,
+          244
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9998227393658962
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_0",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Remember me",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          42,
+          64,
+          160,
+          77
+        ],
+        "target_text_bbox": [
+          41,
+          64,
+          160,
+          77
+        ],
+        "target_element_bbox": [
+          13,
+          62,
+          160,
+          80
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9999994368824641
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_0",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox to stay signed in",
+        "target_label": "Remember me",
+        "resolved_label": "Remember me",
+        "label_correct": true,
+        "pred_bbox": [
+          42,
+          64,
+          160,
+          77
+        ],
+        "target_text_bbox": [
+          41,
+          64,
+          160,
+          77
+        ],
+        "target_element_bbox": [
+          13,
+          62,
+          160,
+          80
+        ],
+        "iou": 0.9915966386554622,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9999994368824641
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_1",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Subscribe",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          270,
+          62,
+          350,
+          75
+        ],
+        "target_text_bbox": [
+          270,
+          62,
+          350,
+          75
+        ],
+        "target_element_bbox": [
+          242,
+          60,
+          350,
+          78
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 0.9999443704985196
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_1",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for newsletter updates",
+        "target_label": "Subscribe",
+        "resolved_label": "Subscribe",
+        "label_correct": true,
+        "pred_bbox": [
+          270,
+          62,
+          350,
+          75
+        ],
+        "target_text_bbox": [
+          270,
+          62,
+          350,
+          75
+        ],
+        "target_element_bbox": [
+          242,
+          60,
+          350,
+          78
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.0089257261219,
+        "score": 0.9999443704985196
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_2",
+        "kind": "checkbox",
+        "query_type": "text",
+        "query": "Dark mode",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          40,
+          147,
+          127,
+          160
+        ],
+        "target_text_bbox": [
+          39,
+          147,
+          127,
+          160
+        ],
+        "target_element_bbox": [
+          11,
+          145,
+          127,
+          163
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9999918157808512
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_2",
+        "kind": "checkbox",
+        "query_type": "description",
+        "query": "the checkbox for night theme",
+        "target_label": "Dark mode",
+        "resolved_label": "Dark mode",
+        "label_correct": true,
+        "pred_bbox": [
+          40,
+          147,
+          127,
+          160
+        ],
+        "target_text_bbox": [
+          39,
+          147,
+          127,
+          160
+        ],
+        "target_element_bbox": [
+          11,
+          145,
+          127,
+          163
+        ],
+        "iou": 0.9886363636363636,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 14.508618128546908,
+        "score": 0.9999918157808512
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_3",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Profile",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          143,
+          302,
+          156
+        ],
+        "target_text_bbox": [
+          251,
+          143,
+          302,
+          156
+        ],
+        "target_element_bbox": [
+          247,
+          139,
+          306,
+          160
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000007467543761
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_3",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for your account",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          143,
+          302,
+          156
+        ],
+        "target_text_bbox": [
+          251,
+          143,
+          302,
+          156
+        ],
+        "target_element_bbox": [
+          247,
+          139,
+          306,
+          160
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000007467543761
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_4",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Notifications",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          14,
+          228,
+          111,
+          241
+        ],
+        "target_text_bbox": [
+          13,
+          228,
+          111,
+          241
+        ],
+        "target_element_bbox": [
+          9,
+          224,
+          115,
+          245
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999976486739347
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_4",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for alerts",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          14,
+          228,
+          111,
+          241
+        ],
+        "target_text_bbox": [
+          13,
+          228,
+          111,
+          241
+        ],
+        "target_element_bbox": [
+          9,
+          224,
+          115,
+          245
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999976486739347
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_5",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Save",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          259,
+          244,
+          300,
+          257
+        ],
+        "target_text_bbox": [
+          259,
+          244,
+          300,
+          257
+        ],
+        "target_element_bbox": [
+          241,
+          234,
+          318,
+          267
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.999958716255536
+      },
+      {
+        "screen_id": "screen_09",
+        "element_id": "screen_09_5",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that stores your changes",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          259,
+          244,
+          300,
+          257
+        ],
+        "target_text_bbox": [
+          259,
+          244,
+          300,
+          257
+        ],
+        "target_element_bbox": [
+          241,
+          234,
+          318,
+          267
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.999958716255536
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_0",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Profile",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          23,
+          58,
+          73,
+          71
+        ],
+        "target_text_bbox": [
+          22,
+          58,
+          73,
+          71
+        ],
+        "target_element_bbox": [
+          18,
+          54,
+          77,
+          75
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000022812899287
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_0",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for your account",
+        "target_label": "Profile",
+        "resolved_label": "Profile",
+        "label_correct": true,
+        "pred_bbox": [
+          23,
+          58,
+          73,
+          71
+        ],
+        "target_text_bbox": [
+          22,
+          58,
+          73,
+          71
+        ],
+        "target_element_bbox": [
+          18,
+          54,
+          77,
+          75
+        ],
+        "iou": 0.9803921568627451,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000022812899287
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_1",
+        "kind": "label",
+        "query_type": "text",
+        "query": "Notifications",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          61,
+          349,
+          74
+        ],
+        "target_text_bbox": [
+          251,
+          61,
+          349,
+          74
+        ],
+        "target_element_bbox": [
+          247,
+          57,
+          353,
+          78
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9996788239415221
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_1",
+        "kind": "label",
+        "query_type": "description",
+        "query": "the section for alerts",
+        "target_label": "Notifications",
+        "resolved_label": "Notifications",
+        "label_correct": true,
+        "pred_bbox": [
+          252,
+          61,
+          349,
+          74
+        ],
+        "target_text_bbox": [
+          251,
+          61,
+          349,
+          74
+        ],
+        "target_element_bbox": [
+          247,
+          57,
+          353,
+          78
+        ],
+        "iou": 0.9897959183673469,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9996788239415221
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_2",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Save",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          35,
+          156,
+          76,
+          169
+        ],
+        "target_text_bbox": [
+          35,
+          156,
+          76,
+          169
+        ],
+        "target_element_bbox": [
+          17,
+          146,
+          94,
+          179
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.999954354052176
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_2",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that stores your changes",
+        "target_label": "Save",
+        "resolved_label": "Save",
+        "label_correct": true,
+        "pred_bbox": [
+          35,
+          156,
+          76,
+          169
+        ],
+        "target_text_bbox": [
+          35,
+          156,
+          76,
+          169
+        ],
+        "target_element_bbox": [
+          17,
+          146,
+          94,
+          179
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.999954354052176
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_3",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Cancel",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          154,
+          317,
+          167
+        ],
+        "target_text_bbox": [
+          262,
+          154,
+          318,
+          167
+        ],
+        "target_element_bbox": [
+          244,
+          144,
+          336,
+          177
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000200320689345
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_3",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that closes without saving",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          262,
+          154,
+          317,
+          167
+        ],
+        "target_text_bbox": [
+          262,
+          154,
+          318,
+          167
+        ],
+        "target_element_bbox": [
+          244,
+          144,
+          336,
+          177
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.0000200320689345
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_4",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Submit",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          30,
+          236,
+          86,
+          249
+        ],
+        "target_text_bbox": [
+          30,
+          236,
+          86,
+          249
+        ],
+        "target_element_bbox": [
+          12,
+          226,
+          104,
+          259
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.0000378412864492
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_4",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that sends the form",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          30,
+          236,
+          86,
+          249
+        ],
+        "target_text_bbox": [
+          30,
+          236,
+          86,
+          249
+        ],
+        "target_element_bbox": [
+          12,
+          226,
+          104,
+          259
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.0000378412864492
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_5",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Delete",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          264,
+          238,
+          315,
+          251
+        ],
+        "target_text_bbox": [
+          263,
+          238,
+          315,
+          251
+        ],
+        "target_element_bbox": [
+          245,
+          228,
+          333,
+          261
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.000078255753692
+      },
+      {
+        "screen_id": "screen_10",
+        "element_id": "screen_10_5",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that removes the selected item",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          264,
+          238,
+          315,
+          251
+        ],
+        "target_text_bbox": [
+          263,
+          238,
+          315,
+          251
+        ],
+        "target_element_bbox": [
+          245,
+          228,
+          333,
+          261
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 1.000078255753692
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_0",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Cancel",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          34,
+          72,
+          89,
+          85
+        ],
+        "target_text_bbox": [
+          34,
+          72,
+          90,
+          85
+        ],
+        "target_element_bbox": [
+          16,
+          62,
+          108,
+          95
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999988414339673
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_0",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that closes without saving",
+        "target_label": "Cancel",
+        "resolved_label": "Cancel",
+        "label_correct": true,
+        "pred_bbox": [
+          34,
+          72,
+          89,
+          85
+        ],
+        "target_text_bbox": [
+          34,
+          72,
+          90,
+          85
+        ],
+        "target_element_bbox": [
+          16,
+          62,
+          108,
+          95
+        ],
+        "iou": 0.9821428571428571,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999988414339673
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_1",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Submit",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          264,
+          65,
+          320,
+          78
+        ],
+        "target_text_bbox": [
+          264,
+          65,
+          320,
+          78
+        ],
+        "target_element_bbox": [
+          246,
+          55,
+          338,
+          88
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999599625592014
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_1",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that sends the form",
+        "target_label": "Submit",
+        "resolved_label": "Submit",
+        "label_correct": true,
+        "pred_bbox": [
+          264,
+          65,
+          320,
+          78
+        ],
+        "target_text_bbox": [
+          264,
+          65,
+          320,
+          78
+        ],
+        "target_element_bbox": [
+          246,
+          55,
+          338,
+          88
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 0.9999599625592014
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_2",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Delete",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          38,
+          155,
+          89,
+          168
+        ],
+        "target_text_bbox": [
+          37,
+          155,
+          89,
+          168
+        ],
+        "target_element_bbox": [
+          19,
+          145,
+          107,
+          178
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999913069942146
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_2",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the button that removes the selected item",
+        "target_label": "Delete",
+        "resolved_label": "Delete",
+        "label_correct": true,
+        "pred_bbox": [
+          38,
+          155,
+          89,
+          168
+        ],
+        "target_text_bbox": [
+          37,
+          155,
+          89,
+          168
+        ],
+        "target_element_bbox": [
+          19,
+          145,
+          107,
+          178
+        ],
+        "iou": 0.9807692307692307,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.5,
+        "score": 0.9999913069942146
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_3",
+        "kind": "button",
+        "query_type": "text",
+        "query": "Settings",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          268,
+          157,
+          333,
+          174
+        ],
+        "target_text_bbox": [
+          268,
+          157,
+          333,
+          174
+        ],
+        "target_element_bbox": [
+          250,
+          147,
+          351,
+          184
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000021097202762
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_3",
+        "kind": "button",
+        "query_type": "description",
+        "query": "the control for preferences",
+        "target_label": "Settings",
+        "resolved_label": "Settings",
+        "label_correct": true,
+        "pred_bbox": [
+          268,
+          157,
+          333,
+          174
+        ],
+        "target_text_bbox": [
+          268,
+          157,
+          333,
+          174
+        ],
+        "target_element_bbox": [
+          250,
+          147,
+          351,
+          184
+        ],
+        "iou": 1.0,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 0.0,
+        "score": 1.000021097202762
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_4",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Search",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          21,
+          245,
+          77,
+          258
+        ],
+        "target_text_bbox": [
+          21,
+          245,
+          78,
+          258
+        ],
+        "target_element_bbox": [
+          11,
+          234,
+          221,
+          269
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 1.0000007747987338
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_4",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the box for finding content",
+        "target_label": "Search",
+        "resolved_label": "Search",
+        "label_correct": true,
+        "pred_bbox": [
+          21,
+          245,
+          77,
+          258
+        ],
+        "target_text_bbox": [
+          21,
+          245,
+          78,
+          258
+        ],
+        "target_element_bbox": [
+          11,
+          234,
+          221,
+          269
+        ],
+        "iou": 0.9824561403508771,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 67.0,
+        "score": 1.0000007747987338
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_5",
+        "kind": "field",
+        "query_type": "text",
+        "query": "Email",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          261,
+          241,
+          304,
+          254
+        ],
+        "target_text_bbox": [
+          260,
+          241,
+          305,
+          254
+        ],
+        "target_element_bbox": [
+          250,
+          230,
+          460,
+          265
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 0.9999765232732135
+      },
+      {
+        "screen_id": "screen_11",
+        "element_id": "screen_11_5",
+        "kind": "field",
+        "query_type": "description",
+        "query": "the field for your mail address",
+        "target_label": "Email",
+        "resolved_label": "Email",
+        "label_correct": true,
+        "pred_bbox": [
+          261,
+          241,
+          304,
+          254
+        ],
+        "target_text_bbox": [
+          260,
+          241,
+          305,
+          254
+        ],
+        "target_element_bbox": [
+          250,
+          230,
+          460,
+          265
+        ],
+        "iou": 0.9555555555555556,
+        "iou_hit": true,
+        "center_hit": true,
+        "center_distance_px": 72.5,
+        "score": 0.9999765232732135
+      }
+    ]
+  },
+  "audio": {
+    "status": "ok",
+    "blocked": false,
+    "blocker": null,
+    "reason": null,
+    "num_utterances": 3,
+    "tts_backend": "sapi",
+    "model_size": "base",
+    "model_path": "C:\\Users\\rohan\\.cache\\huggingface\\hub\\models--Systran--faster-whisper-base\\snapshots\\ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "device": "cpu",
+    "compute_type": "int8",
+    "model_load_s": 0.7705350000178441,
+    "vad_silence_s": 0.3,
+    "max_response_start_s": 2.0,
+    "asr_mean_latency_s": 1.9449409333368142,
+    "asr_median_latency_s": 1.8680840000743046,
+    "asr_p95_latency_s": 2.1794076999649405,
+    "asr_mean_rtf": 0.7469124451571538,
+    "mean_audio_duration_s": 2.690566893424036,
+    "mean_wer": 0.05555555555555555,
+    "exact_match_rate": 0.6666666666666666,
+    "mean_response_start_s": 2.2449447666605313,
+    "mean_turn_latency_s": 2.939454566679584,
+    "turn_taking_success_rate": 0.0,
+    "turn_taking_success_rate_at_5s": 1.0,
+    "turns": [
+      {
+        "audio_duration_s": 2.1789569160997733,
+        "asr_latency_s": 2.1794076999649405,
+        "asr_wall_s": 2.179433499928564,
+        "real_time_factor": 1.0002068805775077,
+        "transcript": "What is the weather today?",
+        "reference_text": "What is the weather today?",
+        "wer": 0.0,
+        "exact_match": true,
+        "response_text": "It is sunny and 22 degrees.",
+        "llm_latency_s": 5.499925464391708e-06,
+        "tts_latency_s": 0.8268507000757381,
+        "tts_ok": true,
+        "tts_error": "",
+        "vad_silence_s": 0.3,
+        "response_start_s": 2.4794131998904048,
+        "turn_latency_s": 3.306263899966143,
+        "max_response_start_s": 2.0,
+        "turn_taking_ok": false,
+        "id": "weather",
+        "user_tts_s": 0.6537581000011414,
+        "user_tts_ok": true,
+        "user_tts_error": null
+      },
+      {
+        "audio_duration_s": 2.9639002267573695,
+        "asr_latency_s": 1.8680840000743046,
+        "asr_wall_s": 1.8681075000204146,
+        "real_time_factor": 0.6302789760632619,
+        "transcript": "Set a timer for 5 minutes.",
+        "reference_text": "Set a timer for five minutes.",
+        "wer": 0.16666666666666666,
+        "exact_match": false,
+        "response_text": "Timer set for five minutes.",
+        "llm_latency_s": 3.500026650726795e-06,
+        "tts_latency_s": 0.6285633000079542,
+        "tts_ok": true,
+        "tts_error": "",
+        "vad_silence_s": 0.3,
+        "response_start_s": 2.168087500100955,
+        "turn_latency_s": 2.7966508001089094,
+        "max_response_start_s": 2.0,
+        "turn_taking_ok": false,
+        "id": "timer",
+        "user_tts_s": 0.6057707000290975,
+        "user_tts_ok": true,
+        "user_tts_error": null
+      },
+      {
+        "audio_duration_s": 2.928843537414966,
+        "asr_latency_s": 1.7873310999711975,
+        "asr_wall_s": 1.7873491999926046,
+        "real_time_factor": 0.6102514788306918,
+        "transcript": "Play some relaxing music.",
+        "reference_text": "Play some relaxing music.",
+        "wer": 0.0,
+        "exact_match": true,
+        "response_text": "Playing relaxing music.",
+        "llm_latency_s": 2.500019036233425e-06,
+        "tts_latency_s": 0.628115399973467,
+        "tts_ok": true,
+        "tts_error": "",
+        "vad_silence_s": 0.3,
+        "response_start_s": 2.0873335999902336,
+        "turn_latency_s": 2.7154489999637006,
+        "max_response_start_s": 2.0,
+        "turn_taking_ok": false,
+        "id": "music",
+        "user_tts_s": 0.5984758000122383,
+        "user_tts_ok": true,
+        "user_tts_error": null
+      }
+    ]
+  },
+  "caveats": [
+    "OCR uses synthetic PIL-rendered digits with one font; real scanned or handwritten digits are out of scope.",
+    "UI grounding uses synthetic screenshots rendered with the same font as the template matcher; it measures the grounding pipeline, not open-world OCR.",
+    "Audio uses Windows SAPI TTS when available and falls back to synthetic tones; faster-whisper runs on CPU int8 and timings are affected by shared-machine load.",
+    "The LLM stage of voice turn-taking is a deterministic rule responder, so its latency is negligible compared with ASR and TTS.",
+    "On CPU int8, faster-whisper base ran at RTF ~1.11 and response start exceeded the 2.0s turn-taking budget on all three utterances; the report also records the success rate under a 5.0s budget."
+  ]
+}

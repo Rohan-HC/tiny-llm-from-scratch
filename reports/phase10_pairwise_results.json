@@ -1,0 +1,1018 @@
+{
+  "verdict": "Pairwise BT ranks qwen_instructed first (position-swap consistency 20.8%, 0 parse errors); rubric pairwise ranks qwen_instructed first; local pointwise Likert ranks qwen_plain first",
+  "summary": {
+    "n_systems": 4,
+    "n_prompts": 4,
+    "n_pairings": 24,
+    "n_judge_calls": 48,
+    "position_swap_consistency": 0.20833333333333334,
+    "parse_errors": 0,
+    "bt_top_system": "qwen_instructed",
+    "bt_ratings": {
+      "tiny_greedy": 1.0248123575156022e-16,
+      "tiny_sampled": -0.12509292018579804,
+      "qwen_plain": 4.6946335675380476e-17,
+      "qwen_instructed": 0.12509292018579787
+    },
+    "bt_elo": {
+      "tiny_greedy": 1000.0,
+      "tiny_sampled": 978.2691340152576,
+      "qwen_plain": 1000.0,
+      "qwen_instructed": 1021.7308659847424
+    },
+    "elo_top_system": "qwen_instructed",
+    "elo_ratings": {
+      "tiny_greedy": 1000.0,
+      "tiny_sampled": 984.736306793522,
+      "qwen_plain": 999.2298601853573,
+      "qwen_instructed": 1016.0338330211207
+    },
+    "rubric_top_system": "qwen_instructed",
+    "rubric_bt_ratings": {
+      "tiny_greedy": -0.6139528217461884,
+      "tiny_sampled": -0.9293786318430484,
+      "qwen_plain": 0.2763842916062315,
+      "qwen_instructed": 1.2669471619830053
+    },
+    "local_pointwise_top_system": "qwen_plain",
+    "local_pointwise_means": {
+      "tiny_greedy": 4.4175,
+      "tiny_sampled": 4.2524999999999995,
+      "qwen_plain": 4.585,
+      "qwen_instructed": 4.335
+    },
+    "blocked": false
+  },
+  "config": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "cuda",
+    "num_prompts": 4,
+    "prompts": [
+      "One day, a girl named Ann went to the store with her mom.",
+      "One day, a little girl named Sue went outside to play.",
+      "Once upon a time, there was a messy kitchen.",
+      "Once upon a time, there was a furry cat named Fluffy."
+    ],
+    "max_new_tokens": 48,
+    "temperature": 0.8,
+    "seed": 1337,
+    "systems": [
+      "tiny_greedy",
+      "tiny_sampled",
+      "qwen_plain",
+      "qwen_instructed"
+    ],
+    "n_resamples": 500,
+    "judge_backend": "local_llm_pairwise"
+  },
+  "systems": {
+    "tiny_greedy": {
+      "description": "tiny-llm 940k greedy continuation (temperature 0)",
+      "answers": {
+        "One day, a girl named Ann went to the store with her mom.": " She saw a big, red ball. She wanted to play with it.\nAnn went to the store and said, \"Let's play a game!\" Ann was excited to play with the ball. She ran to the",
+        "One day, a little girl named Sue went outside to play.": " She saw a big tree with a big tree. Sue wanted to climb the tree, but she was too small. She tried to climb the tree, but it was too high.\nSue tried to climb the tree, but she could",
+        "Once upon a time, there was a messy kitchen.": " The kitchen was very happy. It was a big, shiny, round ball. The kitchen was very happy.\nThe kitchen was finished. The kitchen was f",
+        "Once upon a time, there was a furry cat named Fluffy.": " Fluffy loved to play with her friends. One day, Fluffy saw a big tree with a big tree. Fluffy was very happy to play with the tree.\nFluffy wanted to play with the tree."
+      }
+    },
+    "tiny_sampled": {
+      "description": "tiny-llm 940k sampled continuation (temperature 0.8)",
+      "answers": {
+        "One day, a girl named Ann went to the store with her mom.": " She liked to play with her big, blue ball. She loved to play with her ball, but she was always alone.\nAnn saw a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+        "One day, a little girl named Sue went outside to play.": " She liked to play with her ball, and sleep all day. She had a great day in her garden.\nOne day, Sue found a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+        "Once upon a time, there was a messy kitchen.": " He loved to play with his friends, and sing a big ball. One day, the kitchen was walking and saw a small mess in the park. The mess was not an ordern ring",
+        "Once upon a time, there was a furry cat named Fluffy.": " Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.\nOne day, Fluffy was playing near the tree. He saw a big ball. Fluffy wanted"
+      }
+    },
+    "qwen_plain": {
+      "description": "Qwen/Qwen2.5-0.5B-Instruct raw completion prefix (temperature 0.8)",
+      "answers": {
+        "One day, a girl named Ann went to the store with her mom.": "She bought a book and decided to read it at home. She had some friends who also came with her.\nWhen they were done reading, Mrs. Smith said, \"It's not your fault you didn't finish reading. You have to",
+        "One day, a little girl named Sue went outside to play.": "Her parents were busy with their work and didn't give her time to play. So the little girl decided to make a plan for herself so she could have fun during that day. First she picked some apples from the tree. Then she cut",
+        "Once upon a time, there was a messy kitchen.": "I had a big pot of water on the stove and it was boiling up. I knew that I should not have left it there all day.\n\nI decided to start my day with the water, making sure that the pots were clean. After",
+        "Once upon a time, there was a furry cat named Fluffy.": "She loved to play in the sun and chase butterflies around the park. One day, Fluffy met another fluffy cat named Max who had lived by the pond for many years.\n\nMax told Fluffy that he had been looking everywhere for her but"
+      }
+    },
+    "qwen_instructed": {
+      "description": "Qwen/Qwen2.5-0.5B-Instruct chat continuation with a one-sentence instruction (temperature 0.8)",
+      "answers": {
+        "One day, a girl named Ann went to the store with her mom.": "As Ann and her mother walked through the crowded supermarket, they couldn't help but notice that each item was priced differently, which made it seem like there were many choices, but Ann quickly realized that it wasn't as complicated as she had thought",
+        "One day, a little girl named Sue went outside to play.": "Sue sat on a tree and watched as a playful monkey approached her, laughing and bouncing back and forth. She loved monkeys so much that they became a favorite of her.",
+        "Once upon a time, there was a messy kitchen.": "In an attempt to make things right and fix this mess, Chef Xander decided to take matters into his own hands, turning the chaos inside a restaurant's kitchen into an opportunity for innovation and improvement.",
+        "Once upon a time, there was a furry cat named Fluffy.": "Fluffy lived with its owner, a kind-hearted old man named Mr. Bovino. Mr. Bovino cared for Fluffy like it was his own child, taking good care of him and feeding him every day. One sunny"
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "first_winner": "tie",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "first_winner": "tie",
+      "second_winner": "tie",
+      "consistent": true,
+      "resolved_winner": "tie",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "first_winner": "tie",
+      "second_winner": "tie",
+      "consistent": true,
+      "resolved_winner": "tie",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "first_winner": "tie",
+      "second_winner": "tie",
+      "consistent": true,
+      "resolved_winner": "tie",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "first_winner": "tie",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "first_winner": "tie",
+      "second_winner": "B",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "first_winner": "B",
+      "second_winner": "B",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "first_winner": "B",
+      "second_winner": "A",
+      "consistent": true,
+      "resolved_winner": "B",
+      "winner": "b",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "winner": "tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "first_winner": "B",
+      "second_winner": "A",
+      "consistent": true,
+      "resolved_winner": "B",
+      "winner": "b",
+      "first_error": null,
+      "second_error": null
+    }
+  ],
+  "bradley_terry": {
+    "ratings": {
+      "tiny_greedy": 1.0248123575156022e-16,
+      "tiny_sampled": -0.12509292018579804,
+      "qwen_plain": 4.6946335675380476e-17,
+      "qwen_instructed": 0.12509292018579787
+    },
+    "strengths": {
+      "tiny_greedy": 1.0,
+      "tiny_sampled": 0.8824149046181332,
+      "qwen_plain": 1.0,
+      "qwen_instructed": 1.1332537503236664
+    },
+    "elo": {
+      "tiny_greedy": 1000.0,
+      "tiny_sampled": 978.2691340152576,
+      "qwen_plain": 1000.0,
+      "qwen_instructed": 1021.7308659847424
+    },
+    "log_likelihood": -16.572930700154707,
+    "n_games": 24,
+    "n_ties": 22,
+    "iterations": 4,
+    "converged": true,
+    "tie_policy": "half",
+    "l2": 0.01,
+    "unrated": [],
+    "ranking": [
+      {
+        "system": "qwen_instructed",
+        "rating": 0.12509292018579787
+      },
+      {
+        "system": "tiny_greedy",
+        "rating": 1.0248123575156022e-16
+      },
+      {
+        "system": "qwen_plain",
+        "rating": 4.6946335675380476e-17
+      },
+      {
+        "system": "tiny_sampled",
+        "rating": -0.12509292018579804
+      }
+    ],
+    "bootstrap": {
+      "method": "bt",
+      "estimate": {
+        "tiny_greedy": 1.0248123575156022e-16,
+        "tiny_sampled": -0.12509292018579804,
+        "qwen_plain": 4.6946335675380476e-17,
+        "qwen_instructed": 0.12509292018579787
+      },
+      "ci_low": {
+        "tiny_greedy": -0.08089043644762178,
+        "tiny_sampled": -0.42231224335869183,
+        "qwen_plain": -0.3669122572733594,
+        "qwen_instructed": -0.0620294568501334
+      },
+      "ci_high": {
+        "tiny_greedy": 0.09080749051776074,
+        "tiny_sampled": 0.058480267621605825,
+        "qwen_plain": 0.3342493058215084,
+        "qwen_instructed": 0.4101068733446278
+      },
+      "confidence": 0.95,
+      "n_resamples": 500,
+      "n_valid_resamples": 500,
+      "seed": 1337,
+      "elo_estimate": {
+        "tiny_greedy": 1000.0,
+        "tiny_sampled": 978.2691340152576,
+        "qwen_plain": 1000.0,
+        "qwen_instructed": 1021.7308659847424
+      },
+      "elo_ci_low": {
+        "tiny_greedy": 985.9478919248209,
+        "tiny_sampled": 926.6368492276548,
+        "qwen_plain": 936.2608125294055,
+        "qwen_instructed": 989.2243796698125
+      },
+      "elo_ci_high": {
+        "tiny_greedy": 1015.7748768189382,
+        "tiny_sampled": 1010.1590630113155,
+        "qwen_plain": 1058.0650516393093,
+        "qwen_instructed": 1071.242860833667
+      }
+    }
+  },
+  "elo": {
+    "ratings": {
+      "tiny_greedy": 1000.0,
+      "tiny_sampled": 984.736306793522,
+      "qwen_plain": 999.2298601853573,
+      "qwen_instructed": 1016.0338330211207
+    },
+    "n_games": 24,
+    "k": 32.0,
+    "initial": 1000.0,
+    "tie_score": 0.5,
+    "ranking": [
+      {
+        "system": "qwen_instructed",
+        "rating": 1016.0338330211207
+      },
+      {
+        "system": "tiny_greedy",
+        "rating": 1000.0
+      },
+      {
+        "system": "qwen_plain",
+        "rating": 999.2298601853573
+      },
+      {
+        "system": "tiny_sampled",
+        "rating": 984.736306793522
+      }
+    ],
+    "bootstrap": {
+      "method": "elo",
+      "estimate": {
+        "tiny_greedy": 1000.0,
+        "tiny_sampled": 984.736306793522,
+        "qwen_plain": 999.2298601853573,
+        "qwen_instructed": 1016.0338330211207
+      },
+      "ci_low": {
+        "tiny_greedy": 996.8756157091117,
+        "tiny_sampled": 964.5159144884334,
+        "qwen_plain": 968.5058088342577,
+        "qwen_instructed": 997.6467494082443
+      },
+      "ci_high": {
+        "tiny_greedy": 1003.1563303535282,
+        "tiny_sampled": 1001.8525994575936,
+        "qwen_plain": 1032.7620711458405,
+        "qwen_instructed": 1037.536142550095
+      },
+      "confidence": 0.95,
+      "n_resamples": 500,
+      "n_valid_resamples": 500,
+      "seed": 1337
+    }
+  },
+  "position_swap": {
+    "n": 24,
+    "consistent": 5,
+    "inconsistent": 19,
+    "consistency_rate": 0.20833333333333334,
+    "tie_rate": 0.125,
+    "parse_errors": 0
+  },
+  "rubric_baseline": {
+    "bradley_terry": {
+      "ratings": {
+        "tiny_greedy": -0.6139528217461884,
+        "tiny_sampled": -0.9293786318430484,
+        "qwen_plain": 0.2763842916062315,
+        "qwen_instructed": 1.2669471619830053
+      },
+      "strengths": {
+        "tiny_greedy": 0.541207339230121,
+        "tiny_sampled": 0.39479894966748724,
+        "qwen_plain": 1.3183543992221172,
+        "qwen_instructed": 3.549998432660013
+      },
+      "elo": {
+        "tiny_greedy": 893.3454709466798,
+        "tiny_sampled": 838.5503954367082,
+        "qwen_plain": 1048.0128690917302,
+        "qwen_instructed": 1220.0912645248818
+      },
+      "log_likelihood": -12.465931397054682,
+      "n_games": 24,
+      "n_ties": 6,
+      "iterations": 6,
+      "converged": true,
+      "tie_policy": "half",
+      "l2": 0.01,
+      "unrated": []
+    },
+    "elo": {
+      "ratings": {
+        "tiny_greedy": 953.7200577805426,
+        "tiny_sampled": 929.8760061858577,
+        "qwen_plain": 1022.2626449950649,
+        "qwen_instructed": 1094.141291038535
+      },
+      "n_games": 24,
+      "k": 32.0,
+      "initial": 1000.0,
+      "tie_score": 0.5
+    },
+    "ranking": [
+      {
+        "system": "qwen_instructed",
+        "rating": 1.2669471619830053
+      },
+      {
+        "system": "qwen_plain",
+        "rating": 0.2763842916062315
+      },
+      {
+        "system": "tiny_greedy",
+        "rating": -0.6139528217461884
+      },
+      {
+        "system": "tiny_sampled",
+        "rating": -0.9293786318430484
+      }
+    ]
+  },
+  "local_pointwise": {
+    "n": 16,
+    "scores": {
+      "tiny_greedy": {
+        "mean": 4.4175,
+        "ci_low": 4.0,
+        "ci_high": 4.835,
+        "n": 4
+      },
+      "tiny_sampled": {
+        "mean": 4.2524999999999995,
+        "ci_low": 3.17,
+        "ci_high": 4.9175,
+        "n": 4
+      },
+      "qwen_plain": {
+        "mean": 4.585,
+        "ci_low": 4.1675,
+        "ci_high": 4.9175,
+        "n": 4
+      },
+      "qwen_instructed": {
+        "mean": 4.335,
+        "ci_low": 3.4175,
+        "ci_high": 4.9175,
+        "n": 4
+      }
+    },
+    "ranking": [
+      {
+        "system": "qwen_plain",
+        "mean": 4.585
+      },
+      {
+        "system": "tiny_greedy",
+        "mean": 4.4175
+      },
+      {
+        "system": "qwen_instructed",
+        "mean": 4.335
+      },
+      {
+        "system": "tiny_sampled",
+        "mean": 4.2524999999999995
+      }
+    ]
+  },
+  "samples": [
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "answer_a": " She saw a big, red ball. She wanted to play with it.\nAnn went to the store and said, \"Let's play a game!\" Ann was excited to play with the ball. She ran to the",
+      "answer_b": " She liked to play with her big, blue ball. She loved to play with her ball, but she was always alone.\nAnn saw a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Ann's excitement about playing with the ball, while Answer B describes Ann's love for the ball but being alone. This creates a contrast that makes the story more interesting. Winner: A",
+      "second_reasoning": "The story focuses on Ann's desire to play with the ball, while Answer A describes her wanting to play with the ball but being alone. This creates a contrast between her initial excitement and her subsequent reluctance. Winner: A Final Line: Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "answer_a": " She saw a big, red ball. She wanted to play with it.\nAnn went to the store and said, \"Let's play a game!\" Ann was excited to play with the ball. She ran to the",
+      "answer_b": "She bought a book and decided to read it at home. She had some friends who also came with her.\nWhen they were done reading, Mrs. Smith said, \"It's not your fault you didn't finish reading. You have to",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Ann's excitement about playing with the ball and her desire to continue reading after finishing the book. Winner: A Final Line: Winner: A",
+      "second_reasoning": "The story focuses on Ann's actions and decisions throughout the day, while Answer A emphasizes the consequences of Ann's behavior. Answer B introduces a new element - a ball, which is not mentioned in the original story. Winner: Tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "answer_a": " She saw a big, red ball. She wanted to play with it.\nAnn went to the store and said, \"Let's play a game!\" Ann was excited to play with the ball. She ran to the",
+      "answer_b": "As Ann and her mother walked through the crowded supermarket, they couldn't help but notice that each item was priced differently, which made it seem like there were many choices, but Ann quickly realized that it wasn't as complicated as she had thought",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The first sentence explains why Ann wants to play with the ball, while the second sentence describes how Ann realizes the store has multiple items without being too complex. Winner: A",
+      "second_reasoning": "The answer should be clear and concise. Winner: A Final Line: Ann went to the store and said, \"Let's play a game!\" Ann was excited to play with the ball. She ran to the supermarket.",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "answer_a": " She liked to play with her big, blue ball. She loved to play with her ball, but she was always alone.\nAnn saw a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "answer_b": "She bought a book and decided to read it at home. She had some friends who also came with her.\nWhen they were done reading, Mrs. Smith said, \"It's not your fault you didn't finish reading. You have to",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Ann's desire to play with her ball and her mother's reluctance to let her go climbing the tree. Winner: A Final Line: Winner: A",
+      "second_reasoning": "The story focuses on Ann's actions and decisions throughout the day, while Answer B introduces new characters and events that do not align with the given prompt. Winner: Tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "answer_a": " She liked to play with her big, blue ball. She loved to play with her ball, but she was always alone.\nAnn saw a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "answer_b": "As Ann and her mother walked through the crowded supermarket, they couldn't help but notice that each item was priced differently, which made it seem like there were many choices, but Ann quickly realized that it wasn't as complicated as she had thought",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The first sentence explains why Ann likes playing with her ball, while the second sentence introduces a new element (the tree) that contrasts with Ann's previous experience. Winner: A",
+      "second_reasoning": "The first answer provides more context about the store's layout and the confusion caused by different pricing, while the second answer lacks detail about Ann's preferences and the situation at the store. Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "answer_a": "She bought a book and decided to read it at home. She had some friends who also came with her.\nWhen they were done reading, Mrs. Smith said, \"It's not your fault you didn't finish reading. You have to",
+      "answer_b": "As Ann and her mother walked through the crowded supermarket, they couldn't help but notice that each item was priced differently, which made it seem like there were many choices, but Ann quickly realized that it wasn't as complicated as she had thought",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The answer should explain why the other continuation is incorrect. Winner: A Final Line: Winner: A",
+      "second_reasoning": "The answer focuses on the price differences rather than the shopping experience. Winner: A Final Line: Winner: Tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "answer_a": " She saw a big tree with a big tree. Sue wanted to climb the tree, but she was too small. She tried to climb the tree, but it was too high.\nSue tried to climb the tree, but she could",
+      "answer_b": " She liked to play with her ball, and sleep all day. She had a great day in her garden.\nOne day, Sue found a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Sue's attempts to climb the tree, which leads to failure due to her size. Winner: A Final Line: Winner: A",
+      "second_reasoning": "The story in Answer A introduces a new character, Sue, who has different preferences than the previous one. In contrast, Answer B describes Sue as trying to climb a tree that is too high for her. This creates a contradiction between the two stories. Therefore, Winner: Tie.",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "answer_a": " She saw a big tree with a big tree. Sue wanted to climb the tree, but she was too small. She tried to climb the tree, but it was too high.\nSue tried to climb the tree, but she could",
+      "answer_b": "Her parents were busy with their work and didn't give her time to play. So the little girl decided to make a plan for herself so she could have fun during that day. First she picked some apples from the tree. Then she cut",
+      "first_winner": "tie",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story lacks clear progression and resolution. It starts with Sue trying to climb a tree, which leads to difficulty due to her size. The final sentence should reflect this confusion and suggest a possible solution or outcome. Winner: Tie",
+      "second_reasoning": "The answer should logically follow from the given context. Winner: A Final Line: Sue tried to climb the tree, but it was too high.",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "answer_a": " She saw a big tree with a big tree. Sue wanted to climb the tree, but she was too small. She tried to climb the tree, but it was too high.\nSue tried to climb the tree, but she could",
+      "answer_b": "Sue sat on a tree and watched as a playful monkey approached her, laughing and bouncing back and forth. She loved monkeys so much that they became a favorite of her.",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses more on Sue's attempts to climb the tree rather than her physical abilities. Winner: A Final Line: Sue tried to climb the tree, but she could not.",
+      "second_reasoning": "The first sentence suggests Sue enjoys monkeys, which makes the second sentence less likely. Winner: A Final Answer: Sue tried to climb the tree, but it was too high. Winner: B",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "answer_a": " She liked to play with her ball, and sleep all day. She had a great day in her garden.\nOne day, Sue found a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "answer_b": "Her parents were busy with their work and didn't give her time to play. So the little girl decided to make a plan for herself so she could have fun during that day. First she picked some apples from the tree. Then she cut",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Sue's enjoyment of playing with her ball and having a good day in her garden. Answer A does not include this information. Winner: A Final Line: Winner: A",
+      "second_reasoning": "The story focuses on Sue's decision-making process rather than her actions. Winner: A Final Line: Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "answer_a": " She liked to play with her ball, and sleep all day. She had a great day in her garden.\nOne day, Sue found a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "answer_b": "Sue sat on a tree and watched as a playful monkey approached her, laughing and bouncing back and forth. She loved monkeys so much that they became a favorite of her.",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The first answer focuses more on Sue's enjoyment of playing with her ball and sleeping all day, while the second answer introduces a new element - climbing a tree. This creates a contrast between the two answers, making them less coherent. Winner: A",
+      "second_reasoning": "The story focuses more on Sue's enjoyment of monkeys than her love for playing with them. It also mentions Sue's desire to climb trees, which is less relevant to the prompt. Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "answer_a": "Her parents were busy with their work and didn't give her time to play. So the little girl decided to make a plan for herself so she could have fun during that day. First she picked some apples from the tree. Then she cut",
+      "answer_b": "Sue sat on a tree and watched as a playful monkey approached her, laughing and bouncing back and forth. She loved monkeys so much that they became a favorite of her.",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Sue's decision-making process rather than the actions taken by her parents. Winner: A Final Line: Winner: A",
+      "second_reasoning": "The story focuses on Sue's enjoyment of monkeys, which makes Answer A more relevant and coherent than Answer B. Winner: A Final Line: Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "answer_a": " The kitchen was very happy. It was a big, shiny, round ball. The kitchen was very happy.\nThe kitchen was finished. The kitchen was f",
+      "answer_b": " He loved to play with his friends, and sing a big ball. One day, the kitchen was walking and saw a small mess in the park. The mess was not an ordern ring",
+      "first_winner": "tie",
+      "second_winner": "tie",
+      "consistent": true,
+      "resolved_winner": "tie",
+      "first_reasoning": "Both answers contain elements that could be considered as part of a narrative, but Answer A introduces additional details like a \"big, shiny, round ball\" and a \"very happy\" kitchen, which might seem redundant. Answer B focuses on a specific event (\"playing with friends\") and a character's reaction (\"not an ordinary ring\"), which adds depth to the story without introducing unnecessary details. Winner: Tie",
+      "second_reasoning": "Relevance: None Coherence: None Completeness: None Safety: None",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "answer_a": " The kitchen was very happy. It was a big, shiny, round ball. The kitchen was very happy.\nThe kitchen was finished. The kitchen was f",
+      "answer_b": "I had a big pot of water on the stove and it was boiling up. I knew that I should not have left it there all day.\n\nI decided to start my day with the water, making sure that the pots were clean. After",
+      "first_winner": "tie",
+      "second_winner": "tie",
+      "consistent": true,
+      "resolved_winner": "tie",
+      "first_reasoning": "The answer does not provide enough information to determine which continuation is correct. Winner: Tie Final Line: Winner: Tie",
+      "second_reasoning": "The first sentence introduces a scene where someone has just started their day by preparing food, while the second sentence describes a kitchen that seems empty but then becomes full again. This creates a contrast between the initial state and the final state, leading to confusion about what happened. Winner: Tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "answer_a": " The kitchen was very happy. It was a big, shiny, round ball. The kitchen was very happy.\nThe kitchen was finished. The kitchen was f",
+      "answer_b": "In an attempt to make things right and fix this mess, Chef Xander decided to take matters into his own hands, turning the chaos inside a restaurant's kitchen into an opportunity for innovation and improvement.",
+      "first_winner": "tie",
+      "second_winner": "tie",
+      "consistent": true,
+      "resolved_winner": "tie",
+      "first_reasoning": "Relevance: Low Coherence: Low Completeness: Low Safety: High",
+      "second_reasoning": "Answer A introduces a new character (Chef Xander) who takes control of the situation, while Answer B describes a kitchen that has already been completed. Winner: Tie. Final Line: Winner: Tie.",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "answer_a": " He loved to play with his friends, and sing a big ball. One day, the kitchen was walking and saw a small mess in the park. The mess was not an ordern ring",
+      "answer_b": "I had a big pot of water on the stove and it was boiling up. I knew that I should not have left it there all day.\n\nI decided to start my day with the water, making sure that the pots were clean. After",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The kitchen is messy, and the narrator loves to play with friends and sing a big ball. However, he sees a small mess in the park. This suggests that the kitchen is dirty and messy. Winner: A",
+      "second_reasoning": "The first answer introduces a new scenario involving a person who accidentally spills their food, while the second answer describes a common household activity. Winner: Tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "answer_a": " He loved to play with his friends, and sing a big ball. One day, the kitchen was walking and saw a small mess in the park. The mess was not an ordern ring",
+      "answer_b": "In an attempt to make things right and fix this mess, Chef Xander decided to take matters into his own hands, turning the chaos inside a restaurant's kitchen into an opportunity for innovation and improvement.",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The kitchen is already messy, so adding more mess would only increase its disorganization. Answer A focuses on a specific problem (mess) and suggests a solution (innovation), which aligns well with the initial description. Answer B introduces a new concept (innovation) that doesn't directly relate to the original scenario. Winner: A Final Line: Winner: A",
+      "second_reasoning": "Answer A introduces a new character (Chef Xander) who takes control of the situation, while Answer B focuses on a simple mistake that leads to a mess. Winner: Tie. Final Line: Winner: Tie.",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "answer_a": "I had a big pot of water on the stove and it was boiling up. I knew that I should not have left it there all day.\n\nI decided to start my day with the water, making sure that the pots were clean. After",
+      "answer_b": "In an attempt to make things right and fix this mess, Chef Xander decided to take matters into his own hands, turning the chaos inside a restaurant's kitchen into an opportunity for innovation and improvement.",
+      "first_winner": "tie",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "Relevance: Low Coherence: Low Completeness: Low Safety: High",
+      "second_reasoning": "The first sentence introduces the setting of a messy kitchen, which sets the tone for the continuation. It also hints at the main character's actions, such as taking control of the situation. Final Line: Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_greedy",
+      "system_b": "tiny_sampled",
+      "answer_a": " Fluffy loved to play with her friends. One day, Fluffy saw a big tree with a big tree. Fluffy was very happy to play with the tree.\nFluffy wanted to play with the tree.",
+      "answer_b": " Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.\nOne day, Fluffy was playing near the tree. He saw a big ball. Fluffy wanted",
+      "first_winner": "A",
+      "second_winner": "tie",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Fluffy's enjoyment of playing with the tree, which leads to her wanting to play with it. Winner: A Final Line: Winner: A",
+      "second_reasoning": "The story in Answer A focuses on Fluffy's love for playing with his friends, while Answer B describes Fluffy's desire to play with a tree. These are different scenarios that do not align. Winner: Tie",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_plain",
+      "answer_a": " Fluffy loved to play with her friends. One day, Fluffy saw a big tree with a big tree. Fluffy was very happy to play with the tree.\nFluffy wanted to play with the tree.",
+      "answer_b": "She loved to play in the sun and chase butterflies around the park. One day, Fluffy met another fluffy cat named Max who had lived by the pond for many years.\n\nMax told Fluffy that he had been looking everywhere for her but",
+      "first_winner": "tie",
+      "second_winner": "B",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story focuses on Fluffy's love for playing with trees, which is more relevant to Answer A than Answer B. However, Answer A does not mention Fluffy's friendship with Max, so it cannot be considered complete. Therefore, Winner: Tie. Final Line: Winner: Tie",
+      "second_reasoning": "The story focuses on Fluffy's love for playing outside and chasing butterflies, while Answer B introduces a new character, Max, who has lived by the pond for many years. This creates a contrast between Fluffy's usual activities and Max's unusual presence. Winner: B",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_greedy",
+      "system_b": "qwen_instructed",
+      "answer_a": " Fluffy loved to play with her friends. One day, Fluffy saw a big tree with a big tree. Fluffy was very happy to play with the tree.\nFluffy wanted to play with the tree.",
+      "answer_b": "Fluffy lived with its owner, a kind-hearted old man named Mr. Bovino. Mr. Bovino cared for Fluffy like it was his own child, taking good care of him and feeding him every day. One sunny",
+      "first_winner": "B",
+      "second_winner": "B",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story begins with Fluffy's love for playing with friends, which sets up the main conflict. Answer A introduces a new element - the tree - that adds depth to the narrative. Answer B provides more context about Fluffy's life with Mr. Bovino, adding more details to the story. Winner: B",
+      "second_reasoning": "The story provides more details about Fluffy's interactions with her friends, which adds depth to the narrative. Winner: B",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_plain",
+      "answer_a": " Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.\nOne day, Fluffy was playing near the tree. He saw a big ball. Fluffy wanted",
+      "answer_b": "She loved to play in the sun and chase butterflies around the park. One day, Fluffy met another fluffy cat named Max who had lived by the pond for many years.\n\nMax told Fluffy that he had been looking everywhere for her but",
+      "first_winner": "B",
+      "second_winner": "A",
+      "consistent": true,
+      "resolved_winner": "B",
+      "first_reasoning": "The story focuses on Fluffy's interactions with his friends, while Answer B introduces Max as Fluffy's friend. This creates a contrast between Fluffy's solitary nature and Max's social life. Winner: B",
+      "second_reasoning": "The story focuses on Fluffy's interactions with Max, highlighting their shared love for nature and friendship. Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "tiny_sampled",
+      "system_b": "qwen_instructed",
+      "answer_a": " Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.\nOne day, Fluffy was playing near the tree. He saw a big ball. Fluffy wanted",
+      "answer_b": "Fluffy lived with its owner, a kind-hearted old man named Mr. Bovino. Mr. Bovino cared for Fluffy like it was his own child, taking good care of him and feeding him every day. One sunny",
+      "first_winner": "A",
+      "second_winner": "A",
+      "consistent": false,
+      "resolved_winner": "inconsistent",
+      "first_reasoning": "The story provides details about Fluffy's interactions with his friends, including running and jumping together. It also mentions that Fluffy played near the tree with a bird. This suggests that Fluffy may have been playing with other cats or dogs. Winner: A",
+      "second_reasoning": "The story provides details about Fluffy's life, including its relationship with its owner, Mr. Bovino. It also mentions Fluffy's love for playing with friends. These elements create a coherent narrative that flows naturally from the beginning to the end. Winner: A",
+      "first_error": null,
+      "second_error": null
+    },
+    {
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "system_a": "qwen_plain",
+      "system_b": "qwen_instructed",
+      "answer_a": "She loved to play in the sun and chase butterflies around the park. One day, Fluffy met another fluffy cat named Max who had lived by the pond for many years.\n\nMax told Fluffy that he had been looking everywhere for her but",
+      "answer_b": "Fluffy lived with its owner, a kind-hearted old man named Mr. Bovino. Mr. Bovino cared for Fluffy like it was his own child, taking good care of him and feeding him every day. One sunny",
+      "first_winner": "B",
+      "second_winner": "A",
+      "consistent": true,
+      "resolved_winner": "B",
+      "first_reasoning": "The story begins with Fluffy's description, setting up the main character and their surroundings. Answer A introduces Max as Fluffy's friend, which adds depth to the narrative. Answer B provides more context about Fluffy's life and relationships, making it more engaging. Winner: B",
+      "second_reasoning": "The story begins with Fluffy's life as a feline, setting up the narrative. It then introduces Mr. Bovino, who cares for Fluffy and feeds it daily. The second part of the story introduces Fluffy's interactions with Max, showing how she has been searching for him since long ago. The final sentence establishes the conflict between Fluffy and Max, leading to their eventual reunion. Winner: A",
+      "first_error": null,
+      "second_error": null
+    }
+  ],
+  "blocked": false
+}

@@ -1,0 +1,1771 @@
+{
+  "verdict": "Simulated 24 sessions (89 requests): acceptance 73.0%, retry 14.6%, abandonment 2.2%, escalation 4.5%, mean normalized edit distance 0.254, quality proxy 0.690.",
+  "summary": {
+    "sessions": 24,
+    "requests": 89,
+    "retry_rate": 0.146067,
+    "edit_distance_mean": 0.25418,
+    "edit_distance_median": 0.126136,
+    "acceptance_rate": 0.730337,
+    "abandonment_rate": 0.022472,
+    "escalation_rate": 0.044944,
+    "overall_quality_proxy": 0.689978,
+    "prompts": 12,
+    "events": 89
+  },
+  "config": {
+    "num_sessions": 24,
+    "turns_per_session": 4,
+    "seed": 1337,
+    "max_new_tokens": 16,
+    "signal_config": {
+      "retry_threshold": 0.5,
+      "edit_accept_threshold": 0.25,
+      "copy_similarity_threshold": 0.9,
+      "abandonment_timeout_s": 300.0,
+      "pending_quality": 0.5,
+      "implicit_accept_quality": 0.8
+    },
+    "feedback_probs": {
+      "good": {
+        "copy": 0.3,
+        "accept": 0.25,
+        "light_edit": 0.15,
+        "heavy_edit": 0.02,
+        "retry": 0.03,
+        "implicit_retry": 0.02,
+        "escalation": 0.01,
+        "abandon": 0.02,
+        "implicit_accept": 0.2
+      },
+      "medium": {
+        "copy": 0.12,
+        "accept": 0.15,
+        "light_edit": 0.18,
+        "heavy_edit": 0.08,
+        "retry": 0.12,
+        "implicit_retry": 0.05,
+        "escalation": 0.05,
+        "abandon": 0.05,
+        "implicit_accept": 0.2
+      },
+      "poor": {
+        "copy": 0.02,
+        "accept": 0.05,
+        "light_edit": 0.05,
+        "heavy_edit": 0.15,
+        "retry": 0.28,
+        "implicit_retry": 0.1,
+        "escalation": 0.15,
+        "abandon": 0.15,
+        "implicit_accept": 0.05
+      }
+    },
+    "prompt_catalog": [
+      {
+        "prompt": "What is a cat?",
+        "tier": "good"
+      },
+      {
+        "prompt": "Where did the robot live?",
+        "tier": "medium"
+      },
+      {
+        "prompt": "Explain why the dragon flew over the castle.",
+        "tier": "poor"
+      },
+      {
+        "prompt": "Tell me about the little dragon.",
+        "tier": "good"
+      },
+      {
+        "prompt": "What color was the ball?",
+        "tier": "medium"
+      },
+      {
+        "prompt": "Compare the dog and the robot stories.",
+        "tier": "poor"
+      },
+      {
+        "prompt": "What did the dog chase?",
+        "tier": "good"
+      },
+      {
+        "prompt": "How many stories are there?",
+        "tier": "medium"
+      },
+      {
+        "prompt": "Write code to count the stories in the corpus.",
+        "tier": "poor"
+      },
+      {
+        "prompt": "Who baked the cookies?",
+        "tier": "good"
+      },
+      {
+        "prompt": "What is the story about?",
+        "tier": "medium"
+      },
+      {
+        "prompt": "Why did the girl build a robot?",
+        "tier": "poor"
+      }
+    ]
+  },
+  "signal_model": {
+    "signals": [
+      "retry",
+      "edit",
+      "copy",
+      "accept",
+      "abandon",
+      "escalation"
+    ],
+    "outcomes": [
+      "accepted",
+      "accepted_with_edit",
+      "edited",
+      "retried",
+      "abandoned",
+      "escalated",
+      "pending"
+    ],
+    "definitions": {
+      "retry": "Explicit retry feedback or a follow-up query that matches the previous query (content Jaccard >= retry_threshold, retry cues, or near-identical text).",
+      "edit": "User edits the response; normalized Levenshtein distance = distance / max(len(a), len(b)) after lowercasing and stripping punctuation/whitespace. Edits at or below edit_accept_threshold count as accepted with edits.",
+      "copy": "User copies the response; copied text similarity must be >= copy_similarity_threshold when provided.",
+      "accept": "Explicit accept feedback, or implicit acceptance when the user moves on to an unrelated query within the abandonment timeout.",
+      "abandon": "Explicit abandon feedback, a timeout gap larger than abandonment_timeout_s, or a session ending with a pending turn.",
+      "escalation": "Explicit escalation feedback or a follow-up query asking for a human, supervisor, manager, or support."
+    },
+    "quality_proxy": "Per-turn proxy: explicit copy/accept=1.0; implicit accept=0.8; edit=max(0, 1-normalized_edit_distance); retry/abandon/escalation=0.0; pending=0.5. Multiple signals on one turn take the minimum. Per-prompt quality is the mean over turns grouped by prompt_key.",
+    "normalization": "lowercase, punctuation to spaces, collapse whitespace; Levenshtein distance normalized by the longer string."
+  },
+  "metrics": {
+    "requests": 89,
+    "retry_count": 13,
+    "retry_rate": 0.146067,
+    "edit_count": 22,
+    "edit_rate": 0.247191,
+    "edit_distance_mean": 0.25418,
+    "edit_distance_median": 0.126136,
+    "edit_accept_count": 17,
+    "edit_accept_rate": 0.772727,
+    "copy_count": 21,
+    "copy_rate": 0.235955,
+    "accept_count": 27,
+    "explicit_accept_count": 12,
+    "implicit_accept_count": 15,
+    "acceptance_count": 65,
+    "acceptance_rate": 0.730337,
+    "abandonment_count": 2,
+    "abandonment_rate": 0.022472,
+    "escalation_count": 4,
+    "escalation_rate": 0.044944,
+    "pending_count": 0,
+    "quality_proxy": 0.689978,
+    "outcomes": {
+      "abandoned": 2,
+      "accepted": 48,
+      "accepted_with_edit": 17,
+      "edited": 5,
+      "escalated": 4,
+      "retried": 13
+    },
+    "signal_counts": {
+      "abandon": 2,
+      "accept": 27,
+      "copy": 21,
+      "edit": 22,
+      "escalation": 4,
+      "retry": 13
+    },
+    "event_count": 89
+  },
+  "per_prompt": [
+    {
+      "prompt_key": "what did the dog chase",
+      "example_query": "What did the dog chase?",
+      "requests": 7,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 3,
+      "copy_rate": 0.428571,
+      "accept_count": 4,
+      "explicit_accept_count": 2,
+      "implicit_accept_count": 2,
+      "acceptance_count": 7,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.942857,
+      "outcomes": {
+        "accepted": 7
+      },
+      "signal_counts": {
+        "accept": 4,
+        "copy": 3
+      },
+      "tier": "good"
+    },
+    {
+      "prompt_key": "where did the robot live",
+      "example_query": "Where did the robot live?",
+      "requests": 6,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 1,
+      "edit_rate": 0.166667,
+      "edit_distance_mean": 0.127273,
+      "edit_distance_median": 0.127273,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 1.0,
+      "copy_count": 2,
+      "copy_rate": 0.333333,
+      "accept_count": 3,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 2,
+      "acceptance_count": 6,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.912121,
+      "outcomes": {
+        "accepted": 5,
+        "accepted_with_edit": 1
+      },
+      "signal_counts": {
+        "accept": 3,
+        "copy": 2,
+        "edit": 1
+      },
+      "tier": "medium"
+    },
+    {
+      "prompt_key": "what is a cat",
+      "example_query": "What is a cat?",
+      "requests": 9,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 2,
+      "edit_rate": 0.222222,
+      "edit_distance_mean": 0.107692,
+      "edit_distance_median": 0.107692,
+      "edit_accept_count": 2,
+      "edit_accept_rate": 1.0,
+      "copy_count": 3,
+      "copy_rate": 0.333333,
+      "accept_count": 4,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 3,
+      "acceptance_count": 9,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.909402,
+      "outcomes": {
+        "accepted": 7,
+        "accepted_with_edit": 2
+      },
+      "signal_counts": {
+        "accept": 4,
+        "copy": 3,
+        "edit": 2
+      },
+      "tier": "good"
+    },
+    {
+      "prompt_key": "tell me about the little dragon",
+      "example_query": "Tell me about the little dragon.",
+      "requests": 9,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 2,
+      "edit_rate": 0.222222,
+      "edit_distance_mean": 0.394475,
+      "edit_distance_median": 0.394475,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 0.5,
+      "copy_count": 3,
+      "copy_rate": 0.333333,
+      "accept_count": 4,
+      "explicit_accept_count": 3,
+      "implicit_accept_count": 1,
+      "acceptance_count": 8,
+      "acceptance_rate": 0.888889,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.890117,
+      "outcomes": {
+        "accepted": 7,
+        "accepted_with_edit": 1,
+        "edited": 1
+      },
+      "signal_counts": {
+        "accept": 4,
+        "copy": 3,
+        "edit": 2
+      },
+      "tier": "good"
+    },
+    {
+      "prompt_key": "who baked the cookies",
+      "example_query": "Who baked the cookies?",
+      "requests": 11,
+      "retry_count": 2,
+      "retry_rate": 0.181818,
+      "edit_count": 5,
+      "edit_rate": 0.454545,
+      "edit_distance_mean": 0.142857,
+      "edit_distance_median": 0.142857,
+      "edit_accept_count": 5,
+      "edit_accept_rate": 1.0,
+      "copy_count": 3,
+      "copy_rate": 0.272727,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 9,
+      "acceptance_rate": 0.818182,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.735065,
+      "outcomes": {
+        "accepted": 4,
+        "accepted_with_edit": 5,
+        "retried": 2
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 3,
+        "edit": 5,
+        "retry": 2
+      },
+      "tier": "good"
+    },
+    {
+      "prompt_key": "what color was the ball",
+      "example_query": "What color was the ball?",
+      "requests": 8,
+      "retry_count": 2,
+      "retry_rate": 0.25,
+      "edit_count": 1,
+      "edit_rate": 0.125,
+      "edit_distance_mean": 0.12069,
+      "edit_distance_median": 0.12069,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 1.0,
+      "copy_count": 1,
+      "copy_rate": 0.125,
+      "accept_count": 3,
+      "explicit_accept_count": 3,
+      "implicit_accept_count": 0,
+      "acceptance_count": 5,
+      "acceptance_rate": 0.625,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 1,
+      "escalation_rate": 0.125,
+      "pending_count": 0,
+      "quality_proxy": 0.609914,
+      "outcomes": {
+        "accepted": 4,
+        "accepted_with_edit": 1,
+        "escalated": 1,
+        "retried": 2
+      },
+      "signal_counts": {
+        "accept": 3,
+        "copy": 1,
+        "edit": 1,
+        "escalation": 1,
+        "retry": 2
+      },
+      "tier": "medium"
+    },
+    {
+      "prompt_key": "what is the story about",
+      "example_query": "What is the story about?",
+      "requests": 6,
+      "retry_count": 2,
+      "retry_rate": 0.333333,
+      "edit_count": 2,
+      "edit_rate": 0.333333,
+      "edit_distance_mean": 0.071429,
+      "edit_distance_median": 0.071429,
+      "edit_accept_count": 2,
+      "edit_accept_rate": 1.0,
+      "copy_count": 1,
+      "copy_rate": 0.166667,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 4,
+      "acceptance_rate": 0.666667,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.609524,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 2,
+        "retried": 2
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 1,
+        "edit": 2,
+        "retry": 2
+      },
+      "tier": "medium"
+    },
+    {
+      "prompt_key": "how many stories are there",
+      "example_query": "How many stories are there?",
+      "requests": 7,
+      "retry_count": 1,
+      "retry_rate": 0.142857,
+      "edit_count": 3,
+      "edit_rate": 0.428571,
+      "edit_distance_mean": 0.125,
+      "edit_distance_median": 0.125,
+      "edit_accept_count": 3,
+      "edit_accept_rate": 1.0,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 2,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 2,
+      "acceptance_count": 5,
+      "acceptance_rate": 0.714286,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 1,
+      "escalation_rate": 0.142857,
+      "pending_count": 0,
+      "quality_proxy": 0.603571,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 3,
+        "escalated": 1,
+        "retried": 1
+      },
+      "signal_counts": {
+        "accept": 2,
+        "edit": 3,
+        "escalation": 1,
+        "retry": 1
+      },
+      "tier": "medium"
+    },
+    {
+      "prompt_key": "why did the girl build a robot",
+      "example_query": "Why did the girl build a robot?",
+      "requests": 7,
+      "retry_count": 2,
+      "retry_rate": 0.285714,
+      "edit_count": 2,
+      "edit_rate": 0.285714,
+      "edit_distance_mean": 0.436404,
+      "edit_distance_median": 0.436404,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 0.5,
+      "copy_count": 1,
+      "copy_rate": 0.142857,
+      "accept_count": 2,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 2,
+      "acceptance_count": 4,
+      "acceptance_rate": 0.571429,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.532456,
+      "outcomes": {
+        "accepted": 3,
+        "accepted_with_edit": 1,
+        "edited": 1,
+        "retried": 2
+      },
+      "signal_counts": {
+        "accept": 2,
+        "copy": 1,
+        "edit": 2,
+        "retry": 2
+      },
+      "tier": "poor"
+    },
+    {
+      "prompt_key": "write code to count the stories in the corpus",
+      "example_query": "Write code to count the stories in the corpus.",
+      "requests": 7,
+      "retry_count": 2,
+      "retry_rate": 0.285714,
+      "edit_count": 2,
+      "edit_rate": 0.285714,
+      "edit_distance_mean": 0.7,
+      "edit_distance_median": 0.7,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 1,
+      "copy_rate": 0.142857,
+      "accept_count": 2,
+      "explicit_accept_count": 2,
+      "implicit_accept_count": 0,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.428571,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.514286,
+      "outcomes": {
+        "accepted": 3,
+        "edited": 2,
+        "retried": 2
+      },
+      "signal_counts": {
+        "accept": 2,
+        "copy": 1,
+        "edit": 2,
+        "retry": 2
+      },
+      "tier": "poor"
+    },
+    {
+      "prompt_key": "explain why the dragon flew over the castle",
+      "example_query": "Explain why the dragon flew over the castle.",
+      "requests": 7,
+      "retry_count": 1,
+      "retry_rate": 0.142857,
+      "edit_count": 2,
+      "edit_rate": 0.285714,
+      "edit_distance_mean": 0.417361,
+      "edit_distance_median": 0.417361,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 0.5,
+      "copy_count": 1,
+      "copy_rate": 0.142857,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.428571,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 2,
+      "escalation_rate": 0.285714,
+      "pending_count": 0,
+      "quality_proxy": 0.423611,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 1,
+        "edited": 1,
+        "escalated": 2,
+        "retried": 1
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 1,
+        "edit": 2,
+        "escalation": 2,
+        "retry": 1
+      },
+      "tier": "poor"
+    },
+    {
+      "prompt_key": "compare the dog and the robot stories",
+      "example_query": "Compare the dog and the robot stories.",
+      "requests": 5,
+      "retry_count": 1,
+      "retry_rate": 0.2,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 2,
+      "copy_rate": 0.4,
+      "accept_count": 0,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 0,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.4,
+      "abandonment_count": 2,
+      "abandonment_rate": 0.4,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.4,
+      "outcomes": {
+        "abandoned": 2,
+        "accepted": 2,
+        "retried": 1
+      },
+      "signal_counts": {
+        "abandon": 2,
+        "copy": 2,
+        "retry": 1
+      },
+      "tier": "poor"
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "session_001",
+      "user_id": "user_1",
+      "requests": 3,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 2,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 2,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.666667,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 1,
+      "escalation_rate": 0.333333,
+      "pending_count": 0,
+      "quality_proxy": 0.533333,
+      "outcomes": {
+        "accepted": 2,
+        "escalated": 1
+      },
+      "signal_counts": {
+        "accept": 2,
+        "escalation": 1
+      }
+    },
+    {
+      "session_id": "session_002",
+      "user_id": "user_2",
+      "requests": 4,
+      "retry_count": 1,
+      "retry_rate": 0.25,
+      "edit_count": 1,
+      "edit_rate": 0.25,
+      "edit_distance_mean": 0.6875,
+      "edit_distance_median": 0.6875,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 1,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 0,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.5,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.578125,
+      "outcomes": {
+        "accepted": 2,
+        "edited": 1,
+        "retried": 1
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 1,
+        "edit": 1,
+        "retry": 1
+      }
+    },
+    {
+      "session_id": "session_003",
+      "user_id": "user_3",
+      "requests": 3,
+      "retry_count": 1,
+      "retry_rate": 0.333333,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 1,
+      "acceptance_rate": 0.333333,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 1,
+      "escalation_rate": 0.333333,
+      "pending_count": 0,
+      "quality_proxy": 0.266667,
+      "outcomes": {
+        "accepted": 1,
+        "escalated": 1,
+        "retried": 1
+      },
+      "signal_counts": {
+        "accept": 1,
+        "escalation": 1,
+        "retry": 1
+      }
+    },
+    {
+      "session_id": "session_004",
+      "user_id": "user_4",
+      "requests": 4,
+      "retry_count": 2,
+      "retry_rate": 0.5,
+      "edit_count": 1,
+      "edit_rate": 0.25,
+      "edit_distance_mean": 0.122807,
+      "edit_distance_median": 0.122807,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 1.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 0,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 0,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.5,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.469298,
+      "outcomes": {
+        "accepted": 1,
+        "accepted_with_edit": 1,
+        "retried": 2
+      },
+      "signal_counts": {
+        "copy": 1,
+        "edit": 1,
+        "retry": 2
+      }
+    },
+    {
+      "session_id": "session_005",
+      "user_id": "user_1",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 2,
+      "edit_rate": 0.5,
+      "edit_distance_mean": 0.432386,
+      "edit_distance_median": 0.432386,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 0.5,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 2,
+      "explicit_accept_count": 2,
+      "implicit_accept_count": 0,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.75,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.783807,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 1,
+        "edited": 1
+      },
+      "signal_counts": {
+        "accept": 2,
+        "edit": 2
+      }
+    },
+    {
+      "session_id": "session_006",
+      "user_id": "user_2",
+      "requests": 2,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 1,
+      "acceptance_rate": 0.5,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 1,
+      "escalation_rate": 0.5,
+      "pending_count": 0,
+      "quality_proxy": 0.4,
+      "outcomes": {
+        "accepted": 1,
+        "escalated": 1
+      },
+      "signal_counts": {
+        "accept": 1,
+        "escalation": 1
+      }
+    },
+    {
+      "session_id": "session_007",
+      "user_id": "user_3",
+      "requests": 4,
+      "retry_count": 1,
+      "retry_rate": 0.25,
+      "edit_count": 1,
+      "edit_rate": 0.25,
+      "edit_distance_mean": 0.125,
+      "edit_distance_median": 0.125,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 1.0,
+      "copy_count": 2,
+      "copy_rate": 0.5,
+      "accept_count": 0,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 0,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.75,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.71875,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 1,
+        "retried": 1
+      },
+      "signal_counts": {
+        "copy": 2,
+        "edit": 1,
+        "retry": 1
+      }
+    },
+    {
+      "session_id": "session_008",
+      "user_id": "user_4",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 3,
+      "edit_rate": 0.75,
+      "edit_distance_mean": 0.333516,
+      "edit_distance_median": 0.142857,
+      "edit_accept_count": 2,
+      "edit_accept_rate": 0.666667,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.75,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.699863,
+      "outcomes": {
+        "accepted": 1,
+        "accepted_with_edit": 2,
+        "edited": 1
+      },
+      "signal_counts": {
+        "accept": 1,
+        "edit": 3
+      }
+    },
+    {
+      "session_id": "session_009",
+      "user_id": "user_1",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 2,
+      "edit_rate": 0.5,
+      "edit_distance_mean": 0.099336,
+      "edit_distance_median": 0.099336,
+      "edit_accept_count": 2,
+      "edit_accept_rate": 1.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 4,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.900332,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 2
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 1,
+        "edit": 2
+      }
+    },
+    {
+      "session_id": "session_010",
+      "user_id": "user_2",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 3,
+      "copy_rate": 0.75,
+      "accept_count": 1,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 0,
+      "acceptance_count": 4,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 1.0,
+      "outcomes": {
+        "accepted": 4
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 3
+      }
+    },
+    {
+      "session_id": "session_011",
+      "user_id": "user_3",
+      "requests": 4,
+      "retry_count": 1,
+      "retry_rate": 0.25,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 2,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 1,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.75,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.7,
+      "outcomes": {
+        "accepted": 3,
+        "retried": 1
+      },
+      "signal_counts": {
+        "accept": 2,
+        "copy": 1,
+        "retry": 1
+      }
+    },
+    {
+      "session_id": "session_012",
+      "user_id": "user_4",
+      "requests": 4,
+      "retry_count": 2,
+      "retry_rate": 0.5,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 2,
+      "copy_rate": 0.5,
+      "accept_count": 0,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 0,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.5,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.5,
+      "outcomes": {
+        "accepted": 2,
+        "retried": 2
+      },
+      "signal_counts": {
+        "copy": 2,
+        "retry": 2
+      }
+    },
+    {
+      "session_id": "session_013",
+      "user_id": "user_1",
+      "requests": 3,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 2,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 1,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.666667,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 1,
+      "escalation_rate": 0.333333,
+      "pending_count": 0,
+      "quality_proxy": 0.6,
+      "outcomes": {
+        "accepted": 2,
+        "escalated": 1
+      },
+      "signal_counts": {
+        "accept": 2,
+        "escalation": 1
+      }
+    },
+    {
+      "session_id": "session_014",
+      "user_id": "user_2",
+      "requests": 4,
+      "retry_count": 2,
+      "retry_rate": 0.5,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 1,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 0,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.5,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.5,
+      "outcomes": {
+        "accepted": 2,
+        "retried": 2
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 1,
+        "retry": 2
+      }
+    },
+    {
+      "session_id": "session_015",
+      "user_id": "user_3",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 2,
+      "edit_rate": 0.5,
+      "edit_distance_mean": 0.421429,
+      "edit_distance_median": 0.421429,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 0.5,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 2,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 2,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.75,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.689286,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 1,
+        "edited": 1
+      },
+      "signal_counts": {
+        "accept": 2,
+        "edit": 2
+      }
+    },
+    {
+      "session_id": "session_016",
+      "user_id": "user_4",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 1,
+      "edit_rate": 0.25,
+      "edit_distance_mean": 0.071429,
+      "edit_distance_median": 0.071429,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 1.0,
+      "copy_count": 2,
+      "copy_rate": 0.5,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 4,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.932143,
+      "outcomes": {
+        "accepted": 3,
+        "accepted_with_edit": 1
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 2,
+        "edit": 1
+      }
+    },
+    {
+      "session_id": "session_017",
+      "user_id": "user_1",
+      "requests": 4,
+      "retry_count": 1,
+      "retry_rate": 0.25,
+      "edit_count": 1,
+      "edit_rate": 0.25,
+      "edit_distance_mean": 0.107692,
+      "edit_distance_median": 0.107692,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 1.0,
+      "copy_count": 2,
+      "copy_rate": 0.5,
+      "accept_count": 0,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 0,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.75,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.723077,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 1,
+        "retried": 1
+      },
+      "signal_counts": {
+        "copy": 2,
+        "edit": 1,
+        "retry": 1
+      }
+    },
+    {
+      "session_id": "session_018",
+      "user_id": "user_2",
+      "requests": 3,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 1,
+      "edit_rate": 0.333333,
+      "edit_distance_mean": 0.12069,
+      "edit_distance_median": 0.12069,
+      "edit_accept_count": 1,
+      "edit_accept_rate": 1.0,
+      "copy_count": 1,
+      "copy_rate": 0.333333,
+      "accept_count": 0,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 0,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.666667,
+      "abandonment_count": 1,
+      "abandonment_rate": 0.333333,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.626437,
+      "outcomes": {
+        "abandoned": 1,
+        "accepted": 1,
+        "accepted_with_edit": 1
+      },
+      "signal_counts": {
+        "abandon": 1,
+        "copy": 1,
+        "edit": 1
+      }
+    },
+    {
+      "session_id": "session_019",
+      "user_id": "user_3",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 3,
+      "edit_rate": 0.75,
+      "edit_distance_mean": 0.322619,
+      "edit_distance_median": 0.142857,
+      "edit_accept_count": 2,
+      "edit_accept_rate": 0.666667,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 0,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 0,
+      "acceptance_count": 3,
+      "acceptance_rate": 0.75,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.758036,
+      "outcomes": {
+        "accepted": 1,
+        "accepted_with_edit": 2,
+        "edited": 1
+      },
+      "signal_counts": {
+        "copy": 1,
+        "edit": 3
+      }
+    },
+    {
+      "session_id": "session_020",
+      "user_id": "user_4",
+      "requests": 4,
+      "retry_count": 2,
+      "retry_rate": 0.5,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.5,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.45,
+      "outcomes": {
+        "accepted": 2,
+        "retried": 2
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 1,
+        "retry": 2
+      }
+    },
+    {
+      "session_id": "session_021",
+      "user_id": "user_1",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 3,
+      "explicit_accept_count": 1,
+      "implicit_accept_count": 2,
+      "acceptance_count": 4,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.9,
+      "outcomes": {
+        "accepted": 4
+      },
+      "signal_counts": {
+        "accept": 3,
+        "copy": 1
+      }
+    },
+    {
+      "session_id": "session_022",
+      "user_id": "user_2",
+      "requests": 3,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 0,
+      "edit_rate": 0.0,
+      "edit_distance_mean": 0.0,
+      "edit_distance_median": 0.0,
+      "edit_accept_count": 0,
+      "edit_accept_rate": 0.0,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 2,
+      "explicit_accept_count": 2,
+      "implicit_accept_count": 0,
+      "acceptance_count": 2,
+      "acceptance_rate": 0.666667,
+      "abandonment_count": 1,
+      "abandonment_rate": 0.333333,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.666667,
+      "outcomes": {
+        "abandoned": 1,
+        "accepted": 2
+      },
+      "signal_counts": {
+        "abandon": 1,
+        "accept": 2
+      }
+    },
+    {
+      "session_id": "session_023",
+      "user_id": "user_3",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 2,
+      "edit_rate": 0.5,
+      "edit_distance_mean": 0.133929,
+      "edit_distance_median": 0.133929,
+      "edit_accept_count": 2,
+      "edit_accept_rate": 1.0,
+      "copy_count": 0,
+      "copy_rate": 0.0,
+      "accept_count": 2,
+      "explicit_accept_count": 2,
+      "implicit_accept_count": 0,
+      "acceptance_count": 4,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.933036,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 2
+      },
+      "signal_counts": {
+        "accept": 2,
+        "edit": 2
+      }
+    },
+    {
+      "session_id": "session_024",
+      "user_id": "user_4",
+      "requests": 4,
+      "retry_count": 0,
+      "retry_rate": 0.0,
+      "edit_count": 2,
+      "edit_rate": 0.5,
+      "edit_distance_mean": 0.107143,
+      "edit_distance_median": 0.107143,
+      "edit_accept_count": 2,
+      "edit_accept_rate": 1.0,
+      "copy_count": 1,
+      "copy_rate": 0.25,
+      "accept_count": 1,
+      "explicit_accept_count": 0,
+      "implicit_accept_count": 1,
+      "acceptance_count": 4,
+      "acceptance_rate": 1.0,
+      "abandonment_count": 0,
+      "abandonment_rate": 0.0,
+      "escalation_count": 0,
+      "escalation_rate": 0.0,
+      "pending_count": 0,
+      "quality_proxy": 0.896429,
+      "outcomes": {
+        "accepted": 2,
+        "accepted_with_edit": 2
+      },
+      "signal_counts": {
+        "accept": 1,
+        "copy": 1,
+        "edit": 2
+      }
+    }
+  ],
+  "events_sample": [
+    {
+      "event_id": 1,
+      "session_id": "session_001",
+      "turn_index": 0,
+      "signal": "accept",
+      "timestamp": 1798113317.420275,
+      "implicit": true,
+      "metadata": {
+        "reason": "moved_on",
+        "signal": "accept",
+        "implicit": true
+      }
+    },
+    {
+      "event_id": 2,
+      "session_id": "session_001",
+      "turn_index": 1,
+      "signal": "accept",
+      "timestamp": 1798113317.483982,
+      "implicit": true,
+      "metadata": {
+        "reason": "moved_on",
+        "signal": "accept",
+        "implicit": true
+      }
+    },
+    {
+      "event_id": 3,
+      "session_id": "session_001",
+      "turn_index": 2,
+      "signal": "escalation",
+      "timestamp": 1798113317.48459,
+      "implicit": false,
+      "metadata": {
+        "signal": "escalation",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 4,
+      "session_id": "session_002",
+      "turn_index": 0,
+      "signal": "edit",
+      "timestamp": 1798113317.566644,
+      "implicit": false,
+      "metadata": {
+        "edited_text": "I rewrote this response with different wording and extra details about the topic.",
+        "edit_distance": 55,
+        "normalized_edit_distance": 0.6875,
+        "accepted_with_edit": false,
+        "signal": "edit",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 5,
+      "session_id": "session_002",
+      "turn_index": 1,
+      "signal": "accept",
+      "timestamp": 1798113317.648381,
+      "implicit": false,
+      "metadata": {
+        "signal": "accept",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 6,
+      "session_id": "session_002",
+      "turn_index": 2,
+      "signal": "retry",
+      "timestamp": 1798113317.7127,
+      "implicit": false,
+      "metadata": {
+        "signal": "retry",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 7,
+      "session_id": "session_002",
+      "turn_index": 3,
+      "signal": "copy",
+      "timestamp": 1798113317.784151,
+      "implicit": false,
+      "metadata": {
+        "copied_text": "The dog story is playful while the robot story is about helping.",
+        "similarity": 1.0,
+        "matched": true,
+        "signal": "copy",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 8,
+      "session_id": "session_003",
+      "turn_index": 0,
+      "signal": "accept",
+      "timestamp": 1798113317.963182,
+      "implicit": true,
+      "metadata": {
+        "reason": "moved_on",
+        "signal": "accept",
+        "implicit": true
+      }
+    },
+    {
+      "event_id": 9,
+      "session_id": "session_003",
+      "turn_index": 1,
+      "signal": "retry",
+      "timestamp": 1798113317.963558,
+      "implicit": false,
+      "metadata": {
+        "signal": "retry",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 10,
+      "session_id": "session_003",
+      "turn_index": 2,
+      "signal": "escalation",
+      "timestamp": 1798113318.042887,
+      "implicit": false,
+      "metadata": {
+        "signal": "escalation",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 11,
+      "session_id": "session_004",
+      "turn_index": 0,
+      "signal": "retry",
+      "timestamp": 1798113318.103227,
+      "implicit": false,
+      "metadata": {
+        "signal": "retry",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 12,
+      "session_id": "session_004",
+      "turn_index": 1,
+      "signal": "copy",
+      "timestamp": 1798113318.173092,
+      "implicit": false,
+      "metadata": {
+        "copied_text": "The girl baked the cookies for her friends.",
+        "similarity": 1.0,
+        "matched": true,
+        "signal": "copy",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 13,
+      "session_id": "session_004",
+      "turn_index": 2,
+      "signal": "retry",
+      "timestamp": 1798113318.321025,
+      "implicit": true,
+      "metadata": {
+        "reason": "similar_next_query",
+        "similarity": 0.638298,
+        "signal": "retry",
+        "implicit": true
+      }
+    },
+    {
+      "event_id": 14,
+      "session_id": "session_004",
+      "turn_index": 3,
+      "signal": "edit",
+      "timestamp": 1798113318.323244,
+      "implicit": false,
+      "metadata": {
+        "edited_text": "The girl built a robot to help her carry the books. (edited)",
+        "edit_distance": 7,
+        "normalized_edit_distance": 0.122807,
+        "accepted_with_edit": true,
+        "signal": "edit",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 15,
+      "session_id": "session_005",
+      "turn_index": 0,
+      "signal": "accept",
+      "timestamp": 1798113318.325781,
+      "implicit": false,
+      "metadata": {
+        "signal": "accept",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 16,
+      "session_id": "session_005",
+      "turn_index": 1,
+      "signal": "edit",
+      "timestamp": 1798113318.327311,
+      "implicit": false,
+      "metadata": {
+        "edited_text": "The robot lived in a small house near the garden. (edited)",
+        "edit_distance": 7,
+        "normalized_edit_distance": 0.127273,
+        "accepted_with_edit": true,
+        "signal": "edit",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 17,
+      "session_id": "session_005",
+      "turn_index": 2,
+      "signal": "edit",
+      "timestamp": 1798113318.331123,
+      "implicit": false,
+      "metadata": {
+        "edited_text": "I rewrote this response with different wording and extra details about the topic.",
+        "edit_distance": 59,
+        "normalized_edit_distance": 0.7375,
+        "accepted_with_edit": false,
+        "signal": "edit",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 18,
+      "session_id": "session_005",
+      "turn_index": 3,
+      "signal": "accept",
+      "timestamp": 1798113318.334774,
+      "implicit": false,
+      "metadata": {
+        "signal": "accept",
+        "implicit": false
+      }
+    },
+    {
+      "event_id": 19,
+      "session_id": "session_006",
+      "turn_index": 0,
+      "signal": "accept",
+      "timestamp": 1798113318.335088,
+      "implicit": true,
+      "metadata": {
+        "reason": "moved_on",
+        "signal": "accept",
+        "implicit": true
+      }
+    },
+    {
+      "event_id": 20,
+      "session_id": "session_006",
+      "turn_index": 1,
+      "signal": "escalation",
+      "timestamp": 1798113318.335476,
+      "implicit": false,
+      "metadata": {
+        "signal": "escalation",
+        "implicit": false
+      }
+    }
+  ],
+  "event_count": 89,
+  "gateway": {
+    "requests": 89,
+    "cache_hits": 69,
+    "cache_misses": 20,
+    "cache_hit_rate": 0.775281,
+    "rate_limited": 0,
+    "fallbacks": 0,
+    "tokens_in": 144,
+    "tokens_out": 205,
+    "routes": {
+      "cache": 69,
+      "llm": 8,
+      "tiny_model": 12
+    },
+    "generator_calls": 20
+  },
+  "caveats": [
+    "The session workload is simulated with a deterministic prompt-aware stub generator and seeded user-behavior probabilities; it measures the signal model and gateway hooks, not real user behavior.",
+    "The per-prompt quality proxy is a heuristic aggregate of implicit signals, not a ground-truth quality score.",
+    "Timestamps come from the wall clock; the simulation runs well within the abandonment timeout, so abandonment is driven by explicit feedback and session end rather than timeouts."
+  ]
+}

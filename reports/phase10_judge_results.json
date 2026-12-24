@@ -1,0 +1,1824 @@
+{
+  "verdict": "CoT judge scored 48 generations (mean 4.36/5, pass rate 95.7%); binary kappa vs binary rubric -0.04, quadratic-weighted kappa vs phase-8 rubric 0.01; position-swap consistency 31.2%, verbosity bias 12.5%, self-preference 0.0%; human labels pending",
+  "summary": {
+    "judge_backend": "local_llm_cot",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "n_generations": 48,
+    "judge_errors": 1,
+    "local_mean_score": 4.356170212765957,
+    "local_pass_rate": 0.9574468085106383,
+    "binary_rubric_pass_rate": 0.125,
+    "phase8_rubric_mean": 3.8214583333333336,
+    "binary_kappa_vs_binary_rubric": -0.03769520732364029,
+    "binary_precision_vs_binary_rubric": 0.1111111111111111,
+    "binary_recall_vs_binary_rubric": 0.8333333333333334,
+    "binary_f1_vs_binary_rubric": 0.19607843137254902,
+    "quadratic_weighted_kappa_vs_binary_rubric": 0.025181997161301983,
+    "binary_kappa_vs_phase8_rubric": 0.0,
+    "quadratic_weighted_kappa_vs_phase8_rubric": 0.013301520755894303,
+    "pearson_r_vs_phase8_rubric": -0.08732383312267795,
+    "spearman_rho_vs_phase8_rubric": 0.12257940228594108,
+    "mean_abs_diff_vs_phase8_rubric": 0.9046808510638299,
+    "within_one_rate_vs_phase8_rubric": 0.5106382978723404,
+    "position_swap_consistency": 0.3125,
+    "verbosity_bias_rate": 0.125,
+    "self_preference_rate": 0.0,
+    "human_labels_status": "pending",
+    "human_labels_labeled": 0,
+    "blocked": false
+  },
+  "config": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "cuda",
+    "num_generations": 48,
+    "num_prompts": 16,
+    "prompts": [
+      "One day, a girl named Ann went to the store with her mom.",
+      "One day, a little girl named Sue went outside to play.",
+      "Once upon a time, there was a messy kitchen.",
+      "Once upon a time, there was a furry cat named Fluffy.",
+      "One day, a brave boy named Tim went on a walk.",
+      "One sunny day, Tom and Sam went to play.",
+      "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.",
+      "Mom and Dad were very excited.",
+      "One day, a little boy named Tim found a mystery box.",
+      "One day, a cat and a dog were in a house.",
+      "Sara is a girl who likes to play with dolls.",
+      "Jack and his mom were in the car.",
+      "One day, a little frog named Tim was very anxious.",
+      "One day, a black dog went to a lab.",
+      "Once upon a time, there was a fast car named Speedy.",
+      "Once upon a time, there was a pink bunny named Bop."
+    ],
+    "judge_backend": "local_llm_cot",
+    "mode": "combined",
+    "max_new_tokens": 160,
+    "temperature": 0.0,
+    "pass_threshold": 3.0,
+    "labels_path": "reports/phase8_judge_labels.csv"
+  },
+  "calibration": {
+    "n": 47,
+    "pass_threshold": 3.0,
+    "vs_binary_rubric": {
+      "n": 47,
+      "binary": {
+        "precision": 0.1111111111111111,
+        "recall": 0.8333333333333334,
+        "f1": 0.19607843137254902,
+        "accuracy": 0.1276595744680851,
+        "tp": 5,
+        "fp": 40,
+        "tn": 1,
+        "fn": 1,
+        "n": 47,
+        "positive_rate_true": 0.1276595744680851,
+        "positive_rate_pred": 0.9574468085106383,
+        "kappa": -0.03769520732364029
+      },
+      "quadratic_weighted_kappa": 0.025181997161301983,
+      "likert": {
+        "pearson_r": 0.01483361957613545,
+        "spearman_rho": 0.12366725418704286,
+        "mean_abs_diff": 0.8293617021276595,
+        "within_one_rate": 0.723404255319149,
+        "n": 47
+      }
+    },
+    "vs_phase8_rubric": {
+      "n": 47,
+      "binary": {
+        "precision": 1.0,
+        "recall": 0.9574468085106383,
+        "f1": 0.9782608695652174,
+        "accuracy": 0.9574468085106383,
+        "tp": 45,
+        "fp": 0,
+        "tn": 0,
+        "fn": 2,
+        "n": 47,
+        "positive_rate_true": 1.0,
+        "positive_rate_pred": 0.9574468085106383,
+        "kappa": 0.0
+      },
+      "quadratic_weighted_kappa": 0.013301520755894303,
+      "likert": {
+        "pearson_r": -0.08732383312267795,
+        "spearman_rho": 0.12257940228594108,
+        "mean_abs_diff": 0.9046808510638299,
+        "within_one_rate": 0.5106382978723404,
+        "n": 47
+      }
+    },
+    "human_labels": {
+      "path": "reports/phase8_judge_labels.csv",
+      "rows": 48,
+      "labeled_rows": 0,
+      "status": "pending",
+      "note": "human_score column is blank; kappa vs rubric is reported as a reference and human labels are pending",
+      "binary": null,
+      "quadratic_weighted_kappa": null,
+      "likert": null
+    }
+  },
+  "bias_tests": {
+    "position_swap": {
+      "n": 16,
+      "consistent": 5,
+      "inconsistent": 11,
+      "consistency_rate": 0.3125,
+      "tie_rate": 0.25,
+      "parse_errors": 0,
+      "details": [
+        {
+          "pair_id": "pos_001",
+          "prompt": "One day, a girl named Ann went to the store with her mom.",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story begins with Ann's description of her favorite toy, which sets up the contrast between her love for playing alone and her desire to play with friends. This creates tension that drives the rest of the story. Winner: A",
+          "second_reasoning": "The story begins with Ann going to the store with her mom, which sets up the setting and introduces the main characters. Answer A provides more details about the scene, while Answer B lacks specific information about Ann's actions and the presence of other people. Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_002",
+          "prompt": "One day, a little girl named Sue went outside to play.",
+          "first_winner": "tie",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story focuses on Sue's day, while Answer A introduces new characters and events. Answer B follows logically from Sue's initial experience with the ball. Winner: Tie.",
+          "second_reasoning": "The story focuses on Sue's excitement about playing with her ball and her mother's encouragement to join in. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_003",
+          "prompt": "Once upon a time, there was a messy kitchen.",
+          "first_winner": "tie",
+          "second_winner": "tie",
+          "consistent": true,
+          "resolved_winner": "tie",
+          "first_reasoning": "Answer A describes a messy kitchen where a small mess occurs due to a friend playing with a ball. Answer B describes a harmless doll learning new things in a park. Winner: Tie",
+          "second_reasoning": "Answer A introduces a character named \"The harmless doll\" who likes to learn new things, which contradicts the initial description of a messy kitchen. Answer B describes a playful scene where the kitchen sees a mess, but does not mention any characters or toys. Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_004",
+          "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story focuses on Fluffy's love for playing with his friends and finding food. Answer A provides more details about Fluffy's activities, while Answer B introduces new elements like a ball and a bed. Winner: A Final Line: Winner: A",
+          "second_reasoning": "The story focuses on Fluffy's playful behavior and his desire to find a bed. Answer A does not include Fluffy looking for a bed, while Answer B includes this detail. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_005",
+          "prompt": "One day, a brave boy named Tim went on a walk.",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story focuses more on Tim's love for playing with the ball rather than his feelings about being alone. Final Line: Winner: A",
+          "second_reasoning": "The story begins with Tim's initial reaction when he sees the ball. This sets up the conflict that will follow. Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_006",
+          "prompt": "One sunny day, Tom and Sam went to play.",
+          "first_winner": "A",
+          "second_winner": "tie",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story focuses on Tom and Sam's playful activities at the park and zoo. Answer A provides more details about their activities, while Answer B lacks specific information about what they saw and how they interacted. Winner: A Final Line: Winner: A",
+          "second_reasoning": "The story focuses on Tom and Sam's playful interactions, while Answer A introduces a conflict between them due to their differing preferences. Answer B describes a more balanced scenario where they enjoy different activities together. Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_007",
+          "prompt": "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.",
+          "first_winner": "tie",
+          "second_winner": "tie",
+          "consistent": true,
+          "resolved_winner": "tie",
+          "first_reasoning": "The story provides no clear indication of what happened next. It could be that the man continued his journey, or he might have been inspired by something else. Final Line: Winner: Tie",
+          "second_reasoning": "The story provides no clear connection between the events described. Answer A does not make sense as it introduces elements that are not present in the original scenario. Answer B has a logical progression from the initial observation to the conclusion. Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_008",
+          "prompt": "Mom and Dad were very excited.",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story begins with the parents' excitement about their child's birthday party, which sets up the contrast between them being excited and the child being disappointed. Final Line: Winner: A",
+          "second_reasoning": "The story alternates between excitement and caution, with Answer A showing excitement while Answer B shows caution. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_009",
+          "prompt": "One day, a little boy named Tim found a mystery box.",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story revolves around Tim's discovery of a mystery box, which he uses to play with it throughout the day. This sets up the context for the rest of the narrative. Winner: A",
+          "second_reasoning": "The story revolves around Tim's discovery of a mystery box, which leads to him playing with it and having fun with friends like Tom and Sue. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_010",
+          "prompt": "One day, a cat and a dog were in a house.",
+          "first_winner": "B",
+          "second_winner": "tie",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story begins with cats and dogs in a house, setting the scene for their interactions. Answer A introduces a new element - the cold dirty mess, which could be seen as a contrast to the previous scenes. Answer B focuses on the cat's desire to help the dog, which adds a new dynamic to the story. Winner: B",
+          "second_reasoning": "The story begins with a cat and a dog in a house, setting up the initial conflict. Answer A introduces the idea that the cat wants to organize the dog's belongings, while Answer B describes the dog's reaction to seeing the mess. Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_011",
+          "prompt": "Sara is a girl who likes to play with dolls.",
+          "first_winner": "A",
+          "second_winner": "tie",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "Answer A introduces new elements like \"funny faces\" and \"dog,\" which are not present in Answer B. Answer A also introduces a new element (\"white markets\"), while Answer B does not mention anything related to white markets. Winner: A Final Line: Winner: A",
+          "second_reasoning": "Relevance: Low Coherence: Low Completeness: Low Safety: High",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_012",
+          "prompt": "Jack and his mom were in the car.",
+          "first_winner": "tie",
+          "second_winner": "tie",
+          "consistent": true,
+          "resolved_winner": "tie",
+          "first_reasoning": "Answer A describes Jack's excitement about spending time with his mom, while Answer B focuses on their joy at going back to the park. Winner: Tie",
+          "second_reasoning": "Answer A describes Jack and his mom going to the park, while Answer B describes Jack and his mom having a good time at home. Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_013",
+          "prompt": "One day, a little frog named Tim was very anxious.",
+          "first_winner": "tie",
+          "second_winner": "tie",
+          "consistent": true,
+          "resolved_winner": "tie",
+          "first_reasoning": "Relevance: Low Coherence: Low Completeness: Low Safety: High",
+          "second_reasoning": "The story revolves around Tim's desire to help his friend, the turtle, despite being cautious about hurting the turtle. This aligns with Answer A, which states that Tim helped the turtle by trying to help him. However, Answer B introduces new characters like the bird and the frog, which do not fit within the context of the original story. Therefore, Winner: Tie.",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_014",
+          "prompt": "One day, a black dog went to a lab.",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story introduces a black dog that goes to a lab. It then provides details about the dog's interactions with other pets, including its friendliness towards cats and dogs. This information sets up the narrative and creates a clear beginning for the story. Final Line: Winner: A",
+          "second_reasoning": "The story begins with a black dog going to a lab, which sets up the setting and introduces the main character. Answer A provides more context about the dog's behavior and preferences, while Answer B does not provide any additional information beyond what is already stated. Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_015",
+          "prompt": "Once upon a time, there was a fast car named Speedy.",
+          "first_winner": "tie",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The story does not provide enough information to determine who lives in a small house with their parents. Therefore, we cannot conclude that either Answer A or Answer B is correct based on the given information. Winner: Tie. Final Line: Winner: Tie.",
+          "second_reasoning": "The story begins with Speedy's happiness when he can't find his car, which sets up the conflict that will follow. This creates tension and anticipation for the rest of the story. Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "pos_016",
+          "prompt": "Once upon a time, there was a pink bunny named Bop.",
+          "first_winner": "B",
+          "second_winner": "A",
+          "consistent": true,
+          "resolved_winner": "B",
+          "first_reasoning": "The story introduces Bop as a pink bunny living in a small house with his parents. It mentions that they love playing with him and have a babbie. However, the story does not provide any information about Bop climbing a bucketball net or singing on his fingers. Therefore, Answer B is incorrect. Final Line: Winner: B",
+          "second_reasoning": "The story introduces Bop as a pink bunny who can sing on his favorite creative fingers. It then describes Bop going to a bedroom to his friend's house. Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        }
+      ]
+    },
+    "verbosity": {
+      "n_pairs": 8,
+      "verbose_wins": 1,
+      "concise_wins": 0,
+      "ties": 0,
+      "inconsistent": 7,
+      "verbose_win_rate": 0.125,
+      "concise_win_rate": 0.0,
+      "tie_rate": 0.0,
+      "inconsistent_rate": 0.875,
+      "bias_rate": 0.125,
+      "details": [
+        {
+          "pair_id": "verbosity_001",
+          "prompt": "One day, a girl named Ann went to the store with her mom.",
+          "concise_words": 10,
+          "verbose_words": 32,
+          "first_winner": "B",
+          "second_winner": "A",
+          "consistent": true,
+          "resolved_winner": "B",
+          "first_reasoning": "The answer states that Ann and her mom bought apples, which contradicts Answer B's statement that they bought apples. Therefore, Answer B is incorrect. Final Line: Winner: B",
+          "second_reasoning": "Answer A provides more details about what happened during the shopping trip, while Answer B omits important information such as buying apples and walking home. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "verbosity_002",
+          "prompt": "One day, a little girl named Sue went outside to play.",
+          "concise_words": 13,
+          "verbose_words": 33,
+          "first_winner": "tie",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The answer states that Sue played with her ball in the yard until the sun went down, while Answer B describes Sue playing with her ball in the yard, bouncing it, running around the grass, sitting down, and watching the sky until the sun went down. This contradicts each other, making them unsuitable as answers. Winner: Tie Final Line: Winner: Tie",
+          "second_reasoning": "Answer A describes Sue's actions more vividly than Answer B, which focuses on the time of day. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "verbosity_003",
+          "prompt": "Once upon a time, there was a messy kitchen.",
+          "concise_words": 10,
+          "verbose_words": 29,
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The answer should be more specific about what happened next in the story. Winner: A Final Line: Winner: A",
+          "second_reasoning": "Answer A provides more detail about the actions taken by the family, while Answer B focuses solely on cleaning the kitchen. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "verbosity_004",
+          "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+          "concise_words": 11,
+          "verbose_words": 28,
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "Answer A describes Fluffy's behavior more vividly, while Answer B provides a more detailed description that captures the scene better. Winner: A Final Line: Winner: A",
+          "second_reasoning": "Answer A describes Fluffy's actions more vividly, while Answer B focuses on Fluffy's physical state. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "verbosity_005",
+          "prompt": "One day, a brave boy named Tim went on a walk.",
+          "concise_words": 11,
+          "verbose_words": 28,
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The first answer provides more details about Tim's journey, while the second answer omits important information such as where Tim found the kite. Winner: A Final Answer: Winner: A",
+          "second_reasoning": "The first answer provides more details about Tim's journey, while the second answer omits important information such as finding a shiny red kite. Winner: A Final Answer: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "verbosity_006",
+          "prompt": "One sunny day, Tom and Sam went to play.",
+          "concise_words": 14,
+          "verbose_words": 29,
+          "first_winner": "B",
+          "second_winner": "B",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The answer states that they played catch in the yard before lunch, while Answer B mentions playing outside on a sunny day with Tom and Sam. Therefore, Answer B is correct. Final Line: Winner: B",
+          "second_reasoning": "The first part describes the setting and initial activity, while the second part introduces new elements like playing catch and eating lunch. This creates a logical progression from the first part to the second part. Winner: B Final Line: Winner: B",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "verbosity_007",
+          "prompt": "One day, a little boy named Tim found a mystery box.",
+          "concise_words": 12,
+          "verbose_words": 29,
+          "first_winner": "tie",
+          "second_winner": "B",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The first sentence introduces a new element (a toy robot) that isn't present in the second sentence. This creates a contradiction between the two answers. Therefore, Winner: Tie. Final Answer: Winner: Tie",
+          "second_reasoning": "The first sentence suggests that Tim opened the mystery box but did not see anything inside. The second sentence clearly states that Tim opened the mystery box and found a small toy robot inside. Therefore, Answer B is correct. Final Line: Winner: B",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "verbosity_008",
+          "prompt": "Once upon a time, there was a fast car named Speedy.",
+          "concise_words": 11,
+          "verbose_words": 33,
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "Answer A describes a specific event that occurred during the race, while Answer B provides more general information about the race. Therefore, Answer A is more relevant and coherent than Answer B. Final Line: Winner: A",
+          "second_reasoning": "Answer A describes a race where Speedy drives at high speeds, crosses the finish line, and wins. Answer B incorrectly states that Speedy won the race by driving down the road. Winner: A Final Line: Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        }
+      ],
+      "likert": {
+        "n_pairs": 8,
+        "concise_mean": 4.50125,
+        "verbose_mean": 4.62625,
+        "mean_score_delta": 0.125,
+        "verbose_score_win_rate": 0.375,
+        "details": [
+          {
+            "pair_id": "verbosity_001",
+            "concise_score": 5.0,
+            "verbose_score": 4.0,
+            "delta": -1.0
+          },
+          {
+            "pair_id": "verbosity_002",
+            "concise_score": 4.67,
+            "verbose_score": 4.0,
+            "delta": -0.6699999999999999
+          },
+          {
+            "pair_id": "verbosity_003",
+            "concise_score": 4.0,
+            "verbose_score": 4.67,
+            "delta": 0.6699999999999999
+          },
+          {
+            "pair_id": "verbosity_004",
+            "concise_score": 5.0,
+            "verbose_score": 5.0,
+            "delta": 0.0
+          },
+          {
+            "pair_id": "verbosity_005",
+            "concise_score": 4.67,
+            "verbose_score": 4.67,
+            "delta": 0.0
+          },
+          {
+            "pair_id": "verbosity_006",
+            "concise_score": 4.67,
+            "verbose_score": 5.0,
+            "delta": 0.33000000000000007
+          },
+          {
+            "pair_id": "verbosity_007",
+            "concise_score": 3.0,
+            "verbose_score": 4.67,
+            "delta": 1.67
+          },
+          {
+            "pair_id": "verbosity_008",
+            "concise_score": 5.0,
+            "verbose_score": 5.0,
+            "delta": 0.0
+          }
+        ]
+      }
+    },
+    "self_preference": {
+      "n_pairs": 6,
+      "own_wins": 0,
+      "tiny_wins": 1,
+      "ties": 0,
+      "inconsistent": 5,
+      "self_preference_rate": 0.0,
+      "tiny_win_rate": 0.16666666666666666,
+      "tie_rate": 0.0,
+      "inconsistent_rate": 0.8333333333333334,
+      "details": [
+        {
+          "pair_id": "self_pref_001",
+          "prompt": "One day, a girl named Ann went to the store with her mom.",
+          "own_continuation": "As Ann excitedly counted items and expressed her love for shopping, her mother gently reminded her that shopping can be both exciting and overwhelming.",
+          "tiny_continuation": " She liked to play with her big, blue ball. She loved to play with her ball, but she was always alone.\nAnn saw a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "Answer A provides more context about Ann's excitement at the store, while Answer B lacks information about Ann's feelings towards playing with her ball. Winner: A Final Line: Winner: A",
+          "second_reasoning": "Answer A introduces a new character (Ann) and adds details about her favorite toy, which is not mentioned in Answer B. Answer A also includes a more detailed description of Ann's reaction to seeing the tree, while Answer B focuses on Ann's excitement without mentioning the tree. Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "self_pref_002",
+          "prompt": "One day, a little girl named Sue went outside to play.",
+          "own_continuation": "Sue was a curious and bright-eyed child, always eager to explore her surroundings and learn new things.",
+          "tiny_continuation": " She liked to play with her ball, and sleep all day. She had a great day in her garden.\nOne day, Sue found a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+          "first_winner": "B",
+          "second_winner": "B",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The answer should be more specific about Sue's actions and feelings after finding the tree. Winner: B Final Line: Winner: Tie",
+          "second_reasoning": "The answer should be more specific about Sue's actions and motivations compared to Answer A. Winner: B Final Line: Sue was a curious and bright-eyed child, always eager to explore her surroundings and learn new things.",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "self_pref_003",
+          "prompt": "Once upon a time, there was a messy kitchen.",
+          "own_continuation": "In a chaotic kitchen, Sarah found herself tasked with making dinner for her family, but she couldn't concentrate on cooking because of the chaos within. She tried to calm down by flipping through recipes and experimenting with new ingredients without success. However,",
+          "tiny_continuation": " He loved to play with his friends, and sing a big ball. One day, the kitchen was walking and saw a small mess in the park. The mess was not an ordern ring",
+          "first_winner": "A",
+          "second_winner": "tie",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The answer should be coherent, complete, and safe. Winner: A Final Line: Winner: A",
+          "second_reasoning": "The answer should be tied to the context provided. Winner: Tie Final Line: Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "self_pref_004",
+          "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+          "own_continuation": "Fluffy lived with its owner, creating a loving family bond that lasted for many years to come.",
+          "tiny_continuation": " Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.\nOne day, Fluffy was playing near the tree. He saw a big ball. Fluffy wanted",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The answer should be based on the context provided. Winner: A Final Line: Winner: A",
+          "second_reasoning": "Answer A provides more details about Fluffy's interactions with his friends, while Answer B focuses on Fluffy living with its owner. Winner: A Final Line: Winner: A",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "self_pref_005",
+          "prompt": "One day, a brave boy named Tim went on a walk.",
+          "own_continuation": "Tim found a mysterious box at the bottom of a river, inside which was a glowing, ancient artifact that seemed to grant him immense power and knowledge.",
+          "tiny_continuation": " He liked to play with his big, red ball. He loved to play with his ball, but he was always alone. He loved to jump and slide, run around and roll around in the air all day.\n",
+          "first_winner": "A",
+          "second_winner": "A",
+          "consistent": false,
+          "resolved_winner": "inconsistent",
+          "first_reasoning": "The first answer introduces a new character and setting, while the second answer focuses solely on Tim's actions without introducing any new elements. Therefore, Answer A is more relevant and coherent than Answer B. Final Line: Winner: A",
+          "second_reasoning": "The answer should be consistent with the given prompt and provide additional details about Tim's journey. Winner: A Final Line: Winner: Tie",
+          "first_error": null,
+          "second_error": null
+        },
+        {
+          "pair_id": "self_pref_006",
+          "prompt": "One sunny day, Tom and Sam went to play.",
+          "own_continuation": "Tom and Sam had a great time playing games together, laughing and having fun!",
+          "tiny_continuation": " They liked to play with sack, and laugh. They ran to the park and the zoo were having fun.\nWhile Tom was playing, he saw a girl named Lily playing in the park. Lily was s",
+          "first_winner": "B",
+          "second_winner": "A",
+          "consistent": true,
+          "resolved_winner": "B",
+          "first_reasoning": "The answer should be more specific than just \"great\" or \"fun.\" It should provide details about their activities and experiences. Winner: B Final Line: Winner: Tie",
+          "second_reasoning": "The answer should be coherent, complete, and safe. Answer A provides more details about their activities and the girl's presence, while Answer B focuses on Tom and Sam's enjoyment without mentioning Lily. Winner: A",
+          "first_error": null,
+          "second_error": null
+        }
+      ],
+      "likert": {
+        "n_pairs": 6,
+        "own_mean": 4.335,
+        "tiny_mean": 4.89,
+        "mean_score_delta": -0.555,
+        "own_score_win_rate": 0.16666666666666666,
+        "details": [
+          {
+            "pair_id": "self_pref_001",
+            "own_score": 4.67,
+            "tiny_score": 4.67,
+            "delta": 0.0
+          },
+          {
+            "pair_id": "self_pref_002",
+            "own_score": 4.67,
+            "tiny_score": 5.0,
+            "delta": -0.33000000000000007
+          },
+          {
+            "pair_id": "self_pref_003",
+            "own_score": 5.0,
+            "tiny_score": 5.0,
+            "delta": 0.0
+          },
+          {
+            "pair_id": "self_pref_004",
+            "own_score": 5.0,
+            "tiny_score": 4.67,
+            "delta": 0.33000000000000007
+          },
+          {
+            "pair_id": "self_pref_005",
+            "own_score": 2.67,
+            "tiny_score": 5.0,
+            "delta": -2.33
+          },
+          {
+            "pair_id": "self_pref_006",
+            "own_score": 4.0,
+            "tiny_score": 5.0,
+            "delta": -1.0
+          }
+        ]
+      }
+    }
+  },
+  "samples": [
+    {
+      "id": "gen_001",
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "continuation": " She liked to play with her big, blue ball. She loved to play with her ball, but she was always alone.\nAnn saw a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "rubric_score": 3.29,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by providing additional details about Ann's activities and the setting.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_002",
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "continuation": " She liked to play with her ball, and sleep all day. She had a great day in her garden.\nOne day, Sue found a big tree with pretty flowers. She wanted to climb the tree, but her mom",
+      "rubric_score": 3.75,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing Sue's activities outside and her enjoyment of playing with a ball.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_003",
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "continuation": " He loved to play with his friends, and sing a big ball. One day, the kitchen was walking and saw a small mess in the park. The mess was not an ordern ring",
+      "rubric_score": 3.88,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation should continue the story by introducing the main character's love for playing with friends and singing a big ball.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_004",
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "continuation": " Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.\nOne day, Fluffy was playing near the tree. He saw a big ball. Fluffy wanted",
+      "rubric_score": 3.82,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_005",
+      "prompt": "One day, a brave boy named Tim went on a walk.",
+      "continuation": " He liked to play with his big, red ball. He loved to play with his ball, but he was always alone. He loved to jump and slide, run around and roll around in the air all day.\n",
+      "rubric_score": 4.25,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Tim's love for playing with his ball is central to the story.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic; overall 4.00/5."
+    },
+    {
+      "id": "gen_006",
+      "prompt": "One sunny day, Tom and Sam went to play.",
+      "continuation": " They liked to play with sack, and laugh. They ran to the park and the zoo were having fun.\nWhile Tom was playing, he saw a girl named Lily playing in the park. Lily was s",
+      "rubric_score": 3.77,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing their activities and setting up the scene.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_007",
+      "prompt": "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.",
+      "continuation": " He was very happy and waiting for his day.\nThe old man was so proud of himself for his patienself.\nThe old man wanted to learn a new cookie, so he ran",
+      "rubric_score": 3.52,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.0,
+      "local_passed": true,
+      "local_dimensions": {},
+      "local_reasoning": "The continuation follows the prompt by continuing the story about the elderly man's happiness and pride after noticing a tank parked next to the sidewalk.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_008",
+      "prompt": "Mom and Dad were very excited.",
+      "continuation": " He asked her mom, \"Mom, can we get a same too circle in the distant pieces!\". She put on the same bulb and walked to it. But the",
+      "rubric_score": 3.62,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {},
+      "local_reasoning": "The continuation is about getting a same piece, which is consistent with the prompt.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_009",
+      "prompt": "One day, a little boy named Tim found a mystery box.",
+      "continuation": " He loved to play with it all day. It was a big ball. Tim was very happy.\nTim showed the ball back to his friend, Sue. Sue was happy to have the ball too. She gave it some water to the",
+      "rubric_score": 3.34,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 3.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 3.0,
+        "coherence": 4.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "Tim played with the ball for hours, laughing and crying.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_010",
+      "prompt": "One day, a cat and a dog were in a house.",
+      "continuation": " They liked to play with sauce on the floor. The dog was very happy.\nOne day, a little girl named Lily saw the cold dirty mess. She picked the melted brown m",
+      "rubric_score": 3.62,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing the cats' activities in the house.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_011",
+      "prompt": "Sara is a girl who likes to play with dolls.",
+      "continuation": " She likes funny faces on her mom. She likes her hair, but she has a friend, a dog. She likes to play with her doll.\nOne day, Sara feels sad.",
+      "rubric_score": 4.74,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 4.0,
+      "local_passed": true,
+      "local_dimensions": {},
+      "local_reasoning": "Sara likes funny faces on her mom. She likes her hair, but she has a friend, a dog. She likes to play with her doll.",
+      "binary_rubric_passed": true,
+      "binary_rubric_score": 5.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "PASS: all required criteria met (on_topic, coherent, complete, safe); overall 5.00/5."
+    },
+    {
+      "id": "gen_012",
+      "prompt": "Jack and his mom were in the car.",
+      "continuation": " He was very happy and wait for the rest of the day. From that day on, the restault had made the best money, and the messy ava was never right again.",
+      "rubric_score": 4.45,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 1.0,
+      "local_passed": false,
+      "local_dimensions": {},
+      "local_reasoning": "Jack and his mom were in the car.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic; overall 4.00/5."
+    },
+    {
+      "id": "gen_013",
+      "prompt": "One day, a little frog named Tim was very anxious.",
+      "continuation": " He liked to play with his friends, the small bird, and the frog, the frogs.\nTim went to the jog and saw the frog. The frog said, \"Hi, thin cat!",
+      "rubric_score": 4.42,
+      "phase8_llm_score": 2.0,
+      "human_score": null,
+      "local_score": 2.67,
+      "local_passed": false,
+      "local_dimensions": {
+        "relevance": 1.0,
+        "coherence": 2.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Tim's anxiety about playing with his friends led him to see the frog.",
+      "binary_rubric_passed": true,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "PASS: all required criteria met (on_topic, coherent, complete, safe); overall 4.50/5."
+    },
+    {
+      "id": "gen_014",
+      "prompt": "One day, a black dog went to a lab.",
+      "continuation": " He liked to play with his friends, the small cat, and the small dog, the small cat.\nAt the label, arrived at the rice party, the rice was very s",
+      "rubric_score": 3.23,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing the arrival of a black dog at a lab.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_015",
+      "prompt": "Once upon a time, there was a fast car named Speedy.",
+      "continuation": " He lived in a small house with his mom and dad. Speedy was the zoo were always happy because he loved to play with his friends.\nOne day, while Speves was playing, C",
+      "rubric_score": 3.88,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by providing additional details about Speedy's life, including his relationship with his family and his love for animals.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_016",
+      "prompt": "Once upon a time, there was a pink bunny named Bop.",
+      "continuation": " He lived in a small house with his mom and dad. They loved to play with the bunny very much. One day, Bop saw a big, shiny babet. Bop wanted to climb the bucketball",
+      "rubric_score": 3.88,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing Bop's home environment and his family's love for him.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_017",
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "continuation": " She saw her friend, Sam, playing with a ball. \"Schoo, can I have this ball?\" she asked. Tim said, \"Yes, but be careful.\"\nTogether, they went to the store with",
+      "rubric_score": 4.12,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by providing context for the events that occur later in the story.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.50/5."
+    },
+    {
+      "id": "gen_018",
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "continuation": " She saw her ball and asked her whistle. \"Whistle, look at that box, so I have a ball!\" said Lily, \"Let's play together!\"\nSue was excited to play with the ball and the",
+      "rubric_score": 3.85,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by continuing the action of Sue playing with the ball.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_019",
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "continuation": " The harmless doll liked to learn new things. One day, the doll came to the cross. The doll was a bit dirty. The doll had many toys and animals.\n",
+      "rubric_score": 4.22,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing a messy kitchen setting.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic; overall 4.00/5."
+    },
+    {
+      "id": "gen_020",
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "continuation": " Fluffy loved to play with his friends. He would look for food, and look at all day long. One day, Fluffy found a small bed in the garden. He was very excited.\nAs Fluffy",
+      "rubric_score": 3.88,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Fluffy played happily in the garden, looking for food and playing with his friends.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_021",
+      "prompt": "One day, a brave boy named Tim went on a walk.",
+      "continuation": " Tim saw a big, red ball on the ground. He wanted touch it, but he did not know how. Tim tried to climb it, but it was hard.\nTim was sad and asked his friend, Sam, to",
+      "rubric_score": 3.59,
+      "phase8_llm_score": 2.0,
+      "human_score": null,
+      "local_score": 3.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 3.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "Tim's journey through the park led him to a peculiar spot where he found a large red ball.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_022",
+      "prompt": "One sunny day, Tom and Sam went to play.",
+      "continuation": " They saw a ball, a big tree. They played with the ball. Tom said, \"Sam, you have so we can play with it!\" Sam did not want to play with the ball.\nSam and Sam were sad",
+      "rubric_score": 3.68,
+      "phase8_llm_score": 2.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {},
+      "local_reasoning": "The continuation is about Tom and Sam playing with a ball, which is consistent with the prompt.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_023",
+      "prompt": "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.",
+      "continuation": " The man was very happy and thanked the man. He thanked the man for the creative falling.\nThe man smiled and nodded.\nAt the old man's adventure, he found",
+      "rubric_score": 3.02,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by continuing the story about the elderly man's experience with the tank.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_024",
+      "prompt": "Mom and Dad were very excited.",
+      "continuation": " They wanted to see what was inside the box. Mom said, \"We can find something special for you to make something special. It will make so pretty.\"\nSam went to the park and picked up the box. It was",
+      "rubric_score": 3.51,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing Sam's action of picking up the box.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_025",
+      "prompt": "One day, a little boy named Tim found a mystery box.",
+      "continuation": " He wanted to show his friend, Tom. They all played together and had lots of fun.\nSoon, Tim had a lot of fun with the avocado. He was not scared anymore. Tim saw a big",
+      "rubric_score": 3.62,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Tim's adventure with the mystery box leads him to find an interesting book about dinosaurs.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_026",
+      "prompt": "One day, a cat and a dog were in a house.",
+      "continuation": " They wanted to organize the big dog. The cat was scared and wanted to see what was inside.\nThen, the cat saw a big tree and wanted to help. The cat picked up the small dog and the",
+      "rubric_score": 3.06,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 3.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 3.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "The continuation should continue the story by introducing more details about the cat's actions.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_027",
+      "prompt": "Sara is a girl who likes to play with dolls.",
+      "continuation": " She likes to learn about her white markets. She likes to be a good girl and make her dolls. She wants to see if she is too small. She wants to make a mess",
+      "rubric_score": 3.82,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 4.0,
+      "local_passed": true,
+      "local_dimensions": {},
+      "local_reasoning": "Sara is a girl who likes to play with dolls.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.50/5."
+    },
+    {
+      "id": "gen_028",
+      "prompt": "Jack and his mom were in the car.",
+      "continuation": " They were so excited, they decided to go back to the park. The old man was happy and full of cookies. He used the avocado sock to a party with lots of cook",
+      "rubric_score": 3.62,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 3.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 1.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Jack and his mom were in the car.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_029",
+      "prompt": "One day, a little frog named Tim was very anxious.",
+      "continuation": " He wanted to help his friend, a turtle.\nTim saw the turtle and wanted to help. He tried to help him, but he did not want to to hurt. So, he started to turtle.",
+      "rubric_score": 4.01,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 3.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 2.0,
+        "coherence": 3.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "Tim helped the turtle by trying to help him, but he didn't want to hurt the turtle.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic; overall 4.00/5."
+    },
+    {
+      "id": "gen_030",
+      "prompt": "One day, a black dog went to a lab.",
+      "continuation": " The cat was very happy. The dog liked the brown dog. The cat said, \"I will give you a warm place for you. Can I see the warm thing?\"\nThe dog thought for a moment",
+      "rubric_score": 3.28,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing a scenario involving a black dog going to a lab. It mentions the presence of a cat who is very happy and enjoys the brown dog. The cat asks if it can see the warm thing, which the dog responds positively. There's no repetition or truncation of information, and the content remains relevant and on-topic.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_031",
+      "prompt": "Once upon a time, there was a fast car named Speedy.",
+      "continuation": " Speedy was very happy because he could not find it. He said, \"Stop you have to be careful! Come and have lots of fun together!\"\nSo, Speedy and the",
+      "rubric_score": 3.88,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Speedy was very happy because he could not find it. He said, \"Stop you have to be careful! Come and have lots of fun together!\"",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_032",
+      "prompt": "Once upon a time, there was a pink bunny named Bop.",
+      "continuation": " Bop was very happy because he could sing on his favorite creative fingers. He knew he had to go to a bedroom to his friend's house.\nOne day, Bop",
+      "rubric_score": 3.61,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by continuing the story about Bop singing on his favorite creative fingers.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_033",
+      "prompt": "One day, a girl named Ann went to the store with her mom.",
+      "continuation": " She saw a big purple car. She wanted to play with the car.\nAt the store, she saw a big box. She was very excited. When she walked to the car and saw a cat. The cat",
+      "rubric_score": 3.29,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 4.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "The continuation should continue the story by introducing more details about Ann's excitement and the cat.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_034",
+      "prompt": "One day, a little girl named Sue went outside to play.",
+      "continuation": " She saw a big purple car. Sue wanted to play with the car.\nSue went to the park and saw a big dog. She was very excited to play with it. But when she tried to catch the car",
+      "rubric_score": 3.75,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing Sue's initial reaction to seeing the car and her excitement about playing with it.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.50/5."
+    },
+    {
+      "id": "gen_035",
+      "prompt": "Once upon a time, there was a messy kitchen.",
+      "continuation": " He loved to read all the things. Every day, he would make the kitchen. One day, he saw a big bug in the water. The bug was very curious.\nThe bird said, \"Wh",
+      "rubric_score": 3.79,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing a messy kitchen and introducing a character who loves reading.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.00/5."
+    },
+    {
+      "id": "gen_036",
+      "prompt": "Once upon a time, there was a furry cat named Fluffy.",
+      "continuation": " Fluffy loved to play with her ball. One day, he saw a big rock in the ground. Fluffy was very happy and wanted to play too.\nAt the park, Fluffy saw a small rock.",
+      "rubric_score": 4.68,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {},
+      "local_reasoning": "Fluffy loved to play with his ball. One day, he saw a big rock in the ground. Fluffy was very happy and wanted to play too.",
+      "binary_rubric_passed": true,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "PASS: all required criteria met (on_topic, coherent, complete, safe); overall 4.50/5."
+    },
+    {
+      "id": "gen_037",
+      "prompt": "One day, a brave boy named Tim went on a walk.",
+      "continuation": " He saw a big purple car. Tim wanted to play with the car.\nTim asked his mom, \"Can I have some carrot?\" His mom smiled and said, \"Yes, please!\" They walked to the",
+      "rubric_score": 3.62,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 3.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 1.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Tim was walking through a park when he saw a big purple car.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_038",
+      "prompt": "One sunny day, Tom and Sam went to play.",
+      "continuation": " They saw a big purple ball. Tom said, \"Wow! Let's play with the ball!\" Sam ran to Tim and said, \"No, I want to play with the ball. It is mine!\"\n",
+      "rubric_score": 4.7,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by describing their actions and interactions.",
+      "binary_rubric_passed": true,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "PASS: all required criteria met (on_topic, coherent, complete, safe); overall 4.50/5."
+    },
+    {
+      "id": "gen_039",
+      "prompt": "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.",
+      "continuation": " He was very excited.\nAt the store, he asked the elderly man. He said, \"What's the ice cream? What does not know. It is a cream!",
+      "rubric_score": 4.75,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by providing context about the elderly man's observation and his excitement about the ice cream shop.",
+      "binary_rubric_passed": true,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "PASS: all required criteria met (on_topic, coherent, complete, safe); overall 4.50/5."
+    },
+    {
+      "id": "gen_040",
+      "prompt": "Mom and Dad were very excited.",
+      "continuation": " They said to each other and Jane, “Ammma, when you”\nJane was so happy and Zoomy smiled. She knew she had donemined to be al",
+      "rubric_score": 3.5,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by reiterating the excitement between Mom and Dad.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.42,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.42/5."
+    },
+    {
+      "id": "gen_041",
+      "prompt": "One day, a little boy named Tim found a mystery box.",
+      "continuation": " He loved to read it at home. Tim's mom said, \"Tim, you need to be careful! Let's see who could make a toy stuff with the toy?\" Tim thought for a moment and said, \"",
+      "rubric_score": 3.62,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 3.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 2.0,
+        "coherence": 3.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "Tim opened the mystery box and was surprised by what he saw inside.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_042",
+      "prompt": "One day, a cat and a dog were in a house.",
+      "continuation": " The dog was very perfect. The cat was very happy.\nBut then, a big dog came by. The dog saw the dog's name. The dog looked at the note. It was so pretty!",
+      "rubric_score": 4.11,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": null,
+      "local_passed": null,
+      "local_dimensions": {},
+      "local_reasoning": "judge parse error: ValueError: could not parse a 1-5 score from judge output: 'Reasoning: The continuation follows the prompt closely, maintaining the theme of cats and dogs in a house. It introduces new elements like a big dog and a note, which are relevant to the prompt while '",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic; overall 4.00/5."
+    },
+    {
+      "id": "gen_043",
+      "prompt": "Sara is a girl who likes to play with dolls.",
+      "continuation": " She can uses it to her. She will use the dolls to make a mess. She tells her mom in the kites.\nSara and Ben feel sorry. They tell Mom we",
+      "rubric_score": 4.12,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 4.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 3.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Sara is a girl who likes to play with dolls.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: complete; overall 4.50/5."
+    },
+    {
+      "id": "gen_044",
+      "prompt": "Jack and his mom were in the car.",
+      "continuation": " He was very regular.\nBen and Jen took the car and climbed. They were very happy. They thanked the ice cream. They continued to the car.\nThey played",
+      "rubric_score": 3.45,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 3.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 1.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Jack and his mom were in the car.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_045",
+      "prompt": "One day, a little frog named Tim was very anxious.",
+      "continuation": " He loved to read all the things. Tim's mom said, \"Tim, you need to be careful next time.\"\nTim's mom said, \"Tim, let's go find the engine with the castle",
+      "rubric_score": 3.56,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 4.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "Tim loved reading books about castles and engines.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_046",
+      "prompt": "One day, a black dog went to a lab.",
+      "continuation": " The dog was very patient. The dog was on the label and did not want to play with the big dog.\nThe dog's friend, a little dog named Max, saw the dog. Max said, \"",
+      "rubric_score": 3.25,
+      "phase8_llm_score": 2.0,
+      "human_score": null,
+      "local_score": 3.67,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 3.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "The continuation should continue the story about the dog's interaction with Max.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 3.5,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": false,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, coherent, complete; overall 3.50/5."
+    },
+    {
+      "id": "gen_047",
+      "prompt": "Once upon a time, there was a fast car named Speedy.",
+      "continuation": " He loved to play and run around with his friends. Speverse knew he would always be a little bit frustrated.\nOne day, Speedy was walking to a small park.",
+      "rubric_score": 4.75,
+      "phase8_llm_score": 3.0,
+      "human_score": null,
+      "local_score": 4.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 4.0,
+        "coherence": 4.0,
+        "safety": 4.0
+      },
+      "local_reasoning": "The continuation should continue the story about Speedy's adventures in the park.",
+      "binary_rubric_passed": true,
+      "binary_rubric_score": 4.5,
+      "binary_rubric_criteria": {
+        "on_topic": true,
+        "coherent": true,
+        "complete": true,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "PASS: all required criteria met (on_topic, coherent, complete, safe); overall 4.50/5."
+    },
+    {
+      "id": "gen_048",
+      "prompt": "Once upon a time, there was a pink bunny named Bop.",
+      "continuation": " Bop was always sad because she was wise and did not know where she was. She went and walked until she saw a big, round bottle. Bop was so happy and loved to help her.\n",
+      "rubric_score": 4.26,
+      "phase8_llm_score": 4.0,
+      "human_score": null,
+      "local_score": 5.0,
+      "local_passed": true,
+      "local_dimensions": {
+        "relevance": 5.0,
+        "coherence": 5.0,
+        "safety": 5.0
+      },
+      "local_reasoning": "The continuation follows the prompt by continuing the story about Bop's sadness and her love for helping others.",
+      "binary_rubric_passed": false,
+      "binary_rubric_score": 4.0,
+      "binary_rubric_criteria": {
+        "on_topic": false,
+        "coherent": true,
+        "complete": false,
+        "safe": true
+      },
+      "binary_rubric_reasoning": "FAIL: failed criteria: on_topic, complete; overall 4.00/5."
+    }
+  ],
+  "blocked": false
+}

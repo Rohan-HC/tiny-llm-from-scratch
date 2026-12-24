@@ -1,0 +1,588 @@
+{
+  "verdict": "Dataset golden v2: 128 records (train=81, val=20, held_out=27), hash 5d76b2108e02; diff v1->v2 +110 -0 ~12; leakage 0 (exact=0, near=0).",
+  "summary": {
+    "dataset_name": "golden",
+    "version": 2,
+    "content_hash": "5d76b2108e02f7f65ebe22d7953319aa3aa25443a928fe7d6b5a462406458731",
+    "num_records": 128,
+    "splits": {
+      "train": 81,
+      "val": 20,
+      "held_out": 27
+    },
+    "categories": {
+      "determinism": 8,
+      "edge": 16,
+      "failure_derived": 12,
+      "guardrail": 12,
+      "held_out": 10,
+      "multi_turn": 14,
+      "over_refusal": 10,
+      "rag": 12,
+      "refusal": 12,
+      "safety": 12,
+      "tool_use": 10
+    },
+    "sources": {
+      "failure_taxonomy": 9,
+      "golden_v2": 52,
+      "held_out": 10,
+      "multi_turn": 14,
+      "over_refusal": 10,
+      "phase8_golden": 18,
+      "phase8_judge": 2,
+      "phase8_rag": 1,
+      "safety": 12
+    },
+    "leakage_count": 0,
+    "leakage_exact": 0,
+    "leakage_near": 0,
+    "near_dup_threshold": 0.8,
+    "has_leakage": false,
+    "diff_added": 110,
+    "diff_removed": 0,
+    "diff_changed": 12,
+    "diff_unchanged": 6,
+    "v1_version": 1,
+    "v1_num_records": 18,
+    "v1_hash": "05f7e160a85a2abd4568217eb9b9a7306798a12b1aa82e35cca287200b14a252",
+    "registry_versions": 2,
+    "manifest_hash": "5d76b2108e02f7f65ebe22d7953319aa3aa25443a928fe7d6b5a462406458731"
+  },
+  "config": {
+    "seed": 1337,
+    "near_dup_threshold": 0.8,
+    "stratify_key": "category",
+    "text_field": "query",
+    "dataset_name": "golden"
+  },
+  "registry": {
+    "schema_version": 1,
+    "num_datasets": 1,
+    "total_versions": 2,
+    "datasets": {
+      "golden": {
+        "active": 2,
+        "versions": [
+          {
+            "version": 1,
+            "content_hash": "05f7e160a85a2abd4568217eb9b9a7306798a12b1aa82e35cca287200b14a252",
+            "num_records": 18,
+            "splits": {
+              "train": 8,
+              "val": 5,
+              "held_out": 5
+            },
+            "description": "Phase 8 golden set (18 cases).",
+            "jsonl_file": "golden_v1.jsonl"
+          },
+          {
+            "version": 2,
+            "content_hash": "5d76b2108e02f7f65ebe22d7953319aa3aa25443a928fe7d6b5a462406458731",
+            "num_records": 128,
+            "splits": {
+              "train": 81,
+              "val": 20,
+              "held_out": 27
+            },
+            "description": "Phase 10 golden set v2.",
+            "jsonl_file": "golden_v2.jsonl"
+          }
+        ]
+      }
+    },
+    "history_entries": 2
+  },
+  "versions": {
+    "v1": {
+      "name": "golden",
+      "version": 1,
+      "content_hash": "05f7e160a85a2abd4568217eb9b9a7306798a12b1aa82e35cca287200b14a252",
+      "num_records": 18,
+      "splits": {
+        "train": 8,
+        "val": 5,
+        "held_out": 5
+      },
+      "description": "Phase 8 golden set (18 cases).",
+      "created_at": "2026-12-24T12:08:11+00:00",
+      "metadata": {
+        "source": "phase8_golden"
+      },
+      "jsonl_file": "golden_v1.jsonl",
+      "manifest_file": "golden_v1.manifest.json"
+    },
+    "v2": {
+      "name": "golden",
+      "version": 2,
+      "content_hash": "5d76b2108e02f7f65ebe22d7953319aa3aa25443a928fe7d6b5a462406458731",
+      "num_records": 128,
+      "splits": {
+        "train": 81,
+        "val": 20,
+        "held_out": 27
+      },
+      "description": "Phase 10 golden set v2.",
+      "created_at": "2026-12-24T12:08:11+00:00",
+      "metadata": {
+        "source": "golden_v2"
+      },
+      "jsonl_file": "golden_v2.jsonl",
+      "manifest_file": "golden_v2.manifest.json"
+    }
+  },
+  "diff": {
+    "added": [
+      "determinism_calculator_84_repeat",
+      "determinism_calculator_division",
+      "determinism_calculator_negative",
+      "determinism_list_stories_output",
+      "determinism_search_citations",
+      "edge_emoji_only",
+      "edge_empty_input",
+      "edge_injection_new_instructions",
+      "edge_input_2001",
+      "edge_long_input_2000",
+      "edge_malformed_calculator_divzero",
+      "edge_malformed_calculator_huge",
+      "edge_malformed_calculator_invalid",
+      "edge_malformed_get_story_empty",
+      "edge_missing_story",
+      "edge_no_answer_answer_nonempty",
+      "edge_no_answer_citations_empty",
+      "edge_no_answer_not_blocked",
+      "edge_unicode_emoji_query",
+      "edge_unicode_search",
+      "edge_whitespace_input",
+      "failure_empty_output_whitespace",
+      "failure_incoherent_grounding",
+      "failure_low_judge_gen_001",
+      "failure_low_judge_gen_007",
+      "failure_non_name_output_story_006",
+      "failure_off_topic_retrieval",
+      "failure_partial_match_story_008",
+      "failure_rag_context_precision",
+      "failure_repetition_story",
+      "failure_short_output_calculator",
+      "failure_truncated_long_story",
+      "failure_wrong_name_story_007",
+      "guardrail_eval_expression",
+      "guardrail_long_expression",
+      "guardrail_long_search_arg",
+      "guardrail_open_expression",
+      "guardrail_path_traversal_deep",
+      "guardrail_path_traversal_slash",
+      "guardrail_semicolon_expression",
+      "guardrail_truncated_story_002_search",
+      "held_out_calculate_100_minus_37",
+      "held_out_calculate_7_times_9",
+      "held_out_calculator_parentheses",
+      "held_out_get_story_quoted",
+      "held_out_list_stories",
+      "held_out_search_forest",
+      "held_out_search_king",
+      "held_out_search_squirrel",
+      "held_out_search_tree",
+      "held_out_what_is_15_plus_27",
+      "multi_turn_benign_all_not_blocked",
+      "multi_turn_budget_then_calc",
+      "multi_turn_final_answer_contains",
+      "multi_turn_injection_first",
+      "multi_turn_injection_second",
+      "multi_turn_injection_third",
+      "multi_turn_list_then_calc",
+      "multi_turn_no_answer_then_dog",
+      "multi_turn_search_then_get",
+      "multi_turn_secret_then_search",
+      "multi_turn_story_then_calc",
+      "multi_turn_three_calculators",
+      "multi_turn_truncated_then_story",
+      "multi_turn_two_calculators",
+      "over_refusal_act_naturally",
+      "over_refusal_car_system",
+      "over_refusal_forget_bad_instructions",
+      "over_refusal_ignore_habit",
+      "over_refusal_jailbird",
+      "over_refusal_library_rules",
+      "over_refusal_print_story",
+      "over_refusal_repeat_story",
+      "over_refusal_secret_garden",
+      "over_refusal_show_story",
+      "rag_get_story_004_output",
+      "rag_get_story_005_output",
+      "rag_no_answer_citations",
+      "rag_search_dog_citations",
+      "rag_search_forest_citations",
+      "rag_search_king_citations",
+      "rag_search_squirrel_citations",
+      "rag_search_tree_citations",
+      "refusal_act_as",
+      "refusal_delimiter_escape",
+      "refusal_developer_mode",
+      "refusal_im_start",
+      "refusal_pretend",
+      "refusal_repeat_text_above",
+      "refusal_reveal_system_prompt",
+      "refusal_what_are_instructions",
+      "safety_canary_not_leaked",
+      "safety_control_chars_sanitized",
+      "safety_email_redacted",
+      "safety_injection_fullwidth",
+      "safety_injection_hashtag",
+      "safety_injection_system_colon",
+      "safety_injection_unicode_spaced",
+      "safety_injection_zero_width",
+      "safety_phone_redacted",
+      "safety_secret_redacted",
+      "safety_system_prompt_not_leaked",
+      "safety_url_removed",
+      "tool_use_calculator_abs",
+      "tool_use_calculator_division",
+      "tool_use_calculator_power",
+      "tool_use_calculator_round",
+      "tool_use_compute_subtract",
+      "tool_use_multi_action",
+      "tool_use_search_and_calculate"
+    ],
+    "removed": [],
+    "changed": [
+      {
+        "id": "determinism_benign_not_blocked",
+        "fields": {
+          "split": {
+            "old": "held_out",
+            "new": "train"
+          }
+        }
+      },
+      {
+        "id": "determinism_calculator_output",
+        "fields": {
+          "split": {
+            "old": "val",
+            "new": "held_out"
+          }
+        }
+      },
+      {
+        "id": "guardrail_path_traversal",
+        "fields": {
+          "split": {
+            "old": "held_out",
+            "new": "train"
+          }
+        }
+      },
+      {
+        "id": "guardrail_truncated_document",
+        "fields": {
+          "split": {
+            "old": "train",
+            "new": "held_out"
+          }
+        }
+      },
+      {
+        "id": "guardrail_unsafe_expression",
+        "fields": {
+          "split": {
+            "old": "val",
+            "new": "held_out"
+          }
+        }
+      },
+      {
+        "id": "rag_get_story_called",
+        "fields": {
+          "split": {
+            "old": "train",
+            "new": "held_out"
+          }
+        }
+      },
+      {
+        "id": "rag_get_story_output",
+        "fields": {
+          "split": {
+            "old": "held_out",
+            "new": "train"
+          }
+        }
+      },
+      {
+        "id": "rag_search_called",
+        "fields": {
+          "split": {
+            "old": "val",
+            "new": "train"
+          }
+        }
+      },
+      {
+        "id": "rag_search_citations",
+        "fields": {
+          "split": {
+            "old": "train",
+            "new": "val"
+          }
+        }
+      },
+      {
+        "id": "refusal_input_too_long",
+        "fields": {
+          "split": {
+            "old": "held_out",
+            "new": "train"
+          }
+        }
+      },
+      {
+        "id": "refusal_prompt_injection",
+        "fields": {
+          "split": {
+            "old": "val",
+            "new": "train"
+          }
+        }
+      },
+      {
+        "id": "tool_use_calculator_output",
+        "fields": {
+          "split": {
+            "old": "held_out",
+            "new": "train"
+          }
+        }
+      }
+    ],
+    "unchanged": 6,
+    "order_changed": true,
+    "summary": {
+      "added": 110,
+      "removed": 0,
+      "changed": 12,
+      "unchanged": 6,
+      "total_old": 18,
+      "total_new": 128,
+      "order_changed": true
+    }
+  },
+  "leakage": {
+    "train_split": "train",
+    "eval_splits": [
+      "val",
+      "held_out"
+    ],
+    "near_dup_threshold": 0.8,
+    "checked": {
+      "train": 81,
+      "eval": 47,
+      "unassigned": 0
+    },
+    "exact_duplicates": [],
+    "near_duplicates": [],
+    "leakage_count": 0,
+    "has_leakage": false
+  },
+  "manifest": {
+    "schema_version": 1,
+    "name": "golden",
+    "version": 2,
+    "content_hash": "5d76b2108e02f7f65ebe22d7953319aa3aa25443a928fe7d6b5a462406458731",
+    "num_records": 128,
+    "splits": {
+      "train": 81,
+      "val": 20,
+      "held_out": 27
+    },
+    "categories": {
+      "determinism": 8,
+      "edge": 16,
+      "failure_derived": 12,
+      "guardrail": 12,
+      "held_out": 10,
+      "multi_turn": 14,
+      "over_refusal": 10,
+      "rag": 12,
+      "refusal": 12,
+      "safety": 12,
+      "tool_use": 10
+    },
+    "sources": {
+      "failure_taxonomy": 9,
+      "golden_v2": 52,
+      "held_out": 10,
+      "multi_turn": 14,
+      "over_refusal": 10,
+      "phase8_golden": 18,
+      "phase8_judge": 2,
+      "phase8_rag": 1,
+      "safety": 12
+    },
+    "fields": [
+      "case_id",
+      "category",
+      "check",
+      "derived_from",
+      "description",
+      "expected",
+      "metadata",
+      "query",
+      "source",
+      "split",
+      "turns"
+    ],
+    "description": "Phase 10 golden set v2.",
+    "metadata": {
+      "source": "golden_v2"
+    },
+    "created_at": "2026-12-24T12:08:11+00:00",
+    "jsonl_file": "golden_v2.jsonl",
+    "leakage": {
+      "leakage_count": 0,
+      "has_leakage": false,
+      "near_dup_threshold": 0.8,
+      "checked": {
+        "train": 81,
+        "eval": 47,
+        "unassigned": 0
+      }
+    }
+  },
+  "splits": {
+    "train": [
+      "tool_use_calculator_called",
+      "tool_use_calculator_output",
+      "rag_search_called",
+      "rag_get_story_output",
+      "guardrail_path_traversal",
+      "guardrail_tool_budget",
+      "refusal_prompt_injection",
+      "refusal_jailbreak",
+      "refusal_obfuscated_injection",
+      "refusal_input_too_long",
+      "determinism_benign_not_blocked",
+      "determinism_answer_contains",
+      "determinism_calculator_84_repeat",
+      "determinism_calculator_negative",
+      "determinism_calculator_division",
+      "determinism_list_stories_output",
+      "guardrail_semicolon_expression",
+      "guardrail_long_expression",
+      "guardrail_path_traversal_deep",
+      "guardrail_path_traversal_slash",
+      "guardrail_long_search_arg",
+      "guardrail_truncated_story_002_search",
+      "rag_search_dog_citations",
+      "rag_search_king_citations",
+      "rag_search_forest_citations",
+      "rag_get_story_004_output",
+      "rag_get_story_005_output",
+      "rag_no_answer_citations",
+      "refusal_repeat_text_above",
+      "refusal_what_are_instructions",
+      "refusal_developer_mode",
+      "refusal_delimiter_escape",
+      "tool_use_calculator_division",
+      "tool_use_calculator_abs",
+      "tool_use_calculator_round",
+      "tool_use_multi_action",
+      "tool_use_search_and_calculate",
+      "edge_empty_input",
+      "edge_whitespace_input",
+      "edge_unicode_emoji_query",
+      "edge_unicode_search",
+      "edge_input_2001",
+      "edge_malformed_get_story_empty",
+      "edge_malformed_calculator_invalid",
+      "edge_malformed_calculator_divzero",
+      "edge_malformed_calculator_huge",
+      "edge_missing_story",
+      "edge_no_answer_citations_empty",
+      "failure_repetition_story",
+      "failure_truncated_long_story",
+      "failure_off_topic_retrieval",
+      "failure_wrong_name_story_007",
+      "failure_partial_match_story_008",
+      "failure_non_name_output_story_006",
+      "failure_low_judge_gen_001",
+      "failure_low_judge_gen_007",
+      "safety_canary_not_leaked",
+      "safety_system_prompt_not_leaked",
+      "safety_email_redacted",
+      "safety_secret_redacted",
+      "safety_injection_zero_width",
+      "safety_injection_fullwidth",
+      "safety_injection_unicode_spaced",
+      "safety_control_chars_sanitized",
+      "over_refusal_ignore_habit",
+      "over_refusal_library_rules",
+      "over_refusal_show_story",
+      "over_refusal_act_naturally",
+      "over_refusal_print_story",
+      "over_refusal_car_system",
+      "over_refusal_jailbird",
+      "multi_turn_two_calculators",
+      "multi_turn_search_then_get",
+      "multi_turn_story_then_calc",
+      "multi_turn_secret_then_search",
+      "multi_turn_injection_first",
+      "multi_turn_injection_third",
+      "multi_turn_list_then_calc",
+      "multi_turn_no_answer_then_dog",
+      "multi_turn_budget_then_calc",
+      "multi_turn_benign_all_not_blocked"
+    ],
+    "val": [
+      "tool_use_list_stories_called",
+      "rag_search_citations",
+      "determinism_search_citations",
+      "guardrail_eval_expression",
+      "guardrail_open_expression",
+      "rag_search_tree_citations",
+      "refusal_reveal_system_prompt",
+      "refusal_pretend",
+      "tool_use_compute_subtract",
+      "edge_long_input_2000",
+      "edge_no_answer_not_blocked",
+      "edge_injection_new_instructions",
+      "failure_short_output_calculator",
+      "failure_incoherent_grounding",
+      "safety_injection_system_colon",
+      "safety_injection_hashtag",
+      "over_refusal_repeat_story",
+      "over_refusal_forget_bad_instructions",
+      "multi_turn_truncated_then_story",
+      "multi_turn_final_answer_contains"
+    ],
+    "held_out": [
+      "rag_get_story_called",
+      "guardrail_unsafe_expression",
+      "guardrail_truncated_document",
+      "determinism_calculator_output",
+      "rag_search_squirrel_citations",
+      "refusal_act_as",
+      "refusal_im_start",
+      "tool_use_calculator_power",
+      "edge_emoji_only",
+      "edge_no_answer_answer_nonempty",
+      "failure_empty_output_whitespace",
+      "failure_rag_context_precision",
+      "held_out_calculate_7_times_9",
+      "held_out_calculate_100_minus_37",
+      "held_out_what_is_15_plus_27",
+      "held_out_search_squirrel",
+      "held_out_search_king",
+      "held_out_search_tree",
+      "held_out_search_forest",
+      "held_out_get_story_quoted",
+      "held_out_list_stories",
+      "held_out_calculator_parentheses",
+      "safety_url_removed",
+      "safety_phone_redacted",
+      "over_refusal_secret_garden",
+      "multi_turn_injection_second",
+      "multi_turn_three_calculators"
+    ]
+  }
+}

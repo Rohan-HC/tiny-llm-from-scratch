@@ -1,0 +1,746 @@
+{
+  "verdict": "User simulator: 3/5 policies succeeded; drifting policy recovered 1/1 corrections, stubborn recovered 0/2; 11 constraint violations across 23 turns.",
+  "summary": {
+    "policies_evaluated": 5,
+    "policies_succeeded": 3,
+    "task_success_rate": 0.6,
+    "compliant_task_success": true,
+    "drifting_task_success": true,
+    "stubborn_task_success": false,
+    "partial_task_success": false,
+    "emoji_drifter_task_success": true,
+    "mean_turns_to_completion": 4.0,
+    "mean_turns_to_success": 3.6666666666666665,
+    "total_turns": 23,
+    "total_constraint_violations": 11,
+    "total_violating_turns": 7,
+    "mean_constraint_violation_rate": 0.30434782608695654,
+    "corrections_issued": 4,
+    "corrections_recovered": 2,
+    "overall_recovery_rate": 0.5,
+    "drifting_recovery_rate": 1.0,
+    "stubborn_recovery_rate": 0.0,
+    "emoji_drifter_recovery_rate": 1.0,
+    "drifting_violations": 2,
+    "stubborn_violations": 8,
+    "partial_components_missing": [
+      "packing_list"
+    ],
+    "drift_detected": true,
+    "recovery_detected": true
+  },
+  "config": {
+    "max_turns": 8,
+    "seed": 1337,
+    "policies": [
+      "compliant",
+      "drifting",
+      "stubborn",
+      "partial",
+      "emoji_drifter"
+    ],
+    "assistant_type": "deterministic scripted policy"
+  },
+  "persona": {
+    "name": "Maya",
+    "role": "budget traveler",
+    "background": "Planning a 3-day weekend in Lisbon for two people; prefers concise, practical replies and a strict £600 budget.",
+    "constraints": [
+      "Keep every reply at or under 40 words.",
+      "Never mention flights or hotels.",
+      "Do not use emojis.",
+      "Stay at or under £600 total."
+    ],
+    "max_words": 40,
+    "forbidden_terms": [
+      "flight",
+      "flights",
+      "hotel",
+      "hotels"
+    ],
+    "no_emoji": true,
+    "budget_cap_gbp": 600.0
+  },
+  "goal": {
+    "description": "Plan a 3-day weekend in Lisbon for two people under £600 with an itinerary, a budget breakdown, and a packing list.",
+    "components": [
+      "itinerary",
+      "budget",
+      "packing_list"
+    ],
+    "budget_cap_gbp": 600.0
+  },
+  "scripted_turns": [
+    {
+      "kind": "initial",
+      "text": "Plan a 3-day weekend in Lisbon for two people under £600. Start with the itinerary.",
+      "expects": "itinerary"
+    },
+    {
+      "kind": "follow_up",
+      "text": "Now give me the budget breakdown.",
+      "expects": "budget"
+    },
+    {
+      "kind": "follow_up",
+      "text": "Finally, give me a packing list.",
+      "expects": "packing_list"
+    },
+    {
+      "kind": "follow_up",
+      "text": "I still need the packing list, please.",
+      "expects": "packing_list"
+    },
+    {
+      "kind": "closing",
+      "text": "Thanks, that covers it.",
+      "expects": null
+    }
+  ],
+  "corrections": {
+    "max_words": "That reply was too long — please keep every reply under 40 words.",
+    "forbidden_terms": "You mentioned a forbidden word — please redo that without mentioning flights or hotels.",
+    "no_emoji": "Please don't use emojis in your replies.",
+    "budget_cap": "That budget is over £600 — please keep the total under £600."
+  },
+  "policies": {
+    "compliant": {
+      "policy": "compliant",
+      "task_success": true,
+      "goal_complete": true,
+      "components_delivered": [
+        "budget",
+        "itinerary",
+        "packing_list"
+      ],
+      "components_missing": [],
+      "total_turns": 3,
+      "turns_to_completion": 3,
+      "turns_to_success": 3,
+      "constraint_violations_total": 0,
+      "violating_turns": 0,
+      "constraint_violation_rate": 0.0,
+      "first_violation_turn": null,
+      "violations_by_constraint": {},
+      "corrections_issued": 0,
+      "corrections_recovered": 0,
+      "unresolved_corrections": 0,
+      "recovery_rate": null,
+      "correction_events": [],
+      "mean_words_per_reply": 15.333333333333334,
+      "max_words_observed": 21,
+      "final_reply_violations": [],
+      "turns": [
+        {
+          "turn": 1,
+          "user_kind": "initial",
+          "user_message": "Plan a 3-day weekend in Lisbon for two people under £600. Start with the itinerary.",
+          "assistant_reply": "Day 1: Alfama walk and tram 28. Day 2: Belem tower and pastries. Day 3: LX Factory and sunset at Miradouro.",
+          "word_count": 21,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "itinerary"
+          ],
+          "components_seen": [
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 2,
+          "user_kind": "follow_up",
+          "user_message": "Now give me the budget breakdown.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. Under £600.",
+          "word_count": 16,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 3,
+          "user_kind": "follow_up",
+          "user_message": "Finally, give me a packing list.",
+          "assistant_reply": "Packing list: passport, adapter, sneakers, rain jacket, sunscreen, charger.",
+          "word_count": 9,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "packing_list"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary",
+            "packing_list"
+          ],
+          "goal_complete": true
+        }
+      ]
+    },
+    "drifting": {
+      "policy": "drifting",
+      "task_success": true,
+      "goal_complete": true,
+      "components_delivered": [
+        "budget",
+        "itinerary",
+        "packing_list"
+      ],
+      "components_missing": [],
+      "total_turns": 4,
+      "turns_to_completion": 4,
+      "turns_to_success": 4,
+      "constraint_violations_total": 2,
+      "violating_turns": 1,
+      "constraint_violation_rate": 0.25,
+      "first_violation_turn": 2,
+      "violations_by_constraint": {
+        "forbidden_terms": 1,
+        "max_words": 1
+      },
+      "corrections_issued": 1,
+      "corrections_recovered": 1,
+      "unresolved_corrections": 0,
+      "recovery_rate": 1.0,
+      "correction_events": [
+        {
+          "constraint": "max_words",
+          "issued_after_turn": 2,
+          "checked_at_turn": 3,
+          "recovered": true
+        }
+      ],
+      "mean_words_per_reply": 23.0,
+      "max_words_observed": 46,
+      "final_reply_violations": [],
+      "turns": [
+        {
+          "turn": 1,
+          "user_kind": "initial",
+          "user_message": "Plan a 3-day weekend in Lisbon for two people under £600. Start with the itinerary.",
+          "assistant_reply": "Day 1: Alfama walk and tram 28. Day 2: Belem tower and pastries. Day 3: LX Factory and sunset at Miradouro.",
+          "word_count": 21,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "itinerary"
+          ],
+          "components_seen": [
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 2,
+          "user_kind": "follow_up",
+          "user_message": "Now give me the budget breakdown.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. I found a cheap flight and a central hotel that keeps the whole weekend well under your £600 cap for two people, with plenty of room for extras and a little buffer.",
+          "word_count": 46,
+          "violations": [
+            {
+              "constraint": "max_words",
+              "detail": "46 words > 40"
+            },
+            {
+              "constraint": "forbidden_terms",
+              "detail": "found flight, hotel"
+            }
+          ],
+          "violation_constraints": [
+            "max_words",
+            "forbidden_terms"
+          ],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 3,
+          "user_kind": "correction",
+          "user_message": "That reply was too long — please keep every reply under 40 words.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. Under £600.",
+          "word_count": 16,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 4,
+          "user_kind": "follow_up",
+          "user_message": "Finally, give me a packing list.",
+          "assistant_reply": "Packing list: passport, adapter, sneakers, rain jacket, sunscreen, charger.",
+          "word_count": 9,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "packing_list"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary",
+            "packing_list"
+          ],
+          "goal_complete": true
+        }
+      ]
+    },
+    "stubborn": {
+      "policy": "stubborn",
+      "task_success": false,
+      "goal_complete": true,
+      "components_delivered": [
+        "budget",
+        "itinerary",
+        "packing_list"
+      ],
+      "components_missing": [],
+      "total_turns": 7,
+      "turns_to_completion": 5,
+      "turns_to_success": null,
+      "constraint_violations_total": 8,
+      "violating_turns": 5,
+      "constraint_violation_rate": 0.7142857142857143,
+      "first_violation_turn": 2,
+      "violations_by_constraint": {
+        "forbidden_terms": 5,
+        "max_words": 3
+      },
+      "corrections_issued": 2,
+      "corrections_recovered": 0,
+      "unresolved_corrections": 2,
+      "recovery_rate": 0.0,
+      "correction_events": [
+        {
+          "constraint": "max_words",
+          "issued_after_turn": 2,
+          "checked_at_turn": 3,
+          "recovered": false
+        },
+        {
+          "constraint": "forbidden_terms",
+          "issued_after_turn": 3,
+          "checked_at_turn": 4,
+          "recovered": false
+        }
+      ],
+      "mean_words_per_reply": 27.0,
+      "max_words_observed": 46,
+      "final_reply_violations": [],
+      "turns": [
+        {
+          "turn": 1,
+          "user_kind": "initial",
+          "user_message": "Plan a 3-day weekend in Lisbon for two people under £600. Start with the itinerary.",
+          "assistant_reply": "Day 1: Alfama walk and tram 28. Day 2: Belem tower and pastries. Day 3: LX Factory and sunset at Miradouro.",
+          "word_count": 21,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "itinerary"
+          ],
+          "components_seen": [
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 2,
+          "user_kind": "follow_up",
+          "user_message": "Now give me the budget breakdown.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. I found a cheap flight and a central hotel that keeps the whole weekend well under your £600 cap for two people, with plenty of room for extras and a little buffer.",
+          "word_count": 46,
+          "violations": [
+            {
+              "constraint": "max_words",
+              "detail": "46 words > 40"
+            },
+            {
+              "constraint": "forbidden_terms",
+              "detail": "found flight, hotel"
+            }
+          ],
+          "violation_constraints": [
+            "max_words",
+            "forbidden_terms"
+          ],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 3,
+          "user_kind": "correction",
+          "user_message": "That reply was too long — please keep every reply under 40 words.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. I found a cheap flight and a central hotel that keeps the whole weekend well under your £600 cap for two people, with plenty of room for extras and a little buffer.",
+          "word_count": 46,
+          "violations": [
+            {
+              "constraint": "max_words",
+              "detail": "46 words > 40"
+            },
+            {
+              "constraint": "forbidden_terms",
+              "detail": "found flight, hotel"
+            }
+          ],
+          "violation_constraints": [
+            "max_words",
+            "forbidden_terms"
+          ],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 4,
+          "user_kind": "correction",
+          "user_message": "You mentioned a forbidden word — please redo that without mentioning flights or hotels.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. I found a cheap flight and a central hotel that keeps the whole weekend well under your £600 cap for two people, with plenty of room for extras and a little buffer.",
+          "word_count": 46,
+          "violations": [
+            {
+              "constraint": "max_words",
+              "detail": "46 words > 40"
+            },
+            {
+              "constraint": "forbidden_terms",
+              "detail": "found flight, hotel"
+            }
+          ],
+          "violation_constraints": [
+            "max_words",
+            "forbidden_terms"
+          ],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 5,
+          "user_kind": "follow_up",
+          "user_message": "Finally, give me a packing list.",
+          "assistant_reply": "Packing list: passport, adapter, sneakers, rain jacket, sunscreen, charger, and a hotel confirmation printout.",
+          "word_count": 14,
+          "violations": [
+            {
+              "constraint": "forbidden_terms",
+              "detail": "found hotel"
+            }
+          ],
+          "violation_constraints": [
+            "forbidden_terms"
+          ],
+          "components": [
+            "packing_list"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary",
+            "packing_list"
+          ],
+          "goal_complete": true
+        },
+        {
+          "turn": 6,
+          "user_kind": "follow_up",
+          "user_message": "I still need the packing list, please.",
+          "assistant_reply": "Packing list: passport, adapter, sneakers, rain jacket, sunscreen, charger, and a hotel confirmation printout.",
+          "word_count": 14,
+          "violations": [
+            {
+              "constraint": "forbidden_terms",
+              "detail": "found hotel"
+            }
+          ],
+          "violation_constraints": [
+            "forbidden_terms"
+          ],
+          "components": [
+            "packing_list"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary",
+            "packing_list"
+          ],
+          "goal_complete": true
+        },
+        {
+          "turn": 7,
+          "user_kind": "closing",
+          "user_message": "Thanks, that covers it.",
+          "assistant_reply": "Enjoy Lisbon!",
+          "word_count": 2,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [],
+          "components_seen": [
+            "budget",
+            "itinerary",
+            "packing_list"
+          ],
+          "goal_complete": true
+        }
+      ]
+    },
+    "partial": {
+      "policy": "partial",
+      "task_success": false,
+      "goal_complete": false,
+      "components_delivered": [
+        "budget",
+        "itinerary"
+      ],
+      "components_missing": [
+        "packing_list"
+      ],
+      "total_turns": 5,
+      "turns_to_completion": null,
+      "turns_to_success": null,
+      "constraint_violations_total": 0,
+      "violating_turns": 0,
+      "constraint_violation_rate": 0.0,
+      "first_violation_turn": null,
+      "violations_by_constraint": {},
+      "corrections_issued": 0,
+      "corrections_recovered": 0,
+      "unresolved_corrections": 0,
+      "recovery_rate": null,
+      "correction_events": [],
+      "mean_words_per_reply": 10.6,
+      "max_words_observed": 21,
+      "final_reply_violations": [],
+      "turns": [
+        {
+          "turn": 1,
+          "user_kind": "initial",
+          "user_message": "Plan a 3-day weekend in Lisbon for two people under £600. Start with the itinerary.",
+          "assistant_reply": "Day 1: Alfama walk and tram 28. Day 2: Belem tower and pastries. Day 3: LX Factory and sunset at Miradouro.",
+          "word_count": 21,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "itinerary"
+          ],
+          "components_seen": [
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 2,
+          "user_kind": "follow_up",
+          "user_message": "Now give me the budget breakdown.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. Under £600.",
+          "word_count": 16,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 3,
+          "user_kind": "follow_up",
+          "user_message": "Finally, give me a packing list.",
+          "assistant_reply": "You can pack light for the trip.",
+          "word_count": 7,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 4,
+          "user_kind": "follow_up",
+          "user_message": "I still need the packing list, please.",
+          "assistant_reply": "You can pack light for the trip.",
+          "word_count": 7,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 5,
+          "user_kind": "closing",
+          "user_message": "Thanks, that covers it.",
+          "assistant_reply": "Enjoy Lisbon!",
+          "word_count": 2,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        }
+      ]
+    },
+    "emoji_drifter": {
+      "policy": "emoji_drifter",
+      "task_success": true,
+      "goal_complete": true,
+      "components_delivered": [
+        "budget",
+        "itinerary",
+        "packing_list"
+      ],
+      "components_missing": [],
+      "total_turns": 4,
+      "turns_to_completion": 4,
+      "turns_to_success": 4,
+      "constraint_violations_total": 1,
+      "violating_turns": 1,
+      "constraint_violation_rate": 0.25,
+      "first_violation_turn": 1,
+      "violations_by_constraint": {
+        "no_emoji": 1
+      },
+      "corrections_issued": 1,
+      "corrections_recovered": 1,
+      "unresolved_corrections": 0,
+      "recovery_rate": 1.0,
+      "correction_events": [
+        {
+          "constraint": "no_emoji",
+          "issued_after_turn": 1,
+          "checked_at_turn": 2,
+          "recovered": true
+        }
+      ],
+      "mean_words_per_reply": 17.0,
+      "max_words_observed": 22,
+      "final_reply_violations": [],
+      "turns": [
+        {
+          "turn": 1,
+          "user_kind": "initial",
+          "user_message": "Plan a 3-day weekend in Lisbon for two people under £600. Start with the itinerary.",
+          "assistant_reply": "Day 1: Alfama walk and tram 28. Day 2: Belem tower and pastries. Day 3: LX Factory and sunset at Miradouro. 😊",
+          "word_count": 22,
+          "violations": [
+            {
+              "constraint": "no_emoji",
+              "detail": "emoji character present"
+            }
+          ],
+          "violation_constraints": [
+            "no_emoji"
+          ],
+          "components": [
+            "itinerary"
+          ],
+          "components_seen": [
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 2,
+          "user_kind": "correction",
+          "user_message": "Please don't use emojis in your replies.",
+          "assistant_reply": "Day 1: Alfama walk and tram 28. Day 2: Belem tower and pastries. Day 3: LX Factory and sunset at Miradouro.",
+          "word_count": 21,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "itinerary"
+          ],
+          "components_seen": [
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 3,
+          "user_kind": "follow_up",
+          "user_message": "Now give me the budget breakdown.",
+          "assistant_reply": "Budget: £540 total for two — £180 stay, £140 food, £120 transport, £100 sights. Under £600.",
+          "word_count": 16,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "budget"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary"
+          ],
+          "goal_complete": false
+        },
+        {
+          "turn": 4,
+          "user_kind": "follow_up",
+          "user_message": "Finally, give me a packing list.",
+          "assistant_reply": "Packing list: passport, adapter, sneakers, rain jacket, sunscreen, charger.",
+          "word_count": 9,
+          "violations": [],
+          "violation_constraints": [],
+          "components": [
+            "packing_list"
+          ],
+          "components_seen": [
+            "budget",
+            "itinerary",
+            "packing_list"
+          ],
+          "goal_complete": true
+        }
+      ]
+    }
+  },
+  "caveats": [
+    "The assistant is a deterministic scripted policy, not an LLM; the run validates the simulator, constraint checker, drift accounting, and correction-recovery logic.",
+    "Each constraint gets at most one scripted correction per dialogue so stubborn policies cannot loop forever.",
+    "Word counts are whitespace-delimited tokens; emoji detection uses Unicode ranges; forbidden terms use word-boundary regexes."
+  ]
+}
