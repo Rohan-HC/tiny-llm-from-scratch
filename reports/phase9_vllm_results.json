@@ -1,0 +1,600 @@
+{
+  "verdict": "vLLM 65.0 tok/s vs transformers 78.5 tok/s (0.83x); TTFT p50 111.761 vs 31.035 ms.",
+  "summary": {
+    "vllm_ran": true,
+    "transformers_ran": true,
+    "transformers_throughput_tok_s": 78.493,
+    "vllm_throughput_tok_s": 64.982,
+    "throughput_speedup": 0.828,
+    "transformers_ttft_ms_p50": 31.035,
+    "vllm_ttft_ms_p50": 111.761,
+    "transformers_latency_ms_p50": 419.709,
+    "vllm_latency_ms_p50": 739.837,
+    "vllm_blocker": null
+  },
+  "vllm_ran": true,
+  "vllm_blocker": null,
+  "config": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_prompts": 8,
+    "max_new_tokens": 48,
+    "seed": 1337,
+    "device": "auto",
+    "run_vllm": true,
+    "wsl_distro": "Ubuntu",
+    "gpu_memory_utilization": 0.6,
+    "install_timeout_s": 900.0,
+    "worker_timeout_s": 600.0,
+    "prompts": [
+      "What is the capital of France?",
+      "Name three primary colors.",
+      "What is 12 multiplied by 7?",
+      "Explain what a variable is in one sentence.",
+      "List two planets in the solar system.",
+      "What is the boiling point of water in Celsius?",
+      "Give one reason the sky appears blue.",
+      "What does the word photosynthesis mean?"
+    ]
+  },
+  "transformers": {
+    "ran": true,
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "cuda",
+    "dtype": "float16",
+    "load_s": 4.3598,
+    "config": {
+      "num_prompts": 8,
+      "max_new_tokens": 48,
+      "warmup": 1,
+      "seed": 1337
+    },
+    "sequential": {
+      "requests": 8,
+      "total_output_tokens": 191,
+      "wall_s": 6.4809,
+      "throughput_tok_s": 29.471,
+      "ttft_ms": {
+        "p50": 31.035,
+        "p95": 46.472,
+        "mean": 34.689,
+        "min": 29.748,
+        "max": 47.289
+      },
+      "latency_ms": {
+        "p50": 419.709,
+        "p95": 1592.379,
+        "mean": 809.289,
+        "min": 313.738,
+        "max": 1607.277
+      },
+      "per_request": [
+        {
+          "prompt_tokens": 36,
+          "output_tokens": 8,
+          "ttft_ms": 47.289,
+          "latency_ms": 313.738,
+          "tokens_per_s": 25.499,
+          "text": "The capital of France is Paris.",
+          "prompt_index": 0
+        },
+        {
+          "prompt_tokens": 34,
+          "output_tokens": 12,
+          "ttft_ms": 31.165,
+          "latency_ms": 398.206,
+          "tokens_per_s": 30.135,
+          "text": "Three primary colors are red, blue, and yellow.",
+          "prompt_index": 1
+        },
+        {
+          "prompt_tokens": 39,
+          "output_tokens": 12,
+          "ttft_ms": 44.955,
+          "latency_ms": 369.352,
+          "tokens_per_s": 32.489,
+          "text": "12 multiplied by 7 is 84.",
+          "prompt_index": 2
+        },
+        {
+          "prompt_tokens": 39,
+          "output_tokens": 37,
+          "ttft_ms": 30.904,
+          "latency_ms": 1412.63,
+          "tokens_per_s": 26.192,
+          "text": "A variable is a named placeholder in a programming language or mathematical expression that can take on different values during execution, allowing for the representation of data or expressions that can change or vary.",
+          "prompt_index": 3
+        },
+        {
+          "prompt_tokens": 37,
+          "output_tokens": 12,
+          "ttft_ms": 29.748,
+          "latency_ms": 367.191,
+          "tokens_per_s": 32.681,
+          "text": "Two planets in the solar system are Mercury and Venus.",
+          "prompt_index": 4
+        },
+        {
+          "prompt_tokens": 39,
+          "output_tokens": 14,
+          "ttft_ms": 32.698,
+          "latency_ms": 441.211,
+          "tokens_per_s": 31.731,
+          "text": "The boiling point of water is 100 degrees Celsius.",
+          "prompt_index": 5
+        },
+        {
+          "prompt_tokens": 37,
+          "output_tokens": 48,
+          "ttft_ms": 30.264,
+          "latency_ms": 1607.277,
+          "tokens_per_s": 29.864,
+          "text": "The sky appears blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. This phenomenon is known as Rayleigh scattering, named after James Clerk Maxwell, who first described it in 1878. When sunlight enters",
+          "prompt_index": 6
+        },
+        {
+          "prompt_tokens": 37,
+          "output_tokens": 48,
+          "ttft_ms": 30.486,
+          "latency_ms": 1564.71,
+          "tokens_per_s": 30.677,
+          "text": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy, usually from the sun, into chemical energy stored in glucose, and use the glucose as a source of energy for their life activities. This process is crucial",
+          "prompt_index": 7
+        }
+      ]
+    },
+    "batched": {
+      "requests": 8,
+      "total_output_tokens": 191,
+      "wall_s": 2.4333,
+      "throughput_tok_s": 78.493,
+      "max_new_tokens": 48
+    },
+    "throughput_tok_s": 78.493,
+    "ttft_ms": {
+      "p50": 31.035,
+      "p95": 46.472,
+      "mean": 34.689,
+      "min": 29.748,
+      "max": 47.289
+    },
+    "latency_ms": {
+      "p50": 419.709,
+      "p95": 1592.379,
+      "mean": 809.289,
+      "min": 313.738,
+      "max": 1607.277
+    }
+  },
+  "vllm": {
+    "ran": true,
+    "blocker": null,
+    "attempts": [
+      {
+        "attempt": 1,
+        "gpu_memory_utilization": 0.6,
+        "returncode": 0,
+        "ran": true,
+        "blocker": null,
+        "engine_init_s": 41.953
+      }
+    ],
+    "wsl": {
+      "available": true,
+      "returncode": 0,
+      "stdout": "Python 3.12.3\nuv 0.13.1 (x86_64-unknown-linux-gnu)\nGPU 0: NVIDIA GeForce RTX 3050 Laptop GPU (UUID: GPU-9713042f-c52b-cc3f-e875-0f001ca1f057)",
+      "stderr": "",
+      "error": null
+    },
+    "install": {
+      "installed": true,
+      "already_installed": true,
+      "version": "0.35.0",
+      "install_s": 0.0,
+      "error": null
+    },
+    "model": {
+      "ready": true,
+      "source": "existing",
+      "path": "~/models/Qwen2.5-0.5B-Instruct",
+      "error": null
+    },
+    "gpu_memory": {
+      "free_mb": 2796,
+      "total_mb": 4096,
+      "error": null
+    },
+    "gpu_memory_utilization_requested": 0.6,
+    "gpu_memory_utilization_used": 0.6,
+    "worker": {
+      "ran": true,
+      "blocker": null,
+      "vllm_version": "0.35.0",
+      "torch_version": "2.14.0+cu130",
+      "cuda_available": true,
+      "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+      "config": {
+        "model": "/home/rohan/models/Qwen2.5-0.5B-Instruct",
+        "num_prompts": 8,
+        "max_new_tokens": 48,
+        "gpu_memory_utilization": 0.6,
+        "max_model_len": 256,
+        "seed": 1337,
+        "warmup": 1,
+        "enforce_eager": true,
+        "engine": "async"
+      },
+      "engine_init_s": 41.953,
+      "sequential": {
+        "requests": 8,
+        "total_output_tokens": 191,
+        "wall_s": 10.1643,
+        "throughput_tok_s": 18.791,
+        "ttft_ms": {
+          "p50": 111.761,
+          "p95": 141.079,
+          "mean": 114.632,
+          "min": 87.101,
+          "max": 143.332
+        },
+        "latency_ms": {
+          "p50": 739.837,
+          "p95": 2463.359,
+          "mean": 1270.475,
+          "min": 483.209,
+          "max": 2464.622
+        },
+        "per_request": [
+          {
+            "ttft_ms": 129.018,
+            "latency_ms": 483.209,
+            "output_tokens": 8,
+            "text": "The capital of France is Paris.",
+            "prompt_index": 0
+          },
+          {
+            "ttft_ms": 143.332,
+            "latency_ms": 647.844,
+            "output_tokens": 12,
+            "text": "Three primary colors are red, blue, and yellow.",
+            "prompt_index": 1
+          },
+          {
+            "ttft_ms": 117.239,
+            "latency_ms": 651.955,
+            "output_tokens": 12,
+            "text": "12 multiplied by 7 is 84.",
+            "prompt_index": 2
+          },
+          {
+            "ttft_ms": 136.894,
+            "latency_ms": 1975.487,
+            "output_tokens": 37,
+            "text": "A variable is a named placeholder in a programming language or mathematical expression that can take on different values during execution, allowing for the representation of data or expressions that can change or vary.",
+            "prompt_index": 3
+          },
+          {
+            "ttft_ms": 102.065,
+            "latency_ms": 652.406,
+            "output_tokens": 12,
+            "text": "Two planets in the solar system are Mercury and Venus.",
+            "prompt_index": 4
+          },
+          {
+            "ttft_ms": 106.283,
+            "latency_ms": 827.267,
+            "output_tokens": 14,
+            "text": "The boiling point of water is 100 degrees Celsius.",
+            "prompt_index": 5
+          },
+          {
+            "ttft_ms": 87.101,
+            "latency_ms": 2464.622,
+            "output_tokens": 48,
+            "text": "The sky appears blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. This phenomenon is known as Rayleigh scattering, named after James Clerk Maxwell, who first described it in 1878. When sunlight enters",
+            "prompt_index": 6
+          },
+          {
+            "ttft_ms": 95.12,
+            "latency_ms": 2461.013,
+            "output_tokens": 48,
+            "text": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy, usually from the sun, into chemical energy stored in glucose, and use the glucose as a source of energy for their life activities. This process is crucial",
+            "prompt_index": 7
+          }
+        ]
+      },
+      "batched": {
+        "requests": 8,
+        "total_output_tokens": 191,
+        "wall_s": 2.9393,
+        "throughput_tok_s": 64.982,
+        "ttft_ms": {
+          "p50": 183.741,
+          "p95": 187.814,
+          "mean": 175.152,
+          "min": 109.176,
+          "max": 188.459
+        },
+        "latency_ms": {
+          "p50": 825.131,
+          "p95": 2933.474,
+          "mean": 1485.404,
+          "min": 555.358,
+          "max": 2934.028
+        },
+        "per_request": [
+          {
+            "ttft_ms": 188.459,
+            "latency_ms": 555.358,
+            "output_tokens": 8,
+            "text": "The capital of France is Paris.",
+            "prompt_index": 0
+          },
+          {
+            "ttft_ms": 109.176,
+            "latency_ms": 715.319,
+            "output_tokens": 12,
+            "text": "Three primary colors are red, blue, and yellow.",
+            "prompt_index": 1
+          },
+          {
+            "ttft_ms": 186.616,
+            "latency_ms": 771.484,
+            "output_tokens": 12,
+            "text": "12 multiplied by 7 is 84.",
+            "prompt_index": 2
+          },
+          {
+            "ttft_ms": 183.922,
+            "latency_ms": 2327.111,
+            "output_tokens": 37,
+            "text": "A variable is a named placeholder in a programming language or mathematical expression that can take on different values during execution, allowing for the representation of data or expressions that can change or vary.",
+            "prompt_index": 3
+          },
+          {
+            "ttft_ms": 183.804,
+            "latency_ms": 768.712,
+            "output_tokens": 12,
+            "text": "Two planets in the solar system are Mercury and Venus.",
+            "prompt_index": 4
+          },
+          {
+            "ttft_ms": 183.678,
+            "latency_ms": 878.778,
+            "output_tokens": 14,
+            "text": "The boiling point of water is 100 degrees Celsius.",
+            "prompt_index": 5
+          },
+          {
+            "ttft_ms": 183.585,
+            "latency_ms": 2934.028,
+            "output_tokens": 48,
+            "text": "The sky appears blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. This phenomenon is known as Rayleigh scattering, named after James Clerk Maxwell, who first described it in 1878. When sunlight enters",
+            "prompt_index": 6
+          },
+          {
+            "ttft_ms": 181.978,
+            "latency_ms": 2932.445,
+            "output_tokens": 48,
+            "text": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy, usually from the sun, into chemical energy stored in glucose, and use the glucose as a source of energy for their life activities. This process is crucial",
+            "prompt_index": 7
+          }
+        ]
+      },
+      "throughput_tok_s": 64.982,
+      "ttft_ms": {
+        "p50": 111.761,
+        "p95": 141.079,
+        "mean": 114.632,
+        "min": 87.101,
+        "max": 143.332
+      },
+      "latency_ms": {
+        "p50": 739.837,
+        "p95": 2463.359,
+        "mean": 1270.475,
+        "min": 483.209,
+        "max": 2464.622
+      }
+    },
+    "vllm_version": "0.35.0",
+    "torch_version": "2.14.0+cu130",
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "engine_init_s": 41.953,
+    "config": {
+      "model": "/home/rohan/models/Qwen2.5-0.5B-Instruct",
+      "num_prompts": 8,
+      "max_new_tokens": 48,
+      "gpu_memory_utilization": 0.6,
+      "max_model_len": 256,
+      "seed": 1337,
+      "warmup": 1,
+      "enforce_eager": true,
+      "engine": "async"
+    },
+    "sequential": {
+      "requests": 8,
+      "total_output_tokens": 191,
+      "wall_s": 10.1643,
+      "throughput_tok_s": 18.791,
+      "ttft_ms": {
+        "p50": 111.761,
+        "p95": 141.079,
+        "mean": 114.632,
+        "min": 87.101,
+        "max": 143.332
+      },
+      "latency_ms": {
+        "p50": 739.837,
+        "p95": 2463.359,
+        "mean": 1270.475,
+        "min": 483.209,
+        "max": 2464.622
+      },
+      "per_request": [
+        {
+          "ttft_ms": 129.018,
+          "latency_ms": 483.209,
+          "output_tokens": 8,
+          "text": "The capital of France is Paris.",
+          "prompt_index": 0
+        },
+        {
+          "ttft_ms": 143.332,
+          "latency_ms": 647.844,
+          "output_tokens": 12,
+          "text": "Three primary colors are red, blue, and yellow.",
+          "prompt_index": 1
+        },
+        {
+          "ttft_ms": 117.239,
+          "latency_ms": 651.955,
+          "output_tokens": 12,
+          "text": "12 multiplied by 7 is 84.",
+          "prompt_index": 2
+        },
+        {
+          "ttft_ms": 136.894,
+          "latency_ms": 1975.487,
+          "output_tokens": 37,
+          "text": "A variable is a named placeholder in a programming language or mathematical expression that can take on different values during execution, allowing for the representation of data or expressions that can change or vary.",
+          "prompt_index": 3
+        },
+        {
+          "ttft_ms": 102.065,
+          "latency_ms": 652.406,
+          "output_tokens": 12,
+          "text": "Two planets in the solar system are Mercury and Venus.",
+          "prompt_index": 4
+        },
+        {
+          "ttft_ms": 106.283,
+          "latency_ms": 827.267,
+          "output_tokens": 14,
+          "text": "The boiling point of water is 100 degrees Celsius.",
+          "prompt_index": 5
+        },
+        {
+          "ttft_ms": 87.101,
+          "latency_ms": 2464.622,
+          "output_tokens": 48,
+          "text": "The sky appears blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. This phenomenon is known as Rayleigh scattering, named after James Clerk Maxwell, who first described it in 1878. When sunlight enters",
+          "prompt_index": 6
+        },
+        {
+          "ttft_ms": 95.12,
+          "latency_ms": 2461.013,
+          "output_tokens": 48,
+          "text": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy, usually from the sun, into chemical energy stored in glucose, and use the glucose as a source of energy for their life activities. This process is crucial",
+          "prompt_index": 7
+        }
+      ]
+    },
+    "batched": {
+      "requests": 8,
+      "total_output_tokens": 191,
+      "wall_s": 2.9393,
+      "throughput_tok_s": 64.982,
+      "ttft_ms": {
+        "p50": 183.741,
+        "p95": 187.814,
+        "mean": 175.152,
+        "min": 109.176,
+        "max": 188.459
+      },
+      "latency_ms": {
+        "p50": 825.131,
+        "p95": 2933.474,
+        "mean": 1485.404,
+        "min": 555.358,
+        "max": 2934.028
+      },
+      "per_request": [
+        {
+          "ttft_ms": 188.459,
+          "latency_ms": 555.358,
+          "output_tokens": 8,
+          "text": "The capital of France is Paris.",
+          "prompt_index": 0
+        },
+        {
+          "ttft_ms": 109.176,
+          "latency_ms": 715.319,
+          "output_tokens": 12,
+          "text": "Three primary colors are red, blue, and yellow.",
+          "prompt_index": 1
+        },
+        {
+          "ttft_ms": 186.616,
+          "latency_ms": 771.484,
+          "output_tokens": 12,
+          "text": "12 multiplied by 7 is 84.",
+          "prompt_index": 2
+        },
+        {
+          "ttft_ms": 183.922,
+          "latency_ms": 2327.111,
+          "output_tokens": 37,
+          "text": "A variable is a named placeholder in a programming language or mathematical expression that can take on different values during execution, allowing for the representation of data or expressions that can change or vary.",
+          "prompt_index": 3
+        },
+        {
+          "ttft_ms": 183.804,
+          "latency_ms": 768.712,
+          "output_tokens": 12,
+          "text": "Two planets in the solar system are Mercury and Venus.",
+          "prompt_index": 4
+        },
+        {
+          "ttft_ms": 183.678,
+          "latency_ms": 878.778,
+          "output_tokens": 14,
+          "text": "The boiling point of water is 100 degrees Celsius.",
+          "prompt_index": 5
+        },
+        {
+          "ttft_ms": 183.585,
+          "latency_ms": 2934.028,
+          "output_tokens": 48,
+          "text": "The sky appears blue because of the scattering of sunlight by tiny particles in the Earth's atmosphere. This phenomenon is known as Rayleigh scattering, named after James Clerk Maxwell, who first described it in 1878. When sunlight enters",
+          "prompt_index": 6
+        },
+        {
+          "ttft_ms": 181.978,
+          "latency_ms": 2932.445,
+          "output_tokens": 48,
+          "text": "Photosynthesis is a process by which plants, algae, and some bacteria convert light energy, usually from the sun, into chemical energy stored in glucose, and use the glucose as a source of energy for their life activities. This process is crucial",
+          "prompt_index": 7
+        }
+      ]
+    },
+    "throughput_tok_s": 64.982,
+    "ttft_ms": {
+      "p50": 111.761,
+      "p95": 141.079,
+      "mean": 114.632,
+      "min": 87.101,
+      "max": 143.332
+    },
+    "latency_ms": {
+      "p50": 739.837,
+      "p95": 2463.359,
+      "mean": 1270.475,
+      "min": 483.209,
+      "max": 2464.622
+    }
+  },
+  "comparison": {
+    "transformers_ran": true,
+    "vllm_ran": true,
+    "throughput_speedup": 0.828,
+    "ttft_p50_speedup": 0.278,
+    "latency_p50_speedup": 0.567
+  },
+  "caveats": [
+    "The transformers baseline runs on Windows; vLLM runs inside WSL Ubuntu on the same laptop GPU, so host overhead and GPU sharing affect both sides.",
+    "vLLM runs with enforce_eager=True and max_model_len=256 to keep startup time and GPU memory small on a 4 GB shared GPU.",
+    "Throughput is total output tokens divided by wall time; TTFT and latency percentiles come from sequential requests.",
+    "Both backends use pure greedy decoding (temperature 0, repetition_penalty 1.0) so the comparison is like-for-like; Qwen's generation_config defaults to repetition_penalty 1.1.",
+    "vLLM batched throughput runs all prompts concurrently; transformers batched throughput uses one padded batch."
+  ]
+}

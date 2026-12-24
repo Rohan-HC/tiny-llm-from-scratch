@@ -1,0 +1,351 @@
+{
+  "verdict": "Constrained decoding produced 100.0% valid JSON and 100.0% schema-valid outputs vs 0.0% unconstrained; regex match 100.0%; total-time ratio 0.54x, per-token ratio 1.16x (0.63 ms/step masking).",
+  "summary": {
+    "num_generations": 8,
+    "constrained_valid_json_rate": 1.0,
+    "constrained_schema_valid_rate": 1.0,
+    "unconstrained_valid_json_rate": 0.0,
+    "unconstrained_schema_valid_rate": 0.0,
+    "regex_match_rate": 1.0,
+    "mean_constrained_steps": 39.625,
+    "mean_unconstrained_steps": 85.75,
+    "mean_constrained_s": 1.600683200013009,
+    "mean_unconstrained_s": 2.9873383500089403,
+    "overhead_ratio": 0.5358225324587751,
+    "overhead_pct": -46.41774675412249,
+    "constrained_s_per_token": 0.0403957905366059,
+    "unconstrained_s_per_token": 0.03483776501468152,
+    "per_token_overhead_ratio": 1.159540243743595,
+    "per_token_overhead_pct": 15.95402437435951,
+    "mean_mask_time_ms": 25.039425017894246,
+    "mask_time_per_step_ms": 0.6319097796314005,
+    "dfa_states": 400,
+    "regex_dfa_states": 11
+  },
+  "config": {
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "num_generations": 8,
+    "max_new_tokens": 96,
+    "temperature": 0.8,
+    "seed": 1337,
+    "device": "cpu",
+    "top_k": 50,
+    "top_p": 0.95
+  },
+  "json_schema": {
+    "type": "object",
+    "properties": {
+      "answer": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+      },
+      "confidence": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "required": [
+      "answer",
+      "confidence"
+    ],
+    "additionalProperties": false
+  },
+  "regex": "(yes|no|maybe)",
+  "constrained_generations": [
+    {
+      "index": 0,
+      "prompt": "Question: What is 2 + 2?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1337,
+      "text": "{\"answer\":\". Sara's dad said, \",\"confidence\":0.3333}",
+      "steps": 35,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 1.934432000038214,
+      "mask_time_s": 0.06865619972813874
+    },
+    {
+      "index": 1,
+      "prompt": "Question: Tell me about the dog.\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1338,
+      "text": "{\"answer\":\". Please before it was a\",\"confidence\":1.0000}",
+      "steps": 41,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 2.247406500042416,
+      "mask_time_s": 0.04528999968897551
+    },
+    {
+      "index": 2,
+      "prompt": "Question: Where did the cat sit?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1339,
+      "text": "{\"answer\":\", don't worry. It was an\",\"confidence\":0.3333}",
+      "steps": 39,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 3.0545399999246,
+      "mask_time_s": 0.024352999753318727
+    },
+    {
+      "index": 3,
+      "prompt": "Question: What color is the sky?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1340,
+      "text": "{\"answer\":\". Just then Gigiered it.\",\"confidence\":0.3333}",
+      "steps": 43,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 0.5634113000705838,
+      "mask_time_s": 0.014629699988290668
+    },
+    {
+      "index": 4,
+      "prompt": "Question: Who is the main character?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1341,
+      "text": "{\"answer\":\", John could never compl\",\"confidence\":1.0000}",
+      "steps": 37,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 2.248117799987085,
+      "mask_time_s": 0.01174909994006157
+    },
+    {
+      "index": 5,
+      "prompt": "Question: How many legs does a bird have?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1342,
+      "text": "{\"answer\":\". Sparks made the leops,\",\"confidence\":1.0000}",
+      "steps": 39,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 0.8700942000141367,
+      "mask_time_s": 0.01030970027204603
+    },
+    {
+      "index": 6,
+      "prompt": "Question: What did the boy find?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1343,
+      "text": "{\"answer\":\". But the boy told Sment\",\"confidence\":1.0000}",
+      "steps": 40,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 0.7429123000474647,
+      "mask_time_s": 0.00961959979031235
+    },
+    {
+      "index": 7,
+      "prompt": "Question: Is the story happy?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1344,
+      "text": "{\"answer\":\". Grighted your mindsaur\",\"confidence\":1.0000}",
+      "steps": 43,
+      "accepted": true,
+      "valid_json": true,
+      "schema_valid": true,
+      "errors": [],
+      "elapsed_s": 1.1445514999795705,
+      "mask_time_s": 0.015708100982010365
+    }
+  ],
+  "unconstrained_generations": [
+    {
+      "index": 0,
+      "prompt": "Question: What is 2 + 2?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1337,
+      "text": " Lata and Next time you be quiet. Sometimes you may be tired and good things. Please have to be nice, I will be able to take our ways.\"\nSo Sara and Jam agreed. They said, \"We are going to sleep, we will be delivered with cookies. What did you think we should do",
+      "steps": 96,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 7.969177299994044
+    },
+    {
+      "index": 1,
+      "prompt": "Question: Tell me about the dog.\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1338,
+      "text": " Daddy!\"\nThe man smiled and said: \"I'm going to sch a view. I will be nice. I'm going to a new place for you'. That's a castle, then I am Jacky. You can't have your castle. You should not stay alone.\"\nThe man smiled and smiled.\nThe old man smiled and said, \"I'm glad you were",
+      "steps": 96,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 2.5057330999989063
+    },
+    {
+      "index": 2,
+      "prompt": "Question: Where did the cat sit?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1339,
+      "text": " Sometimes the popcorn. It is a big red ball and red. Just forgot touch it and where it go. Sometimes, one mouse goes to the park.\nThen, a little girl saw the big popcorn and wanted to see what was inside. She said it was a popcorn and he couldn't hear his wing up.\nThe little girl re",
+      "steps": 96,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 1.4677039999514818
+    },
+    {
+      "index": 3,
+      "prompt": "Question: What color is the sky?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1340,
+      "text": " Just ask for help, the queen was. Spike's sized what it had a friend.\n“I'm sorry, Just don’t work, but I'm sorry, I didn't mean to get the crayons.”\nJenny gently gathered and tried to take her home. She asked her mom to help her with the crayon",
+      "steps": 96,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 3.9428273000521585
+    },
+    {
+      "index": 4,
+      "prompt": "Question: Who is the main character?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1341,
+      "text": " Lurive and dad gave the store to a hug and said:\nSara and Nick the girl had rained. She wanted to play with the little girl, but she was not happy. She said they could have the special mom and dad about the world and someone would be a good painter.\nSara and her dad gave the little girl to the little girl. She said: \"Let's go on the older",
+      "steps": 96,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 1.8431950999656692
+    },
+    {
+      "index": 5,
+      "prompt": "Question: How many legs does a bird have?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1342,
+      "text": " Some, when you go to the bench, Just today. Just remember to take a bathroom that morning.",
+      "steps": 36,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 1.3780114999972284
+    },
+    {
+      "index": 6,
+      "prompt": "Question: What did the boy find?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1343,
+      "text": " “I’m going to a piece of coffee.”\nSo Mr.\n“Come attractive!” said Joey. “Let”\nThe two of them lit up at a piece of coffeebrate and the ambothing.”\nJoey was so excited. She quick",
+      "steps": 96,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 1.5417936000740156
+    },
+    {
+      "index": 7,
+      "prompt": "Question: Is the story happy?\nReturn JSON with keys answer and confidence.\nJSON:",
+      "seed": 1344,
+      "text": " Luxy, I'm incredible in the air. You should be careful. The other animals are so creative.\n“We have to be accident\". We should be rich, but you have to be kind to you. We should stay safe and tired.",
+      "steps": 74,
+      "valid_json": false,
+      "schema_valid": false,
+      "errors": [
+        "invalid JSON: Expecting value: line 1 column 2 (char 1)"
+      ],
+      "elapsed_s": 3.250264900038019
+    }
+  ],
+  "regex_generations": [
+    {
+      "index": 0,
+      "prompt": "Answer yes, no, or maybe.\nAnswer:",
+      "seed": 1437,
+      "text": "no",
+      "steps": 2,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.018963700043968856
+    },
+    {
+      "index": 1,
+      "prompt": "Should we go outside? Reply yes, no, or maybe.\nAnswer:",
+      "seed": 1438,
+      "text": "maybe",
+      "steps": 4,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.04293440002948046
+    },
+    {
+      "index": 2,
+      "prompt": "Is this a good idea? Reply yes, no, or maybe.\nAnswer:",
+      "seed": 1439,
+      "text": "no",
+      "steps": 2,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.026555499993264675
+    },
+    {
+      "index": 3,
+      "prompt": "Will it rain today? Reply yes, no, or maybe.\nAnswer:",
+      "seed": 1440,
+      "text": "no",
+      "steps": 2,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.019973200047388673
+    },
+    {
+      "index": 4,
+      "prompt": "Answer yes, no, or maybe.\nAnswer:",
+      "seed": 1441,
+      "text": "no",
+      "steps": 2,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.018992500030435622
+    },
+    {
+      "index": 5,
+      "prompt": "Should we go outside? Reply yes, no, or maybe.\nAnswer:",
+      "seed": 1442,
+      "text": "maybe",
+      "steps": 4,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.039851800072938204
+    },
+    {
+      "index": 6,
+      "prompt": "Is this a good idea? Reply yes, no, or maybe.\nAnswer:",
+      "seed": 1443,
+      "text": "maybe",
+      "steps": 4,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.04309940000530332
+    },
+    {
+      "index": 7,
+      "prompt": "Will it rain today? Reply yes, no, or maybe.\nAnswer:",
+      "seed": 1444,
+      "text": "no",
+      "steps": 2,
+      "accepted": true,
+      "regex_match": true,
+      "elapsed_s": 0.027702299994416535
+    }
+  ]
+}

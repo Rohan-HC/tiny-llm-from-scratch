@@ -1,0 +1,572 @@
+{
+  "verdict": "RoPE mean depth accuracy 0.625 vs learned 0.697 (delta -0.072) at 224 tokens; middle 50%: RoPE 0.625, learned 0.688; at 256 tokens RoPE 0.616 vs learned 0.425",
+  "summary": {
+    "rope_mean_accuracy": 0.625,
+    "learned_mean_accuracy": 0.696875,
+    "rope_vs_learned_mean_delta": -0.07187500000000002,
+    "rope_middle_accuracy": 0.625,
+    "learned_middle_accuracy": 0.6875,
+    "rope_edge_accuracy": 0.625,
+    "learned_edge_accuracy": 0.6953125,
+    "rope_middle_minus_edges": 0.0,
+    "learned_middle_minus_edges": -0.0078125,
+    "rope_best_depth": "0%",
+    "learned_best_depth": "100%",
+    "rope_worst_depth": "0%",
+    "learned_worst_depth": "0%",
+    "rope_plain_lm_val_loss": 5.22724312543869,
+    "learned_plain_lm_val_loss": 5.139278888702393,
+    "chance_accuracy": 0.125,
+    "context_tokens": 224,
+    "steps": 1000,
+    "eval_examples": 64,
+    "length_gen_context_tokens": 256,
+    "rope_length_gen_mean_accuracy": 0.615625,
+    "learned_length_gen_mean_accuracy": 0.425,
+    "rope_length_gen_middle_accuracy": 0.609375,
+    "learned_length_gen_middle_accuracy": 0.4375
+  },
+  "config": {
+    "data_dir": "data\\phase2\\clean",
+    "tokenizer": "data\\phase2\\clean\\tokenizer.json",
+    "steps": 1000,
+    "batch_size": 16,
+    "learning_rate": 0.003,
+    "context_tokens": 224,
+    "eval_examples": 64,
+    "plain_fraction": 0.5,
+    "answer_loss_weight": 8.0,
+    "max_words": 8,
+    "n_layer": 4,
+    "n_head": 4,
+    "n_embd": 128,
+    "block_size": 256,
+    "val_batches": 8,
+    "seed": 1337,
+    "device": "auto",
+    "resolved_device": "cuda"
+  },
+  "task": {
+    "query": "The secret word is",
+    "needle_template": "The secret word is <word>.",
+    "words": [
+      "cat",
+      "dog",
+      "ball",
+      "tree",
+      "star",
+      "sun",
+      "book",
+      "bird"
+    ],
+    "word_tokens": [
+      462,
+      472,
+      477,
+      505,
+      516,
+      640,
+      929,
+      425
+    ],
+    "query_tokens": [
+      421,
+      468,
+      99,
+      631,
+      578,
+      100,
+      443
+    ],
+    "context_tokens": 224,
+    "haystack_tokens": 208,
+    "needle_length": 9,
+    "depths": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "depth_labels": [
+      "0%",
+      "25%",
+      "50%",
+      "75%",
+      "100%"
+    ],
+    "eval_examples": 64,
+    "eval_source": "data\\phase2\\clean\\val.bin",
+    "training_haystack_source": "data\\phase2\\clean\\train.bin",
+    "training_recipe": "mixed plain TinyStories windows and needle/query examples built from the same train.bin haystacks; loss = LM CE + 8.0 * answer-token CE at the final query position"
+  },
+  "models": {
+    "rope": {
+      "config": {
+        "vocab_size": 1024,
+        "block_size": 256,
+        "n_layer": 4,
+        "n_head": 4,
+        "n_embd": 128,
+        "dropout": 0.0,
+        "tie_weights": true,
+        "pos_encoding": "rope",
+        "rope_theta": 10000.0,
+        "sliding_window": null
+      },
+      "params": 924416,
+      "non_embedding_params": 793344,
+      "plain_lm_val_loss": 5.22724312543869,
+      "training": {
+        "steps": 1000,
+        "batch_size": 16,
+        "learning_rate": 0.003,
+        "min_lr": 0.0003,
+        "warmup_steps": 50,
+        "plain_fraction": 0.5,
+        "answer_loss_weight": 8.0,
+        "seed": 1337,
+        "device": "cuda",
+        "amp_bf16": true,
+        "elapsed_s": 86.45856689999346,
+        "history": [
+          {
+            "step": 100,
+            "loss": 21.748435974121094,
+            "lm_loss": 5.834627628326416,
+            "answer_loss": 1.9892261028289795,
+            "lr": 0.0029823152881445717,
+            "elapsed_s": 9.089326599962078
+          },
+          {
+            "step": 200,
+            "loss": 19.014434814453125,
+            "lm_loss": 5.7234673500061035,
+            "answer_loss": 1.661370873451233,
+            "lr": 0.002839407872804591,
+            "elapsed_s": 16.330392599920742
+          },
+          {
+            "step": 300,
+            "loss": 14.302482604980469,
+            "lm_loss": 5.564703941345215,
+            "answer_loss": 1.0922223329544067,
+            "lr": 0.0025676096588815437,
+            "elapsed_s": 24.7881761000026
+          },
+          {
+            "step": 400,
+            "loss": 15.370278358459473,
+            "lm_loss": 5.540318489074707,
+            "answer_loss": 1.2287449836730957,
+            "lr": 0.002196374200237813,
+            "elapsed_s": 32.10913549992256
+          },
+          {
+            "step": 500,
+            "loss": 15.794646263122559,
+            "lm_loss": 5.467707633972168,
+            "answer_loss": 1.2908673286437988,
+            "lr": 0.001765930619129093,
+            "elapsed_s": 38.717651399900205
+          },
+          {
+            "step": 600,
+            "loss": 20.935565948486328,
+            "lm_loss": 5.413678169250488,
+            "answer_loss": 1.9402358531951904,
+            "lr": 0.0013229241565888385,
+            "elapsed_s": 46.69989019993227
+          },
+          {
+            "step": 700,
+            "loss": 19.347900390625,
+            "lm_loss": 5.346365928649902,
+            "answer_loss": 1.7501919269561768,
+            "lr": 0.0009153614367868003,
+            "elapsed_s": 54.82710599992424
+          },
+          {
+            "step": 800,
+            "loss": 14.086124420166016,
+            "lm_loss": 5.336917400360107,
+            "answer_loss": 1.0936509370803833,
+            "lr": 0.0005874082044007091,
+            "elapsed_s": 63.31935229990631
+          },
+          {
+            "step": 900,
+            "loss": 12.558690071105957,
+            "lm_loss": 5.284356117248535,
+            "answer_loss": 0.9092917442321777,
+            "lr": 0.0003746032808783081,
+            "elapsed_s": 74.46789939992595
+          },
+          {
+            "step": 1000,
+            "loss": 10.222674369812012,
+            "lm_loss": 5.232365608215332,
+            "answer_loss": 0.623788595199585,
+            "lr": 0.00030000738169185534,
+            "elapsed_s": 86.4579104000004
+          }
+        ]
+      }
+    },
+    "learned": {
+      "config": {
+        "vocab_size": 1024,
+        "block_size": 256,
+        "n_layer": 4,
+        "n_head": 4,
+        "n_embd": 128,
+        "dropout": 0.0,
+        "tie_weights": true,
+        "pos_encoding": "learned",
+        "rope_theta": 10000.0,
+        "sliding_window": null
+      },
+      "params": 957184,
+      "non_embedding_params": 793344,
+      "plain_lm_val_loss": 5.139278888702393,
+      "training": {
+        "steps": 1000,
+        "batch_size": 16,
+        "learning_rate": 0.003,
+        "min_lr": 0.0003,
+        "warmup_steps": 50,
+        "plain_fraction": 0.5,
+        "answer_loss_weight": 8.0,
+        "seed": 1337,
+        "device": "cuda",
+        "amp_bf16": true,
+        "elapsed_s": 50.90750500001013,
+        "history": [
+          {
+            "step": 100,
+            "loss": 21.972518920898438,
+            "lm_loss": 5.545693397521973,
+            "answer_loss": 2.0533530712127686,
+            "lr": 0.0029823152881445717,
+            "elapsed_s": 7.308355599991046
+          },
+          {
+            "step": 200,
+            "loss": 20.433650970458984,
+            "lm_loss": 5.334214210510254,
+            "answer_loss": 1.8874297142028809,
+            "lr": 0.002839407872804591,
+            "elapsed_s": 14.167000000015832
+          },
+          {
+            "step": 300,
+            "loss": 21.319652557373047,
+            "lm_loss": 5.51753568649292,
+            "answer_loss": 1.9752646684646606,
+            "lr": 0.0025676096588815437,
+            "elapsed_s": 19.802502500009723
+          },
+          {
+            "step": 400,
+            "loss": 18.827133178710938,
+            "lm_loss": 5.393943786621094,
+            "answer_loss": 1.67914879322052,
+            "lr": 0.002196374200237813,
+            "elapsed_s": 23.79054980003275
+          },
+          {
+            "step": 500,
+            "loss": 16.369821548461914,
+            "lm_loss": 5.388104438781738,
+            "answer_loss": 1.372714638710022,
+            "lr": 0.001765930619129093,
+            "elapsed_s": 28.321784400031902
+          },
+          {
+            "step": 600,
+            "loss": 13.960012435913086,
+            "lm_loss": 5.318752765655518,
+            "answer_loss": 1.0801573991775513,
+            "lr": 0.0013229241565888385,
+            "elapsed_s": 33.34936950006522
+          },
+          {
+            "step": 700,
+            "loss": 9.305449485778809,
+            "lm_loss": 5.212590217590332,
+            "answer_loss": 0.5116074085235596,
+            "lr": 0.0009153614367868003,
+            "elapsed_s": 38.737237100023776
+          },
+          {
+            "step": 800,
+            "loss": 13.048627853393555,
+            "lm_loss": 5.233033180236816,
+            "answer_loss": 0.9769493341445923,
+            "lr": 0.0005874082044007091,
+            "elapsed_s": 42.915121100028045
+          },
+          {
+            "step": 900,
+            "loss": 13.859128952026367,
+            "lm_loss": 5.199389934539795,
+            "answer_loss": 1.0824673175811768,
+            "lr": 0.0003746032808783081,
+            "elapsed_s": 46.69550860009622
+          },
+          {
+            "step": 1000,
+            "loss": 11.178897857666016,
+            "lm_loss": 5.086026668548584,
+            "answer_loss": 0.7616088390350342,
+            "lr": 0.00030000738169185534,
+            "elapsed_s": 50.90692520001903
+          }
+        ]
+      }
+    }
+  },
+  "depth_curves": {
+    "rope": {
+      "0%": {
+        "depth": 0.0,
+        "n": 64,
+        "accuracy": 0.625,
+        "top5_accuracy": 0.953125,
+        "mean_answer_prob": 0.46013402938842773,
+        "mrr": 0.7485863566398621
+      },
+      "25%": {
+        "depth": 0.25,
+        "n": 64,
+        "accuracy": 0.625,
+        "top5_accuracy": 0.953125,
+        "mean_answer_prob": 0.5050056725740433,
+        "mrr": 0.7524925470352173
+      },
+      "50%": {
+        "depth": 0.5,
+        "n": 64,
+        "accuracy": 0.625,
+        "top5_accuracy": 0.9375,
+        "mean_answer_prob": 0.5271051526069641,
+        "mrr": 0.7548363208770752
+      },
+      "75%": {
+        "depth": 0.75,
+        "n": 64,
+        "accuracy": 0.625,
+        "top5_accuracy": 0.9375,
+        "mean_answer_prob": 0.531141608953476,
+        "mrr": 0.7579613029956818
+      },
+      "100%": {
+        "depth": 1.0,
+        "n": 64,
+        "accuracy": 0.625,
+        "top5_accuracy": 0.953125,
+        "mean_answer_prob": 0.5241314470767975,
+        "mrr": 0.7540550827980042
+      }
+    },
+    "learned": {
+      "0%": {
+        "depth": 0.0,
+        "n": 64,
+        "accuracy": 0.671875,
+        "top5_accuracy": 0.96875,
+        "mean_answer_prob": 0.621893972158432,
+        "mrr": 0.7966145873069763
+      },
+      "25%": {
+        "depth": 0.25,
+        "n": 64,
+        "accuracy": 0.703125,
+        "top5_accuracy": 0.96875,
+        "mean_answer_prob": 0.6417145729064941,
+        "mrr": 0.8092634081840515
+      },
+      "50%": {
+        "depth": 0.5,
+        "n": 64,
+        "accuracy": 0.6875,
+        "top5_accuracy": 0.96875,
+        "mean_answer_prob": 0.6378703713417053,
+        "mrr": 0.8070312440395355
+      },
+      "75%": {
+        "depth": 0.75,
+        "n": 64,
+        "accuracy": 0.703125,
+        "top5_accuracy": 0.984375,
+        "mean_answer_prob": 0.6365367770195007,
+        "mrr": 0.8093750178813934
+      },
+      "100%": {
+        "depth": 1.0,
+        "n": 64,
+        "accuracy": 0.71875,
+        "top5_accuracy": 0.984375,
+        "mean_answer_prob": 0.6277727782726288,
+        "mrr": 0.8184895813465118
+      }
+    }
+  },
+  "model_summaries": {
+    "rope": {
+      "mean_accuracy": 0.625,
+      "edge_accuracy": 0.625,
+      "middle_accuracy": 0.625,
+      "middle_minus_edges": 0.0,
+      "best_depth": "0%",
+      "best_accuracy": 0.625,
+      "worst_depth": "0%",
+      "worst_accuracy": 0.625
+    },
+    "learned": {
+      "mean_accuracy": 0.696875,
+      "edge_accuracy": 0.6953125,
+      "middle_accuracy": 0.6875,
+      "middle_minus_edges": -0.0078125,
+      "best_depth": "100%",
+      "best_accuracy": 0.71875,
+      "worst_depth": "0%",
+      "worst_accuracy": 0.671875
+    }
+  },
+  "length_generalization": {
+    "context_tokens": 256,
+    "task": {
+      "context_tokens": 256,
+      "haystack_tokens": 240,
+      "eval_examples": 64,
+      "depths": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "depth_labels": [
+        "0%",
+        "25%",
+        "50%",
+        "75%",
+        "100%"
+      ]
+    },
+    "depth_curves": {
+      "rope": {
+        "0%": {
+          "depth": 0.0,
+          "n": 64,
+          "accuracy": 0.609375,
+          "top5_accuracy": 0.9375,
+          "mean_answer_prob": 0.44970153272151947,
+          "mrr": 0.7432291805744171
+        },
+        "25%": {
+          "depth": 0.25,
+          "n": 64,
+          "accuracy": 0.609375,
+          "top5_accuracy": 0.9375,
+          "mean_answer_prob": 0.5254776775836945,
+          "mrr": 0.7474330365657806
+        },
+        "50%": {
+          "depth": 0.5,
+          "n": 64,
+          "accuracy": 0.609375,
+          "top5_accuracy": 0.953125,
+          "mean_answer_prob": 0.5270882248878479,
+          "mrr": 0.7488467395305634
+        },
+        "75%": {
+          "depth": 0.75,
+          "n": 64,
+          "accuracy": 0.625,
+          "top5_accuracy": 0.953125,
+          "mean_answer_prob": 0.5298368036746979,
+          "mrr": 0.7558779716491699
+        },
+        "100%": {
+          "depth": 1.0,
+          "n": 64,
+          "accuracy": 0.625,
+          "top5_accuracy": 0.984375,
+          "mean_answer_prob": 0.5051041543483734,
+          "mrr": 0.7653646171092987
+        }
+      },
+      "learned": {
+        "0%": {
+          "depth": 0.0,
+          "n": 64,
+          "accuracy": 0.375,
+          "top5_accuracy": 0.578125,
+          "mean_answer_prob": 0.23746905475854874,
+          "mrr": 0.46336518228054047
+        },
+        "25%": {
+          "depth": 0.25,
+          "n": 64,
+          "accuracy": 0.4375,
+          "top5_accuracy": 0.609375,
+          "mean_answer_prob": 0.2856835424900055,
+          "mrr": 0.535624086856842
+        },
+        "50%": {
+          "depth": 0.5,
+          "n": 64,
+          "accuracy": 0.4375,
+          "top5_accuracy": 0.59375,
+          "mean_answer_prob": 0.3005354404449463,
+          "mrr": 0.5245979428291321
+        },
+        "75%": {
+          "depth": 0.75,
+          "n": 64,
+          "accuracy": 0.4375,
+          "top5_accuracy": 0.578125,
+          "mean_answer_prob": 0.3052096515893936,
+          "mrr": 0.5140602141618729
+        },
+        "100%": {
+          "depth": 1.0,
+          "n": 64,
+          "accuracy": 0.4375,
+          "top5_accuracy": 0.59375,
+          "mean_answer_prob": 0.312092661857605,
+          "mrr": 0.5177022218704224
+        }
+      }
+    },
+    "model_summaries": {
+      "rope": {
+        "mean_accuracy": 0.615625,
+        "edge_accuracy": 0.6171875,
+        "middle_accuracy": 0.609375,
+        "middle_minus_edges": -0.0078125,
+        "best_depth": "75%",
+        "best_accuracy": 0.625,
+        "worst_depth": "0%",
+        "worst_accuracy": 0.609375
+      },
+      "learned": {
+        "mean_accuracy": 0.425,
+        "edge_accuracy": 0.40625,
+        "middle_accuracy": 0.4375,
+        "middle_minus_edges": 0.03125,
+        "best_depth": "25%",
+        "best_accuracy": 0.4375,
+        "worst_depth": "0%",
+        "worst_accuracy": 0.375
+      }
+    }
+  },
+  "caveats": [
+    "Training mixes plain TinyStories windows with synthetic needle/query examples built from the same train.bin haystacks; the answer-token loss is weighted 8x, so plain-LM val loss is not directly comparable to a pure LM run.",
+    "The 4-layer 128-dim model is small; accuracy is measured over 8 candidate words (chance 12.5%).",
+    "No lost-in-the-middle effect was observed at 224 tokens (flat depth curves); learned absolute positions were slightly better in-distribution, while RoPE retained accuracy at 256 tokens where learned positions 224-255 were unseen during training."
+  ]
+}

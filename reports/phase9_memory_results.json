@@ -1,0 +1,459 @@
+{
+  "verdict": "Hard recall@3: keyword 0.0% vs semantic 100.0% vs semantic+summary 100.0%; Phase 8 demo recall 50.0% -> 75.0%.",
+  "summary": {
+    "demo_recall_hit_rate": 0.75,
+    "phase8_demo_recall_hit_rate": 0.5,
+    "demo_recall_gain": 0.25,
+    "demo_long_term_summaries": 2,
+    "hard_num_queries": 20,
+    "keyword_hit_rate_at_1": 0.0,
+    "keyword_hit_rate_at_k": 0.0,
+    "keyword_mrr": 0.0,
+    "semantic_hit_rate_at_1": 1.0,
+    "semantic_hit_rate_at_k": 1.0,
+    "semantic_mrr": 1.0,
+    "semantic_summary_hit_rate_at_1": 1.0,
+    "semantic_summary_hit_rate_at_k": 1.0,
+    "semantic_summary_mrr": 1.0,
+    "embedder_backend": "transformers",
+    "summary_compression_ratio": 0.9070204081632653,
+    "summary_term_coverage": 0.910989010989011
+  },
+  "config": {
+    "corpus_dir": "data/phase7/corpus",
+    "seed": 1337,
+    "k": 3,
+    "use_models": true,
+    "device": "cpu",
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedder_backend": "transformers"
+  },
+  "demo": {
+    "turns": [
+      {
+        "turn": 1,
+        "query": "Where did the dog run in the park?",
+        "answer_preview": "Based on the stories: Tom and Mia are friends. They like to play with toys. One day, they find a new object in the park.",
+        "citations": [
+          "story_007",
+          "story_006",
+          "story_025"
+        ],
+        "blocked": false,
+        "memory_used": [],
+        "memory_scores": [],
+        "memory_written": [
+          "Q: Where did the dog run in the park?\nA: Based on the stories: Tom and Mia are friends. They like to play with toys. One day, they find a new object in the park. It is shiny and round and has many colo"
+        ],
+        "summary_written": []
+      },
+      {
+        "turn": 2,
+        "query": "What did the dog chase in the park?",
+        "answer_preview": "Based on the stories: Once upon a time, there was a weak little bird named Tweet. Tweet lived in a big tree in a park. O",
+        "citations": [
+          "story_034",
+          "story_007",
+          "story_021"
+        ],
+        "blocked": false,
+        "memory_used": [
+          "Q: Where did the dog run in the park?\nA: Based on the stories: Tom and Mia are friends. They like to play with toys. One day, they find a new object in the park. It is shiny and round and has many colo"
+        ],
+        "memory_scores": [
+          0.6441
+        ],
+        "memory_written": [
+          "Q: What did the dog chase in the park?\nA: Based on the stories: Once upon a time, there was a weak little bird named Tweet. Tweet lived in a big tree in a park. One day, Tweet saw a mystery box under th"
+        ],
+        "summary_written": [
+          "Conversation summary: Where did the dog run in the park? One day, they find a new object in the park. What did the dog chase in the park? Tweet lived in a big tree in a park. A squirrel cam"
+        ]
+      },
+      {
+        "turn": 3,
+        "query": "Where did the squirrel hide nuts?",
+        "answer_preview": "Based on the stories: One day, a little boy named Tim and his dog, Spot, went to the wood to play. They liked to play hi",
+        "citations": [
+          "story_038",
+          "story_034",
+          "story_008"
+        ],
+        "blocked": false,
+        "memory_used": [
+          "Conversation summary: Where did the dog run in the park? One day, they find a new object in the park. What did the dog chase in the park? Tweet lived in a big tree in a park. A squirrel cam",
+          "Q: What did the dog chase in the park?\nA: Based on the stories: Once upon a time, there was a weak little bird named Tweet. Tweet lived in a big tree in a park. One day, Tweet saw a mystery box under th",
+          "Q: Where did the dog run in the park?\nA: Based on the stories: Tom and Mia are friends. They like to play with toys. One day, they find a new object in the park. It is shiny and round and has many colo"
+        ],
+        "memory_scores": [
+          0.4149,
+          0.2922,
+          0.2329
+        ],
+        "memory_written": [
+          "Q: Where did the squirrel hide nuts?\nA: Based on the stories: One day, a little boy named Tim and his dog, Spot, went to the wood to play. They liked to play hide and seek. Tim would hide and Spot wou"
+        ],
+        "summary_written": []
+      },
+      {
+        "turn": 4,
+        "query": "Where did the squirrel hide its nuts?",
+        "answer_preview": "Based on the stories: One day, a little boy named Tim and his dog, Spot, went to the wood to play. They liked to play hi",
+        "citations": [
+          "story_038",
+          "story_021",
+          "story_034"
+        ],
+        "blocked": false,
+        "memory_used": [
+          "Q: Where did the squirrel hide nuts?\nA: Based on the stories: One day, a little boy named Tim and his dog, Spot, went to the wood to play. They liked to play hide and seek. Tim would hide and Spot wou",
+          "Conversation summary: Where did the dog run in the park? One day, they find a new object in the park. What did the dog chase in the park? Tweet lived in a big tree in a park. A squirrel cam",
+          "Q: What did the dog chase in the park?\nA: Based on the stories: Once upon a time, there was a weak little bird named Tweet. Tweet lived in a big tree in a park. One day, Tweet saw a mystery box under th"
+        ],
+        "memory_scores": [
+          0.7598,
+          0.4309,
+          0.2981
+        ],
+        "memory_written": [
+          "Q: Where did the squirrel hide its nuts?\nA: Based on the stories: One day, a little boy named Tim and his dog, Spot, went to the wood to play. They liked to play hide and seek. Tim would hide and Spot wou"
+        ],
+        "summary_written": [
+          "Conversation summary: Where did the squirrel hide nuts? They liked to play hide and seek. Where did the squirrel hide its nuts? They liked to play hide and seek. Tim would hide and Spot would look for him."
+        ]
+      }
+    ],
+    "short_term_turns": 6,
+    "long_term_facts": 4,
+    "long_term_summaries": 2,
+    "recall_hit_rate": 0.75,
+    "phase8_recall_hit_rate": 0.5,
+    "embedder_backend": "transformers"
+  },
+  "hard_eval": {
+    "num_queries": 20,
+    "k": 3,
+    "embedder_backend": "transformers",
+    "methods": {
+      "keyword": {
+        "hit_rate_at_1": 0.0,
+        "hit_rate_at_k": 0.0,
+        "mrr": 0.0,
+        "mean_score": 0.0
+      },
+      "semantic": {
+        "hit_rate_at_1": 1.0,
+        "hit_rate_at_k": 1.0,
+        "mrr": 1.0,
+        "mean_score": 0.5261747166514397
+      },
+      "semantic_summary": {
+        "hit_rate_at_1": 1.0,
+        "hit_rate_at_k": 1.0,
+        "mrr": 1.0,
+        "mean_score": 0.5261747166514397
+      }
+    },
+    "summarization": {
+      "num_summaries": 5,
+      "group_size": 4,
+      "max_summary_words": 45,
+      "mean_compression_ratio": 0.9070204081632653,
+      "mean_term_coverage": 0.910989010989011,
+      "summaries": [
+        {
+          "source_ids": [
+            "fact_01",
+            "fact_02",
+            "fact_03",
+            "fact_04"
+          ],
+          "summary": "The user adopted a golden retriever puppy named Max in October. The user is allergic to peanuts and shellfish. The user's sister lives in Lisbon and works as a marine biologist. The user prefers dark mode and a 14-point font in their editor.",
+          "source_words": 43,
+          "summary_words": 43,
+          "compression_ratio": 1.0,
+          "term_coverage": 1.0
+        },
+        {
+          "source_ids": [
+            "fact_05",
+            "fact_06",
+            "fact_07",
+            "fact_08"
+          ],
+          "summary": "The user is learning to play the cello and practices every evening. The user's cat, Luna, is a gray tabby who loves chasing laser pointers. The user's favorite season is autumn because of the cool weather and colorful leaves.",
+          "source_words": 50,
+          "summary_words": 39,
+          "compression_ratio": 0.78,
+          "term_coverage": 0.7857142857142857
+        },
+        {
+          "source_ids": [
+            "fact_09",
+            "fact_10",
+            "fact_11",
+            "fact_12"
+          ],
+          "summary": "The user's anniversary is on March 14 and they plan to visit Paris. The user drinks green tea every morning instead of coffee. The user's apartment is on the fifth floor with a balcony overlooking the river.",
+          "source_words": 49,
+          "summary_words": 37,
+          "compression_ratio": 0.7551020408163265,
+          "term_coverage": 0.7692307692307693
+        },
+        {
+          "source_ids": [
+            "fact_13",
+            "fact_14",
+            "fact_15",
+            "fact_16"
+          ],
+          "summary": "The user volunteers at an animal shelter on weekends. The user's brother is teaching them to surf in Hawaii next summer. The user bought a red bicycle for commuting to the office. The user's favorite book is 'Dune' by Frank Herbert.",
+          "source_words": 41,
+          "summary_words": 41,
+          "compression_ratio": 1.0,
+          "term_coverage": 1.0
+        },
+        {
+          "source_ids": [
+            "fact_17",
+            "fact_18",
+            "fact_19",
+            "fact_20"
+          ],
+          "summary": "The user has two children: a son named Leo and a daughter named Ava. The user is saving money to buy a telescope for stargazing. The user's doctor recommended reducing salt intake and walking daily. The user speaks English, Spanish, and a little Japanese.",
+          "source_words": 44,
+          "summary_words": 44,
+          "compression_ratio": 1.0,
+          "term_coverage": 1.0
+        }
+      ]
+    },
+    "per_query": [
+      {
+        "id": "fact_01",
+        "fact": "The user adopted a golden retriever puppy named Max in October.",
+        "query": "When did the user get their new dog?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.6395,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.6395
+      },
+      {
+        "id": "fact_02",
+        "fact": "The user is allergic to peanuts and shellfish.",
+        "query": "What foods should be avoided for health reasons?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.3578,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.3578
+      },
+      {
+        "id": "fact_03",
+        "fact": "The user's sister lives in Lisbon and works as a marine biologist.",
+        "query": "What is the sibling's job and city?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4619,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4619
+      },
+      {
+        "id": "fact_04",
+        "fact": "The user prefers dark mode and a 14-point font in their editor.",
+        "query": "What display settings does the user like?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4486,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4486
+      },
+      {
+        "id": "fact_05",
+        "fact": "The user's flight to Tokyo departs at 7:30 AM on Friday.",
+        "query": "When does the plane leave for Japan?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.6776,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.6776
+      },
+      {
+        "id": "fact_06",
+        "fact": "The user is learning to play the cello and practices every evening.",
+        "query": "What musical instrument is the user studying?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.5774,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.5774
+      },
+      {
+        "id": "fact_07",
+        "fact": "The user's cat, Luna, is a gray tabby who loves chasing laser pointers.",
+        "query": "Describe the pet feline.",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4901,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4901
+      },
+      {
+        "id": "fact_08",
+        "fact": "The user's favorite season is autumn because of the cool weather and colorful leaves.",
+        "query": "Which time of year does the user enjoy most?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.508,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.508
+      },
+      {
+        "id": "fact_09",
+        "fact": "The user works remotely as a data analyst for a healthcare startup.",
+        "query": "What is the user's profession and employer type?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4547,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4547
+      },
+      {
+        "id": "fact_10",
+        "fact": "The user's anniversary is on March 14 and they plan to visit Paris.",
+        "query": "Where will the couple celebrate their wedding date?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4639,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4639
+      },
+      {
+        "id": "fact_11",
+        "fact": "The user drinks green tea every morning instead of coffee.",
+        "query": "What beverage does the user have at breakfast?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.5928,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.5928
+      },
+      {
+        "id": "fact_12",
+        "fact": "The user's apartment is on the fifth floor with a balcony overlooking the river.",
+        "query": "Where does the user live and what can they see from it?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4036,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4036
+      },
+      {
+        "id": "fact_13",
+        "fact": "The user volunteers at an animal shelter on weekends.",
+        "query": "What charity work does the user do in their free time?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.5585,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.5585
+      },
+      {
+        "id": "fact_14",
+        "fact": "The user's brother is teaching them to surf in Hawaii next summer.",
+        "query": "What water sport will the user learn during the holiday?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4355,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4355
+      },
+      {
+        "id": "fact_15",
+        "fact": "The user bought a red bicycle for commuting to the office.",
+        "query": "How does the user travel to work now?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.3532,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.3532
+      },
+      {
+        "id": "fact_16",
+        "fact": "The user's favorite book is 'Dune' by Frank Herbert.",
+        "query": "What novel does the user like best?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.6528,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.6528
+      },
+      {
+        "id": "fact_17",
+        "fact": "The user has two children: a son named Leo and a daughter named Ava.",
+        "query": "What are the names of the user's kids?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.6908,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.6908
+      },
+      {
+        "id": "fact_18",
+        "fact": "The user is saving money to buy a telescope for stargazing.",
+        "query": "What astronomy equipment does the user want to purchase?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.6367,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.6367
+      },
+      {
+        "id": "fact_19",
+        "fact": "The user's doctor recommended reducing salt intake and walking daily.",
+        "query": "What health advice did the user receive from their physician?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.4602,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.4602
+      },
+      {
+        "id": "fact_20",
+        "fact": "The user speaks English, Spanish, and a little Japanese.",
+        "query": "Which languages can the user communicate in?",
+        "keyword_rank": null,
+        "keyword_score": 0.0,
+        "semantic_rank": 1,
+        "semantic_score": 0.6601,
+        "semantic_summary_rank": 1,
+        "semantic_summary_score": 0.6601
+      }
+    ]
+  },
+  "phase8_comparison": {
+    "phase8_demo_recall_hit_rate": 0.5,
+    "phase9_demo_recall_hit_rate": 0.75,
+    "gain": 0.25
+  }
+}

@@ -1,0 +1,884 @@
+{
+  "verdict": "Dynamic retrieval saves 41.2% tokens vs trimming-only at F1 1.00 (trimming 0.52); compaction saves 26.1%.",
+  "summary": {
+    "num_questions": 12,
+    "tokenizer": "bpe",
+    "trimming_only_mean_tokens": 761.0,
+    "trimming_only_mean_f1": 0.5194442174158199,
+    "compaction_mean_tokens": 562.1666666666666,
+    "compaction_token_savings": 0.2612790188348665,
+    "compaction_mean_f1": 0.5194442174158199,
+    "dynamic_mean_tokens": 447.75,
+    "dynamic_token_savings": 0.41162943495400783,
+    "dynamic_mean_f1": 1.0,
+    "dynamic_mixed_token_savings": 0.4503299604047515,
+    "dynamic_mixed_skip_rate": 0.25,
+    "best_quality_strategy": "dynamic_retrieval",
+    "best_savings_strategy": "dynamic_retrieval"
+  },
+  "config": {
+    "corpus_dir": "data/phase7/corpus",
+    "tokenizer_path": "data/phase2/tokenizer.json",
+    "num_questions": 12,
+    "seed": 1337,
+    "strategies": {
+      "trimming_only": {
+        "strategy": "trimming_only",
+        "history_budget": 300,
+        "doc_budget": 300,
+        "top_k": 3,
+        "max_doc_tokens": 100,
+        "keep_recent": 2,
+        "compress_docs": false,
+        "skip_retrieval": false,
+        "system_prompt": "You are StoryDesk, a careful assistant for a small library of stories. Answer using only the provided documents."
+      },
+      "compaction": {
+        "strategy": "compaction",
+        "history_budget": 120,
+        "doc_budget": 300,
+        "top_k": 3,
+        "max_doc_tokens": 100,
+        "keep_recent": 2,
+        "compress_docs": false,
+        "skip_retrieval": false,
+        "system_prompt": "You are StoryDesk, a careful assistant for a small library of stories. Answer using only the provided documents."
+      },
+      "dynamic_retrieval": {
+        "strategy": "dynamic_retrieval",
+        "history_budget": 120,
+        "doc_budget": 200,
+        "top_k": 2,
+        "max_doc_tokens": 100,
+        "keep_recent": 2,
+        "compress_docs": true,
+        "skip_retrieval": true,
+        "system_prompt": "You are StoryDesk, a careful assistant for a small library of stories. Answer using only the provided documents."
+      }
+    }
+  },
+  "qa_set": [
+    {
+      "question": "Which story mentions T-Rex and a long-necked dinosaur?",
+      "relevant_doc_ids": [
+        "story_033"
+      ],
+      "answer": "He saw a big T-Rex and a long-necked dinosaur."
+    },
+    {
+      "question": "Which story mentions Anna's aunt would stir different?",
+      "relevant_doc_ids": [
+        "story_015"
+      ],
+      "answer": "Every day, Anna's aunt would stir different ingredients in a pot."
+    },
+    {
+      "question": "Which story mentions long line of children waiting?",
+      "relevant_doc_ids": [
+        "story_032"
+      ],
+      "answer": "They wanted to try it, but there was a long line of children waiting for their turn."
+    },
+    {
+      "question": "Which story mentions baked cookies in the oven?",
+      "relevant_doc_ids": [
+        "story_009"
+      ],
+      "answer": "Later, Tim and his mom baked cookies in the oven."
+    },
+    {
+      "question": "Which story mentions There's nothing to be afraid?",
+      "relevant_doc_ids": [
+        "story_005"
+      ],
+      "answer": "There's nothing to be afraid of in this forest."
+    },
+    {
+      "question": "Which story mentions skin glowed a brilliant rainbow?",
+      "relevant_doc_ids": [
+        "story_019"
+      ],
+      "answer": "With the wave of his wand, her skin glowed a brilliant rainbow color and everyone couldn't believe it!"
+    },
+    {
+      "question": "Which story mentions you and our matching cords?",
+      "relevant_doc_ids": [
+        "story_029"
+      ],
+      "answer": "I would love to play with you and our matching cords."
+    },
+    {
+      "question": "Which story mentions Kim searched and searched but?",
+      "relevant_doc_ids": [
+        "story_030"
+      ],
+      "answer": "Kim searched and searched, but she could not find a home as nice as the old tree."
+    },
+    {
+      "question": "Which story mentions loyal and loving companion anyone?",
+      "relevant_doc_ids": [
+        "story_028"
+      ],
+      "answer": "She soon learned that Dusty was the most loyal and loving companion anyone could ask for."
+    },
+    {
+      "question": "Which story mentions dangerous river that Sam's mom?",
+      "relevant_doc_ids": [
+        "story_008"
+      ],
+      "answer": "As they played, they saw the dangerous river that Sam's mom had told him about."
+    },
+    {
+      "question": "Which story mentions can't touch my things without?",
+      "relevant_doc_ids": [
+        "story_002"
+      ],
+      "answer": "You can't touch my things without asking."
+    },
+    {
+      "question": "Which story mentions network of roads and tracks?",
+      "relevant_doc_ids": [
+        "story_016"
+      ],
+      "answer": "She wanted to make a big network of roads and tracks for her toys to play on."
+    }
+  ],
+  "strategies": {
+    "trimming_only": {
+      "strategy": "trimming_only",
+      "config": {
+        "strategy": "trimming_only",
+        "history_budget": 300,
+        "doc_budget": 300,
+        "top_k": 3,
+        "max_doc_tokens": 100,
+        "keep_recent": 2,
+        "compress_docs": false,
+        "skip_retrieval": false,
+        "system_prompt": "You are StoryDesk, a careful assistant for a small library of stories. Answer using only the provided documents."
+      },
+      "num_queries": 12,
+      "mean_tokens": 761.0,
+      "mean_history_tokens": 290.0,
+      "mean_doc_tokens": 297.8333333333333,
+      "mean_f1": 0.5194442174158199,
+      "exact_match_rate": 0.3333333333333333,
+      "retrieval_hit_rate": 1.0,
+      "skip_rate": 0.0,
+      "records": [
+        {
+          "question": "Which story mentions T-Rex and a long-necked dinosaur?",
+          "answer": "He saw a big T-Rex and",
+          "reference": "He saw a big T-Rex and a long-necked dinosaur.",
+          "f1": 0.7777777777777778,
+          "retrieval_hit": true,
+          "tokens": 772,
+          "history_tokens": 295,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_033",
+            "story_031",
+            "story_003"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions Anna's aunt would stir different?",
+          "answer": "Every day, Anna's aunt would stir different ingredients in a pot.",
+          "reference": "Every day, Anna's aunt would stir different ingredients in a pot.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 764,
+          "history_tokens": 291,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_015",
+            "story_031",
+            "story_006"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions long line of children waiting?",
+          "answer": "They wanted to try it, but there was a long line of children waiting for their turn.",
+          "reference": "They wanted to try it, but there was a long line of children waiting for their turn.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 760,
+          "history_tokens": 289,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_032",
+            "story_031",
+            "story_003"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions baked cookies in the oven?",
+          "answer": "Tim saw the oven was open, so he zipped to his mom and said, \"Look, I found a bug!",
+          "reference": "Later, Tim and his mom baked cookies in the oven.",
+          "f1": 0.41379310344827586,
+          "retrieval_hit": true,
+          "tokens": 757,
+          "history_tokens": 288,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_009",
+            "story_031",
+            "story_017"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions There's nothing to be afraid?",
+          "answer": "There's nothing to be afraid of in this forest.",
+          "reference": "There's nothing to be afraid of in this forest.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 760,
+          "history_tokens": 289,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_005",
+            "story_031",
+            "story_001"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions skin glowed a brilliant rainbow?",
+          "answer": "She had the most beautiful skin, not like anyone else's.",
+          "reference": "With the wave of his wand, her skin glowed a brilliant rainbow color and everyone couldn't believe it!",
+          "f1": 0.14285714285714285,
+          "retrieval_hit": true,
+          "tokens": 766,
+          "history_tokens": 293,
+          "doc_tokens": 297,
+          "doc_ids": [
+            "story_019",
+            "story_031",
+            "story_032"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions you and our matching cords?",
+          "answer": "Once upon a time, there was a fancy cat named Lucy.",
+          "reference": "I would love to play with you and our matching cords.",
+          "f1": 0.0,
+          "retrieval_hit": true,
+          "tokens": 761,
+          "history_tokens": 290,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_029",
+            "story_031",
+            "story_024"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions Kim searched and searched but?",
+          "answer": "The hole was the home of two little birds, named Tim and Kim.",
+          "reference": "Kim searched and searched, but she could not find a home as nice as the old tree.",
+          "f1": 0.26666666666666666,
+          "retrieval_hit": true,
+          "tokens": 757,
+          "history_tokens": 288,
+          "doc_tokens": 297,
+          "doc_ids": [
+            "story_030",
+            "story_031",
+            "story_026"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions loyal and loving companion anyone?",
+          "answer": "She had the most beautiful skin, not like anyone else's.",
+          "reference": "She soon learned that Dusty was the most loyal and loving companion anyone could ask for.",
+          "f1": 0.3076923076923077,
+          "retrieval_hit": true,
+          "tokens": 757,
+          "history_tokens": 290,
+          "doc_tokens": 295,
+          "doc_ids": [
+            "story_028",
+            "story_031",
+            "story_019"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions dangerous river that Sam's mom?",
+          "answer": "One day, Sam's mom gave him a yummy treat to share with his friends.",
+          "reference": "As they played, they saw the dangerous river that Sam's mom had told him about.",
+          "f1": 0.20689655172413796,
+          "retrieval_hit": true,
+          "tokens": 760,
+          "history_tokens": 289,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_008",
+            "story_031",
+            "story_020"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions can't touch my things without?",
+          "answer": "Lily and Tom were twins who liked to decorate things.",
+          "reference": "You can't touch my things without asking.",
+          "f1": 0.11764705882352941,
+          "retrieval_hit": true,
+          "tokens": 755,
+          "history_tokens": 287,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_002",
+            "story_031",
+            "story_027"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        },
+        {
+          "question": "Which story mentions network of roads and tracks?",
+          "answer": "She wanted to make a big network of roads and tracks for her toys to play on.",
+          "reference": "She wanted to make a big network of roads and tracks for her toys to play on.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 763,
+          "history_tokens": 291,
+          "doc_tokens": 297,
+          "doc_ids": [
+            "story_016",
+            "story_031",
+            "story_019"
+          ],
+          "skipped_retrieval": false,
+          "summary": ""
+        }
+      ],
+      "token_savings_vs_trimming": 0.0
+    },
+    "compaction": {
+      "strategy": "compaction",
+      "config": {
+        "strategy": "compaction",
+        "history_budget": 120,
+        "doc_budget": 300,
+        "top_k": 3,
+        "max_doc_tokens": 100,
+        "keep_recent": 2,
+        "compress_docs": false,
+        "skip_retrieval": false,
+        "system_prompt": "You are StoryDesk, a careful assistant for a small library of stories. Answer using only the provided documents."
+      },
+      "num_queries": 12,
+      "mean_tokens": 562.1666666666666,
+      "mean_history_tokens": 119.16666666666667,
+      "mean_doc_tokens": 297.8333333333333,
+      "mean_f1": 0.5194442174158199,
+      "exact_match_rate": 0.3333333333333333,
+      "retrieval_hit_rate": 1.0,
+      "skip_rate": 0.0,
+      "records": [
+        {
+          "question": "Which story mentions T-Rex and a long-necked dinosaur?",
+          "answer": "He saw a big T-Rex and",
+          "reference": "He saw a big T-Rex and a long-necked dinosaur.",
+          "f1": 0.7777777777777778,
+          "retrieval_hit": true,
+          "tokens": 565,
+          "history_tokens": 116,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_033",
+            "story_031",
+            "story_003"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions Anna's aunt would stir different?",
+          "answer": "Every day, Anna's aunt would stir different ingredients in a pot.",
+          "reference": "Every day, Anna's aunt would stir different ingredients in a pot.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 564,
+          "history_tokens": 119,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_015",
+            "story_031",
+            "story_006"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions long line of children waiting?",
+          "answer": "They wanted to try it, but there was a long line of children waiting for their turn.",
+          "reference": "They wanted to try it, but there was a long line of children waiting for their turn.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 563,
+          "history_tokens": 120,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_032",
+            "story_031",
+            "story_003"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions baked cookies in the oven?",
+          "answer": "Tim saw the oven was open, so he zipped to his mom and said, \"Look, I found a bug!",
+          "reference": "Later, Tim and his mom baked cookies in the oven.",
+          "f1": 0.41379310344827586,
+          "retrieval_hit": true,
+          "tokens": 561,
+          "history_tokens": 120,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_009",
+            "story_031",
+            "story_017"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions There's nothing to be afraid?",
+          "answer": "There's nothing to be afraid of in this forest.",
+          "reference": "There's nothing to be afraid of in this forest.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 563,
+          "history_tokens": 120,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_005",
+            "story_031",
+            "story_001"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions skin glowed a brilliant rainbow?",
+          "answer": "She had the most beautiful skin, not like anyone else's.",
+          "reference": "With the wave of his wand, her skin glowed a brilliant rainbow color and everyone couldn't believe it!",
+          "f1": 0.14285714285714285,
+          "retrieval_hit": true,
+          "tokens": 565,
+          "history_tokens": 120,
+          "doc_tokens": 297,
+          "doc_ids": [
+            "story_019",
+            "story_031",
+            "story_032"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions you and our matching cords?",
+          "answer": "Once upon a time, there was a fancy cat named Lucy.",
+          "reference": "I would love to play with you and our matching cords.",
+          "f1": 0.0,
+          "retrieval_hit": true,
+          "tokens": 561,
+          "history_tokens": 118,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_029",
+            "story_031",
+            "story_024"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions Kim searched and searched but?",
+          "answer": "The hole was the home of two little birds, named Tim and Kim.",
+          "reference": "Kim searched and searched, but she could not find a home as nice as the old tree.",
+          "f1": 0.26666666666666666,
+          "retrieval_hit": true,
+          "tokens": 561,
+          "history_tokens": 120,
+          "doc_tokens": 297,
+          "doc_ids": [
+            "story_030",
+            "story_031",
+            "story_026"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions loyal and loving companion anyone?",
+          "answer": "She had the most beautiful skin, not like anyone else's.",
+          "reference": "She soon learned that Dusty was the most loyal and loving companion anyone could ask for.",
+          "f1": 0.3076923076923077,
+          "retrieval_hit": true,
+          "tokens": 557,
+          "history_tokens": 118,
+          "doc_tokens": 295,
+          "doc_ids": [
+            "story_028",
+            "story_031",
+            "story_019"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions dangerous river that Sam's mom?",
+          "answer": "One day, Sam's mom gave him a yummy treat to share with his friends.",
+          "reference": "As they played, they saw the dangerous river that Sam's mom had told him about.",
+          "f1": 0.20689655172413796,
+          "retrieval_hit": true,
+          "tokens": 563,
+          "history_tokens": 120,
+          "doc_tokens": 299,
+          "doc_ids": [
+            "story_008",
+            "story_031",
+            "story_020"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions can't touch my things without?",
+          "answer": "Lily and Tom were twins who liked to decorate things.",
+          "reference": "You can't touch my things without asking.",
+          "f1": 0.11764705882352941,
+          "retrieval_hit": true,
+          "tokens": 560,
+          "history_tokens": 120,
+          "doc_tokens": 298,
+          "doc_ids": [
+            "story_002",
+            "story_031",
+            "story_027"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions network of roads and tracks?",
+          "answer": "She wanted to make a big network of roads and tracks for her toys to play on.",
+          "reference": "She wanted to make a big network of roads and tracks for her toys to play on.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 563,
+          "history_tokens": 119,
+          "doc_tokens": 297,
+          "doc_ids": [
+            "story_016",
+            "story_031",
+            "story_019"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        }
+      ],
+      "token_savings_vs_trimming": 0.2612790188348665
+    },
+    "dynamic_retrieval": {
+      "strategy": "dynamic_retrieval",
+      "config": {
+        "strategy": "dynamic_retrieval",
+        "history_budget": 120,
+        "doc_budget": 200,
+        "top_k": 2,
+        "max_doc_tokens": 100,
+        "keep_recent": 2,
+        "compress_docs": true,
+        "skip_retrieval": true,
+        "system_prompt": "You are StoryDesk, a careful assistant for a small library of stories. Answer using only the provided documents."
+      },
+      "num_queries": 12,
+      "mean_tokens": 447.75,
+      "mean_history_tokens": 119.16666666666667,
+      "mean_doc_tokens": 195.41666666666666,
+      "mean_f1": 1.0,
+      "exact_match_rate": 1.0,
+      "retrieval_hit_rate": 1.0,
+      "skip_rate": 0.0,
+      "records": [
+        {
+          "question": "Which story mentions T-Rex and a long-necked dinosaur?",
+          "answer": "He saw a big T-Rex and a long-necked dinosaur.",
+          "reference": "He saw a big T-Rex and a long-necked dinosaur.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 450,
+          "history_tokens": 116,
+          "doc_tokens": 196,
+          "doc_ids": [
+            "story_033",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions Anna's aunt would stir different?",
+          "answer": "Every day, Anna's aunt would stir different ingredients in a pot.",
+          "reference": "Every day, Anna's aunt would stir different ingredients in a pot.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 447,
+          "history_tokens": 119,
+          "doc_tokens": 195,
+          "doc_ids": [
+            "story_015",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions long line of children waiting?",
+          "answer": "They wanted to try it, but there was a long line of children waiting for their turn.",
+          "reference": "They wanted to try it, but there was a long line of children waiting for their turn.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 449,
+          "history_tokens": 120,
+          "doc_tokens": 197,
+          "doc_ids": [
+            "story_032",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions baked cookies in the oven?",
+          "answer": "Later, Tim and his mom baked cookies in the oven.",
+          "reference": "Later, Tim and his mom baked cookies in the oven.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 442,
+          "history_tokens": 120,
+          "doc_tokens": 191,
+          "doc_ids": [
+            "story_009",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions There's nothing to be afraid?",
+          "answer": "There's nothing to be afraid of in this forest.",
+          "reference": "There's nothing to be afraid of in this forest.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 449,
+          "history_tokens": 120,
+          "doc_tokens": 196,
+          "doc_ids": [
+            "story_005",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions skin glowed a brilliant rainbow?",
+          "answer": "With the wave of his wand, her skin glowed a brilliant rainbow color and everyone couldn't believe it!",
+          "reference": "With the wave of his wand, her skin glowed a brilliant rainbow color and everyone couldn't believe it!",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 453,
+          "history_tokens": 120,
+          "doc_tokens": 196,
+          "doc_ids": [
+            "story_019",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions you and our matching cords?",
+          "answer": "I would love to play with you and our matching cords.",
+          "reference": "I would love to play with you and our matching cords.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 449,
+          "history_tokens": 118,
+          "doc_tokens": 197,
+          "doc_ids": [
+            "story_029",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions Kim searched and searched but?",
+          "answer": "Kim searched and searched, but she could not find a home as nice as the old tree.",
+          "reference": "Kim searched and searched, but she could not find a home as nice as the old tree.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 449,
+          "history_tokens": 120,
+          "doc_tokens": 198,
+          "doc_ids": [
+            "story_030",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions loyal and loving companion anyone?",
+          "answer": "She soon learned that Dusty was the most loyal and loving companion anyone could ask for.",
+          "reference": "She soon learned that Dusty was the most loyal and loving companion anyone could ask for.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 439,
+          "history_tokens": 118,
+          "doc_tokens": 189,
+          "doc_ids": [
+            "story_028",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions dangerous river that Sam's mom?",
+          "answer": "As they played, they saw the dangerous river that Sam's mom had told him about.",
+          "reference": "As they played, they saw the dangerous river that Sam's mom had told him about.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 450,
+          "history_tokens": 120,
+          "doc_tokens": 198,
+          "doc_ids": [
+            "story_008",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions can't touch my things without?",
+          "answer": "You can't touch my things without asking.",
+          "reference": "You can't touch my things without asking.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 445,
+          "history_tokens": 120,
+          "doc_tokens": 195,
+          "doc_ids": [
+            "story_002",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        },
+        {
+          "question": "Which story mentions network of roads and tracks?",
+          "answer": "She wanted to make a big network of roads and tracks for her toys to play on.",
+          "reference": "She wanted to make a big network of roads and tracks for her toys to play on.",
+          "f1": 1.0,
+          "retrieval_hit": true,
+          "tokens": 451,
+          "history_tokens": 119,
+          "doc_tokens": 197,
+          "doc_ids": [
+            "story_016",
+            "story_031"
+          ],
+          "skipped_retrieval": false,
+          "summary": "What kinds of stories are in the library? Earlier we talked about a dog in the park. Can you remind me what tools you have? I will ask about specific stories next. Ask about any character, object, or event and I will look it up in the library. One more thing: please keep answers short and grounded."
+        }
+      ],
+      "token_savings_vs_trimming": 0.41162943495400783
+    }
+  },
+  "mixed": {
+    "trimming_only": {
+      "strategy": "trimming_only",
+      "num_queries": 16,
+      "mean_tokens": 710.3125,
+      "skip_rate": 0.0,
+      "skipped": 0,
+      "token_savings_vs_trimming": 0.0
+    },
+    "compaction": {
+      "strategy": "compaction",
+      "num_queries": 16,
+      "mean_tokens": 509.6875,
+      "skip_rate": 0.0,
+      "skipped": 0,
+      "token_savings_vs_trimming": 0.2824461064672239
+    },
+    "dynamic_retrieval": {
+      "strategy": "dynamic_retrieval",
+      "num_queries": 16,
+      "mean_tokens": 390.4375,
+      "skip_rate": 0.25,
+      "skipped": 4,
+      "token_savings_vs_trimming": 0.4503299604047515
+    }
+  },
+  "examples": [
+    {
+      "question": "Which story mentions T-Rex and a long-necked dinosaur?",
+      "answer": "He saw a big T-Rex and a long-necked dinosaur.",
+      "reference": "He saw a big T-Rex and a long-necked dinosaur.",
+      "f1": 1.0,
+      "tokens": 450,
+      "doc_ids": [
+        "story_033",
+        "story_031"
+      ]
+    },
+    {
+      "question": "Which story mentions Anna's aunt would stir different?",
+      "answer": "Every day, Anna's aunt would stir different ingredients in a pot.",
+      "reference": "Every day, Anna's aunt would stir different ingredients in a pot.",
+      "f1": 1.0,
+      "tokens": 447,
+      "doc_ids": [
+        "story_015",
+        "story_031"
+      ]
+    },
+    {
+      "question": "Which story mentions long line of children waiting?",
+      "answer": "They wanted to try it, but there was a long line of children waiting for their turn.",
+      "reference": "They wanted to try it, but there was a long line of children waiting for their turn.",
+      "f1": 1.0,
+      "tokens": 449,
+      "doc_ids": [
+        "story_032",
+        "story_031"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,387 @@
+{
+  "verdict": "On 40 ARC-Easy questions, direct 67.5%, CoT 20.0%, self-consistency 25.0%, verifier 27.5%; best direct at 67.5% for 4,048 tokens.",
+  "summary": {
+    "num_questions": 40,
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "best_method": "direct",
+    "best_accuracy": 0.675,
+    "direct_accuracy": 0.675,
+    "cot_accuracy": 0.2,
+    "self_consistency_accuracy": 0.25,
+    "verifier_accuracy": 0.275,
+    "thinking_budget_accuracies": {
+      "32": 0.275,
+      "128": 0.2,
+      "256": 0.5
+    },
+    "direct_total_tokens": 4048,
+    "cot_total_tokens": 9604,
+    "self_consistency_total_tokens": 48020,
+    "verifier_total_tokens": 21000,
+    "total_elapsed_s": 191.40442349994555
+  },
+  "config": {
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "cuda",
+    "num_questions": 40,
+    "seed": 1337,
+    "k": 5,
+    "direct_max_new_tokens": 32,
+    "cot_max_new_tokens": 128,
+    "verifier_max_new_tokens": 64,
+    "budgets": [
+      32,
+      128,
+      256
+    ],
+    "sample_temperature": 0.7,
+    "sample_top_p": 0.9,
+    "batch_size": 32
+  },
+  "methods": {
+    "direct": {
+      "method": "direct",
+      "n": 40,
+      "correct": 27,
+      "accuracy": 0.675,
+      "accuracy_ci_low": 0.525,
+      "accuracy_ci_high": 0.8,
+      "prompt_tokens": 3964,
+      "completion_tokens": 84,
+      "total_tokens": 4048,
+      "mean_tokens_per_question": 101.2,
+      "elapsed_s": 4.15694130002521,
+      "tokens_per_s": 973.7929183593358,
+      "max_new_tokens": 32
+    },
+    "cot": {
+      "method": "cot",
+      "n": 40,
+      "correct": 8,
+      "accuracy": 0.2,
+      "accuracy_ci_low": 0.075,
+      "accuracy_ci_high": 0.325,
+      "prompt_tokens": 4484,
+      "completion_tokens": 5120,
+      "total_tokens": 9604,
+      "mean_tokens_per_question": 240.1,
+      "elapsed_s": 18.468425999977626,
+      "tokens_per_s": 520.0226592137108,
+      "max_new_tokens": 128
+    },
+    "self_consistency": {
+      "method": "self_consistency",
+      "n": 40,
+      "correct": 10,
+      "accuracy": 0.25,
+      "accuracy_ci_low": 0.125,
+      "accuracy_ci_high": 0.4,
+      "prompt_tokens": 22420,
+      "completion_tokens": 25600,
+      "total_tokens": 48020,
+      "mean_tokens_per_question": 1200.5,
+      "elapsed_s": 120.41107330005616,
+      "tokens_per_s": 398.8005312463036,
+      "k": 5,
+      "max_new_tokens": 128,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "vote_agreement": 0.35
+    },
+    "verifier_loop": {
+      "method": "verifier_loop",
+      "n": 40,
+      "correct": 11,
+      "accuracy": 0.275,
+      "accuracy_ci_low": 0.15,
+      "accuracy_ci_high": 0.425,
+      "prompt_tokens": 15004,
+      "completion_tokens": 5996,
+      "total_tokens": 21000,
+      "mean_tokens_per_question": 525.0,
+      "elapsed_s": 25.930351299932227,
+      "tokens_per_s": 809.8617622683302,
+      "candidate_max_new_tokens": 128,
+      "verifier_max_new_tokens": 64,
+      "candidate_accuracy": 0.2,
+      "revision_rate": 0.175
+    }
+  },
+  "thinking_budget": {
+    "32": {
+      "method": "thinking_budget_32",
+      "n": 40,
+      "correct": 11,
+      "accuracy": 0.275,
+      "accuracy_ci_low": 0.15,
+      "accuracy_ci_high": 0.425,
+      "prompt_tokens": 4484,
+      "completion_tokens": 1280,
+      "total_tokens": 5764,
+      "mean_tokens_per_question": 144.1,
+      "elapsed_s": 4.396157000097446,
+      "tokens_per_s": 1311.1451660785167,
+      "max_new_tokens": 32
+    },
+    "128": {
+      "method": "thinking_budget_128",
+      "n": 40,
+      "correct": 8,
+      "accuracy": 0.2,
+      "accuracy_ci_low": 0.075,
+      "accuracy_ci_high": 0.325,
+      "prompt_tokens": 4484,
+      "completion_tokens": 5120,
+      "total_tokens": 9604,
+      "mean_tokens_per_question": 240.1,
+      "elapsed_s": 18.468425999977626,
+      "tokens_per_s": 520.0226592137108,
+      "max_new_tokens": 128
+    },
+    "256": {
+      "method": "thinking_budget_256",
+      "n": 40,
+      "correct": 20,
+      "accuracy": 0.5,
+      "accuracy_ci_low": 0.35,
+      "accuracy_ci_high": 0.65,
+      "prompt_tokens": 4484,
+      "completion_tokens": 9291,
+      "total_tokens": 13775,
+      "mean_tokens_per_question": 344.375,
+      "elapsed_s": 36.41315949999262,
+      "tokens_per_s": 378.29730210592663,
+      "max_new_tokens": 256
+    }
+  },
+  "accuracy_vs_compute": [
+    {
+      "method": "direct",
+      "accuracy": 0.675,
+      "total_tokens": 4048,
+      "mean_tokens_per_question": 101.2,
+      "elapsed_s": 4.15694130002521,
+      "tokens_per_s": 973.7929183593358
+    },
+    {
+      "method": "thinking_budget_256",
+      "accuracy": 0.5,
+      "total_tokens": 13775,
+      "mean_tokens_per_question": 344.375,
+      "elapsed_s": 36.41315949999262,
+      "tokens_per_s": 378.29730210592663
+    },
+    {
+      "method": "thinking_budget_32",
+      "accuracy": 0.275,
+      "total_tokens": 5764,
+      "mean_tokens_per_question": 144.1,
+      "elapsed_s": 4.396157000097446,
+      "tokens_per_s": 1311.1451660785167
+    },
+    {
+      "method": "verifier_loop",
+      "accuracy": 0.275,
+      "total_tokens": 21000,
+      "mean_tokens_per_question": 525.0,
+      "elapsed_s": 25.930351299932227,
+      "tokens_per_s": 809.8617622683302
+    },
+    {
+      "method": "self_consistency",
+      "accuracy": 0.25,
+      "total_tokens": 48020,
+      "mean_tokens_per_question": 1200.5,
+      "elapsed_s": 120.41107330005616,
+      "tokens_per_s": 398.8005312463036
+    },
+    {
+      "method": "cot",
+      "accuracy": 0.2,
+      "total_tokens": 9604,
+      "mean_tokens_per_question": 240.1,
+      "elapsed_s": 18.468425999977626,
+      "tokens_per_s": 520.0226592137108
+    },
+    {
+      "method": "thinking_budget_128",
+      "accuracy": 0.2,
+      "total_tokens": 9604,
+      "mean_tokens_per_question": 240.1,
+      "elapsed_s": 18.468425999977626,
+      "tokens_per_s": 520.0226592137108
+    }
+  ],
+  "samples": [
+    {
+      "id": "ACTAAP_2007_7_33",
+      "question": "What is one way to help slow down or stop the greenhouse effect?",
+      "answer": "D",
+      "direct_pred": "D",
+      "cot_pred": "A",
+      "self_consistency_pred": "A",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "A",
+        "256": "C"
+      },
+      "direct_text": "D",
+      "cot_text": "To determine the correct answer, let's analyze each option:\n\nA. Find new coal resources in the earth - This would lead to an increase in carbon dioxide emissions and exacerbate the greenhouse effect. It does not address slowing down or stopping the greenhouse effect.\n\nB. Clean up the litter in neigh",
+      "verifier_text": "A. Clean up the litter in neighborhoods"
+    },
+    {
+      "id": "Mercury_7221393",
+      "question": "Which substance is composed of only one type of atom?",
+      "answer": "B",
+      "direct_pred": "D",
+      "cot_pred": "A",
+      "self_consistency_pred": "A",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "A",
+        "256": "D"
+      },
+      "direct_text": "D",
+      "cot_text": "To determine which substance is composed of only one type of atom, let's analyze each option:\n\nA. Water (H₂O)\n- Water consists of hydrogen and oxygen atoms bonded together.\n- This means it has two types of atoms in its composition.\n\nB. Gold (Au)\n- Gold is an element with a unique structure where all",
+      "verifier_text": "A. water"
+    },
+    {
+      "id": "Mercury_7007438",
+      "question": "As an object falls, air resistance gradually increases until it is equal with the pull of gravity. This effect is called",
+      "answer": "D",
+      "direct_pred": "D",
+      "cot_pred": "B",
+      "self_consistency_pred": "A",
+      "verifier_pred": "B",
+      "thinking_budget_preds": {
+        "32": null,
+        "128": "B",
+        "256": "D"
+      },
+      "direct_text": "D",
+      "cot_text": "To determine the correct answer, let's analyze each option in relation to the concept of air resistance and its relationship to gravitational force:\n\n1. **Final Velocity (Option A)**:\n   - Final velocity refers to the speed at which an object comes to rest after being subjected to constant accelerat",
+      "verifier_text": "The proposed answer is B. Initial velocity."
+    },
+    {
+      "id": "Mercury_7008383",
+      "question": "Which process moves water from the oceans to the atmosphere?",
+      "answer": "C",
+      "direct_pred": "C",
+      "cot_pred": "A",
+      "self_consistency_pred": "A",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "A",
+        "256": "C"
+      },
+      "direct_text": "C",
+      "cot_text": "To determine which process moves water from the oceans to the atmosphere, let's analyze each option:\n\nA. Condensation - This is the process where water vapor in the air cools and turns into liquid droplets. It does not move water from one place to another; it simply changes the state of water.\n\nB. T",
+      "verifier_text": "The proposed answer \"A\" is correct. Evaporation is the process that moves water from the oceans to the atmosphere."
+    },
+    {
+      "id": "Mercury_SC_408747",
+      "question": "Which source of energy is nonrenewable?",
+      "answer": "A",
+      "direct_pred": "A",
+      "cot_pred": "A",
+      "self_consistency_pred": "A",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "A",
+        "256": "A"
+      },
+      "direct_text": "A",
+      "cot_text": "To determine which source of energy is nonrenewable, let's analyze each option:\n\nA. Coal - This is a fossil fuel derived from ancient plants and animals that have been buried deep in the Earth for millions of years. While coal can be mined and used again, it is not renewable because it depletes over",
+      "verifier_text": "A."
+    },
+    {
+      "id": "Mercury_7075180",
+      "question": "A paramecium is an example of",
+      "answer": "A",
+      "direct_pred": "A",
+      "cot_pred": "D",
+      "self_consistency_pred": "C",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "D",
+        "256": "A"
+      },
+      "direct_text": "A",
+      "cot_text": "To determine which option best describes a paramecium, let's consider each choice:\n\nA. A single-celled organism:\n- Paramecia are indeed single-celled organisms. They consist of one cell that contains all the genetic material and functions necessary for life.\n\nB. Multiple organisms:\n- While paramecia",
+      "verifier_text": "A paramecium is an example of **A. a single-celled organism**."
+    },
+    {
+      "id": "Mercury_SC_405496",
+      "question": "Rock layers with sand-sized particles were most likely deposited by",
+      "answer": "A",
+      "direct_pred": "B",
+      "cot_pred": "A",
+      "self_consistency_pred": "C",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "A",
+        "256": "B"
+      },
+      "direct_text": "B",
+      "cot_text": "To determine which option is most likely responsible for depositing rock layers containing sand-sized particles, let's analyze each option:\n\nA. Wind - Wind erosion can transport and deposit small particles like sand, but it doesn't typically create large-scale deposits of sand-sized particles over l",
+      "verifier_text": "A. wind"
+    },
+    {
+      "id": "Mercury_SC_402983",
+      "question": "What is the first thing a student should do before starting an experiment?",
+      "answer": "A",
+      "direct_pred": "A",
+      "cot_pred": "A",
+      "self_consistency_pred": "A",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "A",
+        "256": "C"
+      },
+      "direct_text": "A",
+      "cot_text": "To determine the correct answer, let's analyze each option:\n\nA. Read all the directions - This is important but not necessarily the first thing a student should do before starting an experiment. While reading the instructions is crucial for understanding the protocol and safety guidelines, it doesn'",
+      "verifier_text": "The first thing a student should do before starting an experiment is \"read all the directions.\""
+    },
+    {
+      "id": "Mercury_410702",
+      "question": "The length of a year on Earth is a little over 365 days. The length of a year on a planet is best described as the time it takes for which to occur?",
+      "answer": "A",
+      "direct_pred": "C",
+      "cot_pred": "B",
+      "self_consistency_pred": "C",
+      "verifier_pred": "B",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "B",
+        "256": "D"
+      },
+      "direct_text": "C",
+      "cot_text": "To determine the correct answer, let's analyze each option in relation to the length of a year on Earth and on a planet:\n\n1. **Option A: The planet to revolve once around the Sun**\n   - This describes the rotation period of a planet around its own center.\n   - On Earth, this would be approximately 2",
+      "verifier_text": "The length of a year on a planet is best described as the time it takes for the planets to complete a full cycle."
+    },
+    {
+      "id": "Mercury_7083773",
+      "question": "When a molecule is separated into its component parts, it forms",
+      "answer": "B",
+      "direct_pred": "A",
+      "cot_pred": "A",
+      "self_consistency_pred": "A",
+      "verifier_pred": "A",
+      "thinking_budget_preds": {
+        "32": "A",
+        "128": "A",
+        "256": "B"
+      },
+      "direct_text": "A",
+      "cot_text": "To determine which option correctly describes how molecules are broken down to form their components, let's analyze each choice:\n\nA. Compounds:\n- A compound is a substance formed when two or more different elements combine in a fixed ratio and at a fixed temperature and pressure.\n- This description ",
+      "verifier_text": "The proposed answer \"A\" is incorrect because it incorrectly states that compounds are formed from molecules. The correct answer should describe how molecules are broken down into their constituent parts, specifically atoms."
+    }
+  ]
+}

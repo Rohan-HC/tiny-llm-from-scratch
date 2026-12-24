@@ -1,0 +1,1074 @@
+{
+  "verdict": "Full FT name accuracy 95.4% with forgetting delta +1.9126 vs LoRA 93.6% / +0.2917; DPO accuracy 94.5% vs SFT 93.6% (win rate 96.6%); GRPO accuracy 88.7% -> 87.8%.",
+  "summary": {
+    "full_finetune_name_accuracy": 0.9541284403669725,
+    "full_finetune_val_loss_before": 2.0574714803695677,
+    "full_finetune_val_loss_after": 3.9700456047058106,
+    "full_finetune_forgetting_delta": 1.9125741243362429,
+    "lora_name_accuracy": 0.9357798165137615,
+    "lora_val_loss_before": 2.0574714803695677,
+    "lora_val_loss_after": 2.349129948616028,
+    "lora_forgetting_delta": 0.29165846824646025,
+    "dpo_sft_accuracy": 0.9357798165137615,
+    "dpo_accuracy": 0.944954128440367,
+    "dpo_sft_preference_accuracy": 0.9969419240951538,
+    "dpo_preference_accuracy": 0.9969419240951538,
+    "dpo_win_rate_vs_sft": 0.966360867023468,
+    "dpo_margin_delta": 1.236175537109375,
+    "grpo_accuracy_before": 0.8868501529051988,
+    "grpo_accuracy_after": 0.8776758409785933,
+    "grpo_sampled_reward_before": 0.8203125,
+    "grpo_sampled_reward_after": 0.84375,
+    "grpo_mean_kl_to_ref": 0.015090882222793311,
+    "grpo_skipped_iterations": 13
+  },
+  "config": {
+    "base_checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "cleaned_dir": "data/cleaned",
+    "data_dir": "data/phase2/clean",
+    "full_steps": 300,
+    "lora_steps": 300,
+    "sft_steps": 300,
+    "dpo_steps": 100,
+    "grpo_init_steps": 100,
+    "grpo_iters": 30,
+    "grpo_prompts_per_iter": 4,
+    "grpo_group_size": 4,
+    "grpo_epochs": 2,
+    "grpo_max_new_tokens": 8,
+    "grpo_temperature": 1.0,
+    "grpo_top_k": null,
+    "grpo_top_p": 0.95,
+    "grpo_lr": 0.0005,
+    "grpo_init_lr": 0.001,
+    "grpo_kl_beta": 0.05,
+    "grpo_clip_eps": 0.2,
+    "grpo_eval_prompts": 32,
+    "batch_size": 16,
+    "lr": 0.001,
+    "dpo_lr": 2e-05,
+    "dpo_beta": 0.1,
+    "weight_decay": 0.0,
+    "eval_interval": 100,
+    "max_train": 4000,
+    "max_eval": 1000,
+    "max_new_tokens": 8,
+    "max_pairs": 1000,
+    "val_batches": 50,
+    "val_batch_size": 32,
+    "seed": 1337,
+    "device": "cuda"
+  },
+  "task": {
+    "name": "name_extraction",
+    "question": "What is the name of the character?",
+    "n_train": 2792,
+    "n_eval": 327,
+    "avg_prompt_tokens": 47.79865341455595,
+    "avg_target_tokens": 3.5469701827508815,
+    "unique_train_names": 462,
+    "unique_eval_names": 153,
+    "majority_name": "Amy",
+    "majority_baseline_accuracy": 0.01529051987767584
+  },
+  "full_finetune": {
+    "config": {
+      "steps": 300,
+      "batch_size": 16,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "eval_interval": 100,
+      "max_new_tokens": 8,
+      "val_batches": 50,
+      "val_batch_size": 32,
+      "seed": 1337,
+      "device": "cuda"
+    },
+    "model": {
+      "total_params": 940800,
+      "trainable_params": 940800
+    },
+    "before": {
+      "name_accuracy": 0.0,
+      "name_target_loss": 4.192236224742124,
+      "name_target_perplexity": 66.17059796234217,
+      "val_loss": 2.0574714803695677,
+      "val_perplexity": 7.826156181764044
+    },
+    "after": {
+      "name_accuracy": 0.9541284403669725,
+      "name_target_loss": 0.10531624338843605,
+      "name_target_perplexity": 1.1110619207895691,
+      "val_loss": 3.9700456047058106,
+      "val_perplexity": 52.98694723871678
+    },
+    "forgetting": {
+      "val_loss_delta": 1.9125741243362429,
+      "val_perplexity_ratio": 6.77049448133724,
+      "name_accuracy_gain": 0.9541284403669725,
+      "name_target_loss_delta": -4.086919981353688
+    },
+    "best_step": 300,
+    "curve": [
+      {
+        "step": 0,
+        "eval_accuracy": 0.0,
+        "eval_loss": 4.192236224742124,
+        "train_loss": null,
+        "val_loss": 2.0574714803695677
+      },
+      {
+        "step": 100,
+        "eval_accuracy": 0.8623853211009175,
+        "eval_loss": 0.25243209524792626,
+        "train_loss": 0.49412202937528493,
+        "val_loss": 3.5106142139434815
+      },
+      {
+        "step": 200,
+        "eval_accuracy": 0.9204892966360856,
+        "eval_loss": 0.1483690266339284,
+        "train_loss": 0.14684406187850982,
+        "val_loss": 3.9728693389892578
+      },
+      {
+        "step": 300,
+        "eval_accuracy": 0.9541284403669725,
+        "eval_loss": 0.10531624338843605,
+        "train_loss": 0.05705050981603563,
+        "val_loss": 3.9700456047058106
+      }
+    ],
+    "samples": [
+      {
+        "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Pup",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Pup",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Binky",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Binky",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a gloomy day. A little girl named Mia and a little boy named Max were friends.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Mia",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Mia",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "made everyone feel scared. Hurricane wanted to make friends, but nobody would accept it because it was too wild and mean.\nOne day, Hurricane met a small, cheap toy named Cheap Toy.\nQuestion: What is t",
+        "gold": "Cheap",
+        "before_prediction": "\"I'm a magical toy!\"",
+        "after_prediction": "Chir",
+        "before_correct": false,
+        "after_correct": false
+      },
+      {
+        "prompt": "Once upon a time, there was a friendly frog named Fred.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Fred",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Fred",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a lovely little worm named Wiggly.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Wiggly",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Wiggly",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a little girl named Jessica.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jessica",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Jessica",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a little boy named Jake.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jake",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Jake",
+        "before_correct": false,
+        "after_correct": true
+      }
+    ]
+  },
+  "lora": {
+    "config": {
+      "lora_r": 8,
+      "lora_alpha": 16.0,
+      "lora_dropout": 0.0,
+      "target_modules": [
+        "qkv",
+        "proj",
+        "fc"
+      ],
+      "steps": 300,
+      "batch_size": 16,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "eval_interval": 100,
+      "max_new_tokens": 8,
+      "val_batches": 50,
+      "val_batch_size": 32,
+      "seed": 1337,
+      "device": "cuda"
+    },
+    "model": {
+      "total_params": 1006336,
+      "trainable_params": 65536,
+      "trainable_fraction": 0.06512337827524803
+    },
+    "before": {
+      "name_accuracy": 0.0,
+      "name_target_loss": 4.192236224742124,
+      "name_target_perplexity": 66.17059796234217,
+      "val_loss": 2.0574714803695677,
+      "val_perplexity": 7.826156181764044
+    },
+    "after": {
+      "name_accuracy": 0.9357798165137615,
+      "name_target_loss": 0.1405915465608469,
+      "name_target_perplexity": 1.1509544406627852,
+      "val_loss": 2.349129948616028,
+      "val_perplexity": 10.476450707858714
+    },
+    "forgetting": {
+      "val_loss_delta": 0.29165846824646025,
+      "val_perplexity_ratio": 1.3386457495277437,
+      "name_accuracy_gain": 0.9357798165137615,
+      "name_target_loss_delta": -4.051644678181277
+    },
+    "best_step": 300,
+    "curve": [
+      {
+        "step": 0,
+        "eval_accuracy": 0.0,
+        "eval_loss": 4.192236224742124,
+        "train_loss": null,
+        "val_loss": 2.0574714803695677
+      },
+      {
+        "step": 100,
+        "eval_accuracy": 0.8929663608562691,
+        "eval_loss": 0.2003658343342933,
+        "train_loss": 1.001207884065807,
+        "val_loss": 2.280447120666504
+      },
+      {
+        "step": 200,
+        "eval_accuracy": 0.926605504587156,
+        "eval_loss": 0.15309090004981485,
+        "train_loss": 0.12024964476935565,
+        "val_loss": 2.342638921737671
+      },
+      {
+        "step": 300,
+        "eval_accuracy": 0.9357798165137615,
+        "eval_loss": 0.1405915465608469,
+        "train_loss": 0.08520371218211949,
+        "val_loss": 2.349129948616028
+      }
+    ],
+    "samples": [
+      {
+        "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Pup",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Pup",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Binky",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Binky",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a gloomy day. A little girl named Mia and a little boy named Max were friends.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Mia",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Mia",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "made everyone feel scared. Hurricane wanted to make friends, but nobody would accept it because it was too wild and mean.\nOne day, Hurricane met a small, cheap toy named Cheap Toy.\nQuestion: What is t",
+        "gold": "Cheap",
+        "before_prediction": "\"I'm a magical toy!\"",
+        "after_prediction": "Capy",
+        "before_correct": false,
+        "after_correct": false
+      },
+      {
+        "prompt": "Once upon a time, there was a friendly frog named Fred.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Fred",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Fred",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a lovely little worm named Wiggly.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Wiggly",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Wiggly",
+        "before_correct": false,
+        "after_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a little girl named Jessica.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jessica",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Jessa",
+        "before_correct": false,
+        "after_correct": false
+      },
+      {
+        "prompt": "Once upon a time, there was a little boy named Jake.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jake",
+        "before_prediction": "\"I'm going to the park",
+        "after_prediction": "Jake",
+        "before_correct": false,
+        "after_correct": true
+      }
+    ]
+  },
+  "dpo": {
+    "config": {
+      "sft_steps": 300,
+      "dpo_steps": 100,
+      "batch_size": 16,
+      "lr": 0.001,
+      "dpo_lr": 2e-05,
+      "beta": 0.1,
+      "weight_decay": 0.0,
+      "eval_interval": 100,
+      "max_new_tokens": 8,
+      "max_pairs": 1000,
+      "n_train_pairs": 1000,
+      "n_eval_pairs": 327,
+      "seed": 1337,
+      "device": "cuda"
+    },
+    "sft": {
+      "best_step": 300,
+      "accuracy": 0.9357798165137615,
+      "target_loss": 0.1405915465608469,
+      "target_perplexity": 1.1509544406627852,
+      "preference_accuracy": 0.9969419240951538,
+      "mean_margin": 19.101102828979492,
+      "curve": [
+        {
+          "step": 0,
+          "eval_accuracy": 0.0,
+          "eval_loss": 4.192236224742124,
+          "train_loss": null,
+          "val_loss": null
+        },
+        {
+          "step": 100,
+          "eval_accuracy": 0.8929663608562691,
+          "eval_loss": 0.2003658343342933,
+          "train_loss": 1.001207884065807,
+          "val_loss": null
+        },
+        {
+          "step": 200,
+          "eval_accuracy": 0.926605504587156,
+          "eval_loss": 0.15309090004981485,
+          "train_loss": 0.12024964476935565,
+          "val_loss": null
+        },
+        {
+          "step": 300,
+          "eval_accuracy": 0.9357798165137615,
+          "eval_loss": 0.1405915465608469,
+          "train_loss": 0.08520371218211949,
+          "val_loss": null
+        }
+      ]
+    },
+    "dpo": {
+      "accuracy": 0.944954128440367,
+      "target_loss": 0.13986661094744046,
+      "target_perplexity": 1.150120375157762,
+      "preference_accuracy": 0.9969419240951538,
+      "mean_margin": 20.337278366088867,
+      "win_rate_vs_sft": 0.966360867023468,
+      "tie_rate": 0.0,
+      "dpo_loss": 0.6338229775428772,
+      "implicit_reward_accuracy": 0.966360867023468,
+      "curve": [
+        {
+          "step": 0,
+          "train_loss": null,
+          "train_preference_accuracy": null,
+          "train_margin": null,
+          "eval_preference_accuracy": 0.9969419240951538,
+          "eval_margin": 19.101102828979492
+        },
+        {
+          "step": 100,
+          "train_loss": 0.6495004826784134,
+          "train_preference_accuracy": 1.0,
+          "train_margin": 22.420209522247315,
+          "eval_preference_accuracy": 0.9969419240951538,
+          "eval_margin": 20.337278366088867
+        }
+      ]
+    },
+    "comparison": {
+      "accuracy_delta": 0.00917431192660545,
+      "target_loss_delta": -0.0007249356134064466,
+      "preference_accuracy_delta": 0.0,
+      "margin_delta": 1.236175537109375,
+      "win_rate_vs_sft": 0.966360867023468
+    },
+    "samples": [
+      {
+        "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Pup",
+        "sft_prediction": "Pup",
+        "dpo_prediction": "Pup",
+        "sft_correct": true,
+        "dpo_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Binky",
+        "sft_prediction": "Binky",
+        "dpo_prediction": "Binky",
+        "sft_correct": true,
+        "dpo_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a gloomy day. A little girl named Mia and a little boy named Max were friends.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Mia",
+        "sft_prediction": "Mia",
+        "dpo_prediction": "Mia",
+        "sft_correct": true,
+        "dpo_correct": true
+      },
+      {
+        "prompt": "made everyone feel scared. Hurricane wanted to make friends, but nobody would accept it because it was too wild and mean.\nOne day, Hurricane met a small, cheap toy named Cheap Toy.\nQuestion: What is t",
+        "gold": "Cheap",
+        "sft_prediction": "Capy",
+        "dpo_prediction": "Capy",
+        "sft_correct": false,
+        "dpo_correct": false
+      },
+      {
+        "prompt": "Once upon a time, there was a friendly frog named Fred.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Fred",
+        "sft_prediction": "Fred",
+        "dpo_prediction": "Fred",
+        "sft_correct": true,
+        "dpo_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a lovely little worm named Wiggly.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Wiggly",
+        "sft_prediction": "Wiggly",
+        "dpo_prediction": "Wiggly",
+        "sft_correct": true,
+        "dpo_correct": true
+      },
+      {
+        "prompt": "Once upon a time, there was a little girl named Jessica.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jessica",
+        "sft_prediction": "Jessa",
+        "dpo_prediction": "Jessa",
+        "sft_correct": false,
+        "dpo_correct": false
+      },
+      {
+        "prompt": "Once upon a time, there was a little boy named Jake.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jake",
+        "sft_prediction": "Jake",
+        "dpo_prediction": "Jake",
+        "sft_correct": true,
+        "dpo_correct": true
+      }
+    ]
+  },
+  "grpo": {
+    "config": {
+      "init_steps": 100,
+      "grpo_iters": 30,
+      "prompts_per_iter": 4,
+      "group_size": 4,
+      "epochs_per_iter": 2,
+      "max_new_tokens": 8,
+      "temperature": 1.0,
+      "top_k": null,
+      "top_p": 0.95,
+      "lr": 0.0005,
+      "init_lr": 0.001,
+      "weight_decay": 0.0,
+      "clip_eps": 0.2,
+      "kl_beta": 0.05,
+      "batch_size": 16,
+      "eval_interval": 100,
+      "eval_prompts": 32,
+      "seed": 1337,
+      "device": "cuda"
+    },
+    "init_sft": {
+      "best_step": 100,
+      "accuracy": 0.8868501529051988,
+      "target_loss": 0.23016522556389993,
+      "target_perplexity": 1.2588079800063563,
+      "curve": [
+        {
+          "step": 0,
+          "eval_accuracy": 0.0,
+          "eval_loss": 4.192236224742124,
+          "train_loss": null,
+          "val_loss": null
+        },
+        {
+          "step": 100,
+          "eval_accuracy": 0.8868501529051988,
+          "eval_loss": 0.23016522556389993,
+          "train_loss": 0.7242043446749449,
+          "val_loss": null
+        }
+      ]
+    },
+    "before": {
+      "name_accuracy": 0.8868501529051988,
+      "name_target_loss": 0.23016522556389993,
+      "name_target_perplexity": 1.2588079800063563,
+      "sampled_reward": 0.8203125,
+      "sampled_group_std": 0.06765823467065926,
+      "sampled_completion_accuracy": 0.8203125,
+      "mean_kl_to_ref": 0.0
+    },
+    "after": {
+      "name_accuracy": 0.8776758409785933,
+      "name_target_loss": 0.2519070909935246,
+      "name_target_perplexity": 1.2864765064781114,
+      "sampled_reward": 0.84375,
+      "sampled_group_std": 0.06975158773652741,
+      "sampled_completion_accuracy": 0.84375,
+      "mean_kl_to_ref": 0.015090882222793311
+    },
+    "comparison": {
+      "accuracy_delta": -0.00917431192660545,
+      "sampled_reward_delta": 0.0234375,
+      "target_loss_delta": 0.02174186542962467
+    },
+    "updates": 34,
+    "skipped_iterations": 13,
+    "curve": [
+      {
+        "iter": 0,
+        "mean_reward": 0.8125,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": 0.03622820042073727,
+        "mean_kl": 0.000950949136600938,
+        "mean_ratio": 0.9914828982464103,
+        "mean_surrogate": -0.03627574443817139,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 1,
+        "mean_reward": 1.0,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 2,
+        "mean_reward": 0.875,
+        "mean_group_std": 0.125,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": 0.08990352973341942,
+        "mean_kl": 0.0039005352526294943,
+        "mean_ratio": 0.9865402591471769,
+        "mean_surrogate": -0.09009857080420669,
+        "clipped_fraction": 0.05102040816326531
+      },
+      {
+        "iter": 3,
+        "mean_reward": 0.75,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 4,
+        "mean_reward": 0.9375,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": 0.039683686569333076,
+        "mean_kl": 0.0020245873566829796,
+        "mean_ratio": 0.9915588660673662,
+        "mean_surrogate": -0.03978491551948316,
+        "clipped_fraction": 0.030303030303030304
+      },
+      {
+        "iter": 5,
+        "mean_reward": 0.5,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 6,
+        "mean_reward": 0.8125,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.10727431252598763,
+        "mean_kl": 0.004672278376186596,
+        "mean_ratio": 1.0041014709893394,
+        "mean_surrogate": 0.1070406989139669,
+        "clipped_fraction": 0.014705882352941176
+      },
+      {
+        "iter": 7,
+        "mean_reward": 0.875,
+        "mean_group_std": 0.125,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.05413234606385231,
+        "mean_kl": 0.00027430998651604906,
+        "mean_ratio": 1.0022315069248802,
+        "mean_surrogate": 0.054118636407350235,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 8,
+        "mean_reward": 0.625,
+        "mean_group_std": 0.125,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.008914322359487414,
+        "mean_kl": 0.010787253444259232,
+        "mean_ratio": 1.0019788999815245,
+        "mean_surrogate": 0.00837495520308211,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 9,
+        "mean_reward": 0.6875,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": 0.019588871859014034,
+        "mean_kl": 0.15335514715739657,
+        "mean_ratio": 0.9968022682837078,
+        "mean_surrogate": -0.02725663355418614,
+        "clipped_fraction": 0.008928571428571428
+      },
+      {
+        "iter": 10,
+        "mean_reward": 0.8125,
+        "mean_group_std": 0.23325317547305482,
+        "nonzero_advantage_fraction": 0.5,
+        "skipped": false,
+        "loss": -0.03243429120630026,
+        "mean_kl": 0.018684272156205287,
+        "mean_ratio": 0.9981045140776523,
+        "mean_surrogate": 0.031500078911005064,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 11,
+        "mean_reward": 1.0,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 12,
+        "mean_reward": 0.75,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 13,
+        "mean_reward": 0.75,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 14,
+        "mean_reward": 1.0,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 15,
+        "mean_reward": 0.9375,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.040135037153959274,
+        "mean_kl": 0.0014099719676565617,
+        "mean_ratio": 0.9985636193701561,
+        "mean_surrogate": 0.04006454792428524,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 16,
+        "mean_reward": 0.5625,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.1268162988126278,
+        "mean_kl": 0.028695690220799937,
+        "mean_ratio": 1.0066872732392673,
+        "mean_surrogate": 0.12538150261188374,
+        "clipped_fraction": 0.017241379310344827
+      },
+      {
+        "iter": 17,
+        "mean_reward": 1.0,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 18,
+        "mean_reward": 0.75,
+        "mean_group_std": 0.34150635094610965,
+        "nonzero_advantage_fraction": 0.75,
+        "skipped": false,
+        "loss": -0.029771722853183746,
+        "mean_kl": 0.01675104011188854,
+        "mean_ratio": 0.9965793327851729,
+        "mean_surrogate": 0.028934178027239712,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 19,
+        "mean_reward": 0.75,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 20,
+        "mean_reward": 0.9375,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": 0.06662056222558022,
+        "mean_kl": 0.022033611069554867,
+        "mean_ratio": 0.9959887007008428,
+        "mean_surrogate": -0.0677222324454266,
+        "clipped_fraction": 0.010869565217391304
+      },
+      {
+        "iter": 21,
+        "mean_reward": 0.75,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 22,
+        "mean_reward": 0.75,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 23,
+        "mean_reward": 1.0,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 24,
+        "mean_reward": 0.9375,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.004583838141115848,
+        "mean_kl": 0.003328859806060791,
+        "mean_ratio": 0.9987214340103997,
+        "mean_surrogate": 0.004417396254009671,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 25,
+        "mean_reward": 0.875,
+        "mean_group_std": 0.21650635094610965,
+        "nonzero_advantage_fraction": 0.5,
+        "skipped": false,
+        "loss": -0.05108523368835449,
+        "mean_kl": 0.006047390974484958,
+        "mean_ratio": 0.9956117975406158,
+        "mean_surrogate": 0.05078285321211204,
+        "clipped_fraction": 0.01282051282051282
+      },
+      {
+        "iter": 26,
+        "mean_reward": 0.6875,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.040266331285238266,
+        "mean_kl": 0.05572741782223737,
+        "mean_ratio": 1.0000759484591306,
+        "mean_surrogate": 0.037479956944783524,
+        "clipped_fraction": 0.009259259259259259
+      },
+      {
+        "iter": 27,
+        "mean_reward": 0.8125,
+        "mean_group_std": 0.23325317547305482,
+        "nonzero_advantage_fraction": 0.5,
+        "skipped": false,
+        "loss": -0.11802508682012558,
+        "mean_kl": 0.03581355249180514,
+        "mean_ratio": 1.0035668915393305,
+        "mean_surrogate": 0.11623444276697495,
+        "clipped_fraction": 0.0
+      },
+      {
+        "iter": 28,
+        "mean_reward": 1.0,
+        "mean_group_std": 0.0,
+        "nonzero_advantage_fraction": 0.0,
+        "skipped": true,
+        "loss": null,
+        "mean_kl": null,
+        "mean_ratio": null,
+        "mean_surrogate": null,
+        "clipped_fraction": null
+      },
+      {
+        "iter": 29,
+        "mean_reward": 0.9375,
+        "mean_group_std": 0.10825317547305482,
+        "nonzero_advantage_fraction": 0.25,
+        "skipped": false,
+        "loss": -0.04706353880465031,
+        "mean_kl": 0.001202224156795404,
+        "mean_ratio": 1.0005858402985792,
+        "mean_surrogate": 0.04700341897133069,
+        "clipped_fraction": 0.0
+      }
+    ],
+    "samples": [
+      {
+        "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Pup",
+        "completions": [
+          "Pupie",
+          "Pup",
+          "Pup",
+          "Pupy"
+        ],
+        "rewards": [
+          0.0,
+          1.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Binky",
+        "completions": [
+          "Binky",
+          "Binky",
+          "Binky",
+          "Binky"
+        ],
+        "rewards": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "prompt": "Once upon a time, there was a gloomy day. A little girl named Mia and a little boy named Max were friends.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Mia",
+        "completions": [
+          "Mia",
+          "Mia",
+          "Max",
+          "Mia"
+        ],
+        "rewards": [
+          1.0,
+          1.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "prompt": "made everyone feel scared. Hurricane wanted to make friends, but nobody would accept it because it was too wild and mean.\nOne day, Hurricane met a small, cheap toy named Cheap Toy.\nQuestion: What is t",
+        "gold": "Cheap",
+        "completions": [
+          "Cessy",
+          "Chine",
+          "Cet",
+          "Cap"
+        ],
+        "rewards": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "prompt": "Once upon a time, there was a friendly frog named Fred.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Fred",
+        "completions": [
+          "Fred",
+          "Fred",
+          "Fred",
+          "Fred"
+        ],
+        "rewards": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "prompt": "Once upon a time, there was a lovely little worm named Wiggly.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Wiggly",
+        "completions": [
+          "Wiggly",
+          "Wiggly",
+          "Wiggly",
+          "Wiggly"
+        ],
+        "rewards": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      {
+        "prompt": "Once upon a time, there was a little girl named Jessica.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jessica",
+        "completions": [
+          "Jessie",
+          "Jane",
+          "Jama",
+          "Jessie"
+        ],
+        "rewards": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "prompt": "Once upon a time, there was a little boy named Jake.\nQuestion: What is the name of the character?\nAnswer:",
+        "gold": "Jake",
+        "completions": [
+          "Jake",
+          "Jake",
+          "Jake",
+          "Jake"
+        ],
+        "rewards": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      }
+    ]
+  }
+}

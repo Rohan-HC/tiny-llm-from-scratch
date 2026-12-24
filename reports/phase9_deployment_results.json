@@ -1,0 +1,461 @@
+{
+  "verdict": "1000-stream load test 5989 streams/s (p95 21.6 ms, p99 40.4 ms); cold start 35 ms; failover success 100.0% (91 failovers, 100.0% succeeded); 8 manifests validated, not applied.",
+  "summary": {
+    "load_test_streams": 1000,
+    "load_test_throughput_streams_per_s": 5989.204,
+    "load_test_p50_ms": 0.0176,
+    "load_test_p95_ms": 21.63253,
+    "load_test_p99_ms": 40.373497,
+    "cold_start_total_ms": 34.859,
+    "cold_start_subprocess_wall_ms": 4174.678,
+    "cold_start_blocked": false,
+    "failover_success_rate": 1.0,
+    "failover_failover_success_rate": 1.0,
+    "failover_requests": 91,
+    "manifests_generated": 8,
+    "manifests_validated": true,
+    "manifests_applied": false
+  },
+  "config": {
+    "streams": 1000,
+    "workers": 32,
+    "users": 50,
+    "unique_queries": 200,
+    "stream_delay_s": 0.002,
+    "failover_requests": 100,
+    "cold_start_runs": 3,
+    "cold_start_subprocess_runs": 2,
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "device": "auto",
+    "deploy_dir": "deploy",
+    "seed": 1337
+  },
+  "load_test": {
+    "config": {
+      "num_streams": 1000,
+      "workers": 32,
+      "users": 50,
+      "unique_queries": 200,
+      "delay_s": 0.002,
+      "max_new_tokens": 24,
+      "seed": 1337,
+      "rate_limit_per_min": 100000,
+      "token_budget_per_user": 10000000,
+      "cache_similarity_threshold": 0.9,
+      "cache_max_entries": 512
+    },
+    "streams": 1000,
+    "completed": 1000,
+    "wall_s": 0.167,
+    "throughput_streams_per_s": 5989.204,
+    "latency_ms": {
+      "count": 1000,
+      "mean": 3.499971,
+      "p50": 0.0176,
+      "p95": 21.63253,
+      "p99": 40.373497,
+      "min": 0.0136,
+      "max": 60.0967
+    },
+    "latency_ms_by_route": {
+      "cache": {
+        "count": 762,
+        "mean": 0.021005,
+        "p50": 0.0164,
+        "p95": 0.037195,
+        "p99": 0.065882,
+        "min": 0.0136,
+        "max": 0.9106
+      },
+      "tiny_model": {
+        "count": 238,
+        "mean": 14.638508,
+        "p50": 9.6728,
+        "p95": 39.90834,
+        "p99": 52.511842,
+        "min": 3.0508,
+        "max": 60.0967
+      }
+    },
+    "routes": {
+      "tiny_model": 238,
+      "cache": 762
+    },
+    "statuses": {
+      "ok": 238,
+      "cache": 762,
+      "rate_limited": 0,
+      "budget_exceeded": 0,
+      "error": 0
+    },
+    "cache": {
+      "hits": 762,
+      "misses": 238,
+      "exact_hits": 762,
+      "semantic_hits": 0,
+      "entries": 200,
+      "hit_rate": 0.762
+    },
+    "errors": 0,
+    "metrics": {
+      "requests_total": 1000,
+      "cache_hits": 762,
+      "cache_misses": 238,
+      "rate_limited": 0,
+      "fallbacks": 0,
+      "tokens_in": 1904,
+      "tokens_out": 3808,
+      "cost_usd": 0.006664,
+      "latency_ms_p50": 0.0176,
+      "latency_ms_p95": 21.63253,
+      "flags": {}
+    },
+    "generator": {
+      "calls": 238,
+      "successes": 238,
+      "failures": 0
+    }
+  },
+  "cold_start": {
+    "blocked": false,
+    "config": {
+      "checkpoint": "checkpoints\\phase2\\clean\\best.pt",
+      "tokenizer": "data\\phase2\\tokenizer.json",
+      "device": "cuda",
+      "prompt": "Once upon a time",
+      "runs": 3,
+      "subprocess_runs": 2
+    },
+    "in_process": {
+      "runs": [
+        {
+          "tokenizer_load_ms": 1.397,
+          "model_load_ms": 123.489,
+          "first_token_ms": 215.638,
+          "total_ms": 340.525,
+          "device": "cuda",
+          "next_token": 44
+        },
+        {
+          "tokenizer_load_ms": 1.169,
+          "model_load_ms": 30.303,
+          "first_token_ms": 3.386,
+          "total_ms": 34.859,
+          "device": "cuda",
+          "next_token": 44
+        },
+        {
+          "tokenizer_load_ms": 1.347,
+          "model_load_ms": 29.023,
+          "first_token_ms": 3.61,
+          "total_ms": 33.98,
+          "device": "cuda",
+          "next_token": 44
+        }
+      ],
+      "summary": {
+        "tokenizer_load_ms": {
+          "median": 1.347,
+          "min": 1.169,
+          "max": 1.397
+        },
+        "model_load_ms": {
+          "median": 30.303,
+          "min": 29.023,
+          "max": 123.489
+        },
+        "first_token_ms": {
+          "median": 3.61,
+          "min": 3.386,
+          "max": 215.638
+        },
+        "total_ms": {
+          "median": 34.859,
+          "min": 33.98,
+          "max": 340.525
+        }
+      }
+    },
+    "subprocess": {
+      "runs": [
+        {
+          "tokenizer_load_ms": 0.9609999833628535,
+          "model_load_ms": 135.39359997957945,
+          "first_token_ms": 252.57719994988292,
+          "total_ms": 388.9317999128252,
+          "device": "cuda",
+          "next_token": 44,
+          "wall_ms": 4430.706
+        },
+        {
+          "tokenizer_load_ms": 1.076500047929585,
+          "model_load_ms": 136.27709995489568,
+          "first_token_ms": 209.43239994812757,
+          "total_ms": 346.7859999509528,
+          "device": "cuda",
+          "next_token": 44,
+          "wall_ms": 3918.65
+        }
+      ],
+      "summary": {
+        "tokenizer_load_ms": {
+          "median": 1.019,
+          "min": 0.961,
+          "max": 1.077
+        },
+        "model_load_ms": {
+          "median": 135.835,
+          "min": 135.394,
+          "max": 136.277
+        },
+        "first_token_ms": {
+          "median": 231.005,
+          "min": 209.432,
+          "max": 252.577
+        },
+        "total_ms": {
+          "median": 367.859,
+          "min": 346.786,
+          "max": 388.932
+        },
+        "wall_ms": {
+          "median": 4174.678,
+          "min": 3918.65,
+          "max": 4430.706
+        }
+      }
+    },
+    "summary": {
+      "tokenizer_load_ms": 1.347,
+      "model_load_ms": 30.303,
+      "first_token_ms": 3.61,
+      "total_cold_start_ms": 34.859,
+      "subprocess_wall_ms": 4174.678
+    }
+  },
+  "failover": {
+    "config": {
+      "requests": 100,
+      "seed": 1337,
+      "latency_scale": 1.0
+    },
+    "scenarios": {
+      "baseline": {
+        "requests": 100,
+        "successes": 100,
+        "failures": 0,
+        "success_rate": 1.0,
+        "failover_requests": 0,
+        "failover_successes": 0,
+        "failover_success_rate": 1.0,
+        "attempts_total": 100,
+        "endpoint_usage": {
+          "spot-a": 100,
+          "ondemand-a": 0,
+          "spot-b": 0,
+          "ondemand-b": 0
+        },
+        "endpoint_failures": {
+          "spot-a": 0,
+          "ondemand-a": 0,
+          "spot-b": 0,
+          "ondemand-b": 0
+        },
+        "latency_ms": {
+          "count": 100,
+          "mean": 2.629792,
+          "p50": 2.5366,
+          "p95": 3.429745,
+          "p99": 3.806645,
+          "min": 2.1131,
+          "max": 5.4149
+        },
+        "failover_latency_ms": {
+          "count": 0,
+          "mean": 0.0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "p99": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "spot_interruption": {
+        "requests": 100,
+        "successes": 100,
+        "failures": 0,
+        "success_rate": 1.0,
+        "failover_requests": 60,
+        "failover_successes": 60,
+        "failover_success_rate": 1.0,
+        "attempts_total": 160,
+        "endpoint_usage": {
+          "spot-a": 40,
+          "ondemand-a": 60,
+          "spot-b": 0,
+          "ondemand-b": 0
+        },
+        "endpoint_failures": {
+          "spot-a": 60,
+          "ondemand-a": 0,
+          "spot-b": 0,
+          "ondemand-b": 0
+        },
+        "latency_ms": {
+          "count": 100,
+          "mean": 5.753946,
+          "p50": 7.45205,
+          "p95": 8.262955,
+          "p99": 8.510836,
+          "min": 2.0782,
+          "max": 8.653
+        },
+        "failover_latency_ms": {
+          "count": 60,
+          "mean": 7.856663,
+          "p50": 7.85515,
+          "p95": 8.404575,
+          "p99": 8.568276,
+          "min": 7.2834,
+          "max": 8.653
+        }
+      },
+      "region_outage": {
+        "requests": 100,
+        "successes": 100,
+        "failures": 0,
+        "success_rate": 1.0,
+        "failover_requests": 31,
+        "failover_successes": 31,
+        "failover_success_rate": 1.0,
+        "attempts_total": 173,
+        "endpoint_usage": {
+          "spot-a": 69,
+          "ondemand-a": 0,
+          "spot-b": 20,
+          "ondemand-b": 11
+        },
+        "endpoint_failures": {
+          "spot-a": 31,
+          "ondemand-a": 31,
+          "spot-b": 11,
+          "ondemand-b": 0
+        },
+        "latency_ms": {
+          "count": 100,
+          "mean": 8.275755,
+          "p50": 2.61085,
+          "p95": 29.35573,
+          "p99": 33.094213,
+          "min": 2.0838,
+          "max": 33.2341
+        },
+        "failover_latency_ms": {
+          "count": 31,
+          "mean": 21.273071,
+          "p50": 16.7644,
+          "p95": 32.4806,
+          "p99": 33.19171,
+          "min": 15.9969,
+          "max": 33.2341
+        }
+      }
+    },
+    "summary": {
+      "requests": 300,
+      "successes": 300,
+      "success_rate": 1.0,
+      "failover_requests": 91,
+      "failover_successes": 91,
+      "failover_success_rate": 1.0,
+      "baseline_p50_ms": 2.5366,
+      "spot_interruption_p95_ms": 8.262955,
+      "region_outage_p95_ms": 29.35573
+    }
+  },
+  "manifests": {
+    "deploy_dir": "deploy",
+    "applied": false,
+    "apply_blocker": "Docker daemon is not running; manifests are generated and validated only (not applied).",
+    "docker": {
+      "available": false,
+      "server_version": null,
+      "error": "failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified."
+    },
+    "files": [
+      {
+        "path": "k8s/deployment.yaml",
+        "kind": "Deployment",
+        "name": "tiny-llm-gateway",
+        "bytes": 2434,
+        "valid": true,
+        "error": null
+      },
+      {
+        "path": "k8s/service.yaml",
+        "kind": "Service",
+        "name": "tiny-llm-gateway",
+        "bytes": 246,
+        "valid": true,
+        "error": null
+      },
+      {
+        "path": "k8s/hpa.yaml",
+        "kind": "HorizontalPodAutoscaler",
+        "name": "tiny-llm-gateway",
+        "bytes": 829,
+        "valid": true,
+        "error": null
+      },
+      {
+        "path": "k8s/keda-scaledobject.yaml",
+        "kind": "ScaledObject",
+        "name": "tiny-llm-gateway",
+        "bytes": 690,
+        "valid": true,
+        "error": null
+      },
+      {
+        "path": "prometheus/prometheus.yml",
+        "kind": "PrometheusConfig",
+        "name": "tiny-llm-gateway",
+        "bytes": 1037,
+        "valid": true,
+        "error": null
+      },
+      {
+        "path": "grafana/dashboard.json",
+        "kind": "GrafanaDashboard",
+        "name": "tiny-llm gateway",
+        "bytes": 7340,
+        "valid": true,
+        "error": null
+      },
+      {
+        "path": "otel/collector.yaml",
+        "kind": "OpenTelemetryCollector",
+        "name": "tiny-llm-collector",
+        "bytes": 866,
+        "valid": true,
+        "error": null
+      },
+      {
+        "path": "README.md",
+        "kind": "Documentation",
+        "name": "deploy/README.md",
+        "bytes": 2994,
+        "valid": true,
+        "error": null
+      }
+    ],
+    "count": 8,
+    "validated": true
+  },
+  "caveats": [
+    "The load test uses a deterministic mock generator and an unthrottled rate limit/budget so all streams reach the gateway.",
+    "Cold-start timings are in-process component timings plus a fresh-subprocess wall time; the first run includes cold OS caches and CUDA initialization.",
+    "Failover failures are injected deterministically by request index; latencies are simulated endpoint sleeps.",
+    "Deploy manifests are validated structurally and not applied; the Docker daemon is not running on this machine."
+  ]
+}

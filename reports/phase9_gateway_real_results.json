@@ -1,0 +1,283 @@
+{
+  "verdict": "Real-model gateway: 40 requests, cache hit rate 35.3%, 20 rate-limited, 4 over budget, 2 fallbacks, router accuracy 100.0%, p95 595.0 ms.",
+  "summary": {
+    "num_requests": 40,
+    "cache_hit_rate": 0.35294117647058826,
+    "rate_limited": 20,
+    "budget_rejected": 4,
+    "fallbacks": 2,
+    "fallback_rate": 0.18181818181818182,
+    "router_accuracy": 1.0,
+    "p50_latency_ms": 0.0215,
+    "p95_latency_ms": 595.0311,
+    "primary_tokens_per_s": 147.723,
+    "fallback_tokens_per_s": 15.233,
+    "real_generators": true
+  },
+  "config": {
+    "num_requests": 40,
+    "users": 4,
+    "seed": 1337,
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "fallback_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "device": "auto",
+    "fallback_device": "auto",
+    "max_new_tokens": 24,
+    "rate_limit_per_min": 5,
+    "token_budget_per_user": 120,
+    "cache_similarity_threshold": 0.9,
+    "fail_every": 5,
+    "fallback_timeout_s": 30.0,
+    "use_fallback": true
+  },
+  "models": {
+    "primary": {
+      "checkpoint": "checkpoints/phase2/clean/best.pt",
+      "tokenizer": "data/phase2/tokenizer.json",
+      "params": 940800,
+      "device": "cuda",
+      "load_s": 0.2399,
+      "calls": 11,
+      "successes": 9,
+      "failures": 2,
+      "completion_tokens": 216,
+      "generation_s": 1.4622,
+      "tokens_per_s": 147.723
+    },
+    "fallback": {
+      "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "device": "cuda",
+      "load_s": 6.7501,
+      "available": true,
+      "error": null,
+      "calls": 2,
+      "successes": 2,
+      "completion_tokens": 37,
+      "generation_s": 2.4289,
+      "tokens_per_s": 15.233
+    }
+  },
+  "observability": {
+    "traces": 40,
+    "spans": 40,
+    "metrics": {
+      "requests_total": 40,
+      "cache_hits": 6,
+      "cache_misses": 11,
+      "rate_limited": 20,
+      "fallbacks": 2,
+      "errors": 0
+    },
+    "latency_ms": {
+      "p50": 0.0215,
+      "p95": 595.0311
+    }
+  },
+  "cache": {
+    "hits": 6,
+    "misses": 11,
+    "hit_rate": 0.35294117647058826,
+    "semantic_hits": 3,
+    "exact_hits": 3
+  },
+  "rate_limit": {
+    "allowed": 20,
+    "rejected": 20,
+    "rejected_users": 4
+  },
+  "budget": {
+    "users_over_budget": 2,
+    "rejected_requests": 4
+  },
+  "fallback": {
+    "primary_calls": 11,
+    "fallback_calls": 2,
+    "fallback_successes": 2,
+    "fallback_rate": 0.18181818181818182,
+    "fallback_available": true,
+    "fallback_error": null
+  },
+  "router": {
+    "routes": {
+      "tiny_model": 6,
+      "llm": 4,
+      "cache": 6
+    },
+    "decisions": [
+      {
+        "query": "Who baked the cookies?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "What is a cat?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "What did the girl build?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "How many stories are there?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "Explain why the dragon flew over the castle.",
+        "route": "llm",
+        "reason": "complex keyword: explain"
+      },
+      {
+        "query": "Compare the garden and the river settings.",
+        "route": "llm",
+        "reason": "complex keyword: compare"
+      },
+      {
+        "query": "Explain how the dog chased the butterfly step by step.",
+        "route": "llm",
+        "reason": "complex keyword: explain"
+      },
+      {
+        "query": "Why is the little dragon important to the story?",
+        "route": "llm",
+        "reason": "complex keyword: why"
+      },
+      {
+        "query": "What is the story about?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      },
+      {
+        "query": "Where did the butterfly go?",
+        "route": "tiny_model",
+        "reason": "short simple query"
+      }
+    ],
+    "accuracy": 1.0
+  },
+  "generation": {
+    "wall_s": 4.0939,
+    "samples": [
+      {
+        "query": "Who baked the cookies?",
+        "route": "tiny_model",
+        "fallback_used": false,
+        "answer": " It was a big, scary dog! The dog was very sad.\nThe dog saw the dog and wanted",
+        "tokens_in": 10,
+        "tokens_out": 24,
+        "latency_ms": 663.615
+      },
+      {
+        "query": "What is a cat?",
+        "route": "tiny_model",
+        "fallback_used": false,
+        "answer": " I want to go to the park. I want to go to the park.\"\nThe cat said, \"No,",
+        "tokens_in": 6,
+        "tokens_out": 24,
+        "latency_ms": 234.94
+      },
+      {
+        "query": "What did the girl build?",
+        "route": "tiny_model",
+        "fallback_used": false,
+        "answer": " She was so excited! She ran to the girl and said, \"Hello, little girl! I am a",
+        "tokens_in": 8,
+        "tokens_out": 24,
+        "latency_ms": 139.306
+      },
+      {
+        "query": "How many stories are there?",
+        "route": "tiny_model",
+        "fallback_used": false,
+        "answer": " I am a magical problem. I will help you.\"\nThe promise man smiled and said",
+        "tokens_in": 8,
+        "tokens_out": 24,
+        "latency_ms": 122.897
+      },
+      {
+        "query": "Explain why the dragon flew over the castle.",
+        "route": "llm",
+        "fallback_used": true,
+        "answer": "The Dragonfly's flight is a metaphorical expression of the spirit and power of the Chinese character \"\u98de\" (f",
+        "tokens_in": 39,
+        "tokens_out": 24,
+        "latency_ms": 1847.797
+      }
+    ]
+  },
+  "latency_ms": {
+    "overall": {
+      "count": 40,
+      "mean": 102.30394,
+      "p50": 0.0215,
+      "p95": 595.0311,
+      "p99": 1385.966298,
+      "min": 0.0097,
+      "max": 1847.7972
+    },
+    "by_route": {
+      "budget_exceeded": {
+        "count": 4,
+        "mean": 147.87965,
+        "p50": 0.03975,
+        "p95": 502.71683,
+        "p99": 573.680486,
+        "min": 0.0177,
+        "max": 591.4214
+      },
+      "cache": {
+        "count": 6,
+        "mean": 0.056283,
+        "p50": 0.0578,
+        "p95": 0.0886,
+        "p99": 0.09484,
+        "min": 0.0257,
+        "max": 0.0964
+      },
+      "llm": {
+        "count": 4,
+        "mean": 530.95945,
+        "p50": 95.3799,
+        "p95": 1585.46055,
+        "p99": 1795.32987,
+        "min": 85.2808,
+        "max": 1847.7972
+      },
+      "rate_limited": {
+        "count": 20,
+        "mean": 0.01612,
+        "p50": 0.0145,
+        "p95": 0.02247,
+        "p99": 0.043294,
+        "min": 0.0097,
+        "max": 0.0485
+      },
+      "tiny_model": {
+        "count": 6,
+        "mean": 229.35685,
+        "p50": 131.1012,
+        "p95": 556.446675,
+        "p99": 642.181655,
+        "min": 99.92,
+        "max": 663.6154
+      }
+    },
+    "fallback": {
+      "count": 2,
+      "mean": 1219.6093,
+      "p50": 1219.6093,
+      "p95": 1784.97841,
+      "p99": 1835.233442,
+      "min": 591.4214,
+      "max": 1847.7972
+    }
+  },
+  "caveats": [
+    "Primary failures are injected deterministically every 5 calls to exercise the real fallback path.",
+    "The router selects a route label but the gateway sends every cache-miss request to the primary generator, matching Phase 8.",
+    "Latency numbers are hardware- and load-dependent; token counts and routing/cache/rate-limit/budget counts are deterministic."
+  ]
+}

@@ -1,0 +1,501 @@
+{
+  "verdict": "OpenTelemetry exported 43 spans across 41 traces to JSONL; replay verified 43/43 spans with 0 errors.",
+  "summary": {
+    "traces": 41,
+    "spans": 43,
+    "jsonl_lines": 43,
+    "replay_verified": true,
+    "replay_errors": 0,
+    "gateway_requests": 40,
+    "gateway_traces": 40,
+    "gateway_spans": 40,
+    "cache_hit_rate": 0.3333333333333333,
+    "rate_limited": 12,
+    "fallbacks": 3,
+    "router_accuracy": 1.0,
+    "p95_latency_ms": 3.26549,
+    "exporters": [
+      "jsonl"
+    ]
+  },
+  "config": {
+    "num_requests": 40,
+    "users": 4,
+    "seed": 1337,
+    "service_name": "tiny-llm",
+    "exporter": "none",
+    "otlp_endpoint": "http://localhost:4317",
+    "jsonl_path": "C:\\Users\\rohan\\AppData\\Local\\Temp\\tiny_llm_otel_4mqail5_\\phase9_traces.jsonl",
+    "sample_ratio": 1.0
+  },
+  "otel": {
+    "service_name": "tiny-llm",
+    "exporters": [
+      "jsonl"
+    ],
+    "sampler": "always_on",
+    "jsonl_lines": 43,
+    "phase8_traces": 41,
+    "phase8_spans": 43
+  },
+  "gateway": {
+    "config": {
+      "num_requests": 40,
+      "users": 4,
+      "rate_limit_per_min": 7,
+      "token_budget_per_user": 100,
+      "cache_similarity_threshold": 0.9,
+      "seed": 1337
+    },
+    "cache": {
+      "hits": 8,
+      "misses": 16,
+      "hit_rate": 0.3333333333333333,
+      "semantic_hits": 4,
+      "exact_hits": 4
+    },
+    "rate_limit": {
+      "allowed": 28,
+      "rejected": 12,
+      "rejected_users": 4
+    },
+    "budget": {
+      "users_over_budget": 4,
+      "rejected_requests": 4
+    },
+    "fallback": {
+      "primary_calls": 16,
+      "fallback_calls": 3,
+      "fallback_successes": 3,
+      "fallback_rate": 0.1875
+    },
+    "router": {
+      "routes": {
+        "tiny_model": 8,
+        "llm": 8,
+        "cache": 8
+      },
+      "decisions": [
+        {
+          "query": "Who baked the cookies?",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "What is a cat?",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "What did the girl build?",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "How many stories are there?",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "Explain why the dragon flew over the castle.",
+          "route": "llm",
+          "reason": "complex keyword: explain"
+        },
+        {
+          "query": "Compare the garden and the river settings.",
+          "route": "llm",
+          "reason": "complex keyword: compare"
+        },
+        {
+          "query": "Explain how the dog chased the butterfly step by step.",
+          "route": "llm",
+          "reason": "complex keyword: explain"
+        },
+        {
+          "query": "Why is the little dragon important to the story?",
+          "route": "llm",
+          "reason": "complex keyword: why"
+        },
+        {
+          "query": "What is the story about?",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "Where did the robot live?",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "Tell me about the little dragon.",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "Where did the butterfly go?",
+          "route": "tiny_model",
+          "reason": "short simple query"
+        },
+        {
+          "query": "Compare the dog and the robot stories.",
+          "route": "llm",
+          "reason": "complex keyword: compare"
+        },
+        {
+          "query": "Explain the ending of the story in detail.",
+          "route": "llm",
+          "reason": "complex keyword: explain"
+        },
+        {
+          "query": "Write code to count the stories in the corpus.",
+          "route": "llm",
+          "reason": "complex keyword: write code"
+        },
+        {
+          "query": "Why did the butterfly fly near the river?",
+          "route": "llm",
+          "reason": "complex keyword: why"
+        }
+      ],
+      "accuracy": 1.0
+    },
+    "metrics": {
+      "requests_total": 40,
+      "cache_hits": 8,
+      "cache_misses": 16,
+      "rate_limited": 12,
+      "fallbacks": 3,
+      "tokens_in": 137,
+      "tokens_out": 160,
+      "cost_usd": 0.0003085,
+      "latency_ms_p50": 0.3341,
+      "latency_ms_p95": 3.26549,
+      "flags": {}
+    },
+    "errors": 0
+  },
+  "nested_demo": {
+    "trace_id": "0e33dcc2b1eb4652b151288277c25ed0",
+    "rendered": "trace d1db9b4dffffebf69c76d9445bee24ad (agent.request) spans=3 duration_ms=5.681 status=ok\n  agent.request 5.681ms status=ok cached=False route=tiny_model tokens_in=6 tokens_out=12 user_id=demo_user\n    retrieval.search 1.112ms status=ok documents=3 latency_ms=1.0 top_k=3\n    llm.generate 2.211ms status=ok latency_ms=2.0 model=tiny-llm-940k tokens_in=6 tokens_out=12"
+  },
+  "replay": {
+    "jsonl_path": "C:\\Users\\rohan\\AppData\\Local\\Temp\\tiny_llm_otel_4mqail5_\\phase9_traces.jsonl",
+    "lines": 43,
+    "spans": 43,
+    "traces": 41,
+    "verification": {
+      "ok": true,
+      "spans": 43,
+      "traces": 41,
+      "errors": [],
+      "checks": {
+        "required_fields": true,
+        "unique_span_ids": true,
+        "timestamps_ordered": true,
+        "durations_consistent": true,
+        "parents_resolve": true,
+        "single_root_per_trace": true,
+        "no_cycles": true
+      }
+    },
+    "trace_summaries": [
+      {
+        "trace_id": "0c5a278bca8c6e63d09f376f9cb414e6",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.8245,
+        "status": "ok"
+      },
+      {
+        "trace_id": "19f441d6ccec9385ff2bb3e374703b14",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.4242,
+        "status": "ok"
+      },
+      {
+        "trace_id": "1bb02db23c1515abc645ebd1486fd137",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1141,
+        "status": "ok"
+      },
+      {
+        "trace_id": "22ce318747bc1f91f38ce28179ecda42",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1197,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "3189a541fab6e708845ee6494210f051",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 4.6237,
+        "status": "ok"
+      },
+      {
+        "trace_id": "3501909c309f95ba38025125ef23a4ca",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0518,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "35f13028bc756c2e7d34a2e1a8e9b525",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.5442,
+        "status": "ok"
+      },
+      {
+        "trace_id": "368fd89519ac91f55409a41a15ec47b2",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0465,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "3b60b30def2df88eb4e58e970685dbed",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.096,
+        "status": "budget_exceeded"
+      },
+      {
+        "trace_id": "3fe2878acc2f164b144d3ca0e5d545e5",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0962,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "45df929881e1fb050f26166536fdc492",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1627,
+        "status": "ok"
+      },
+      {
+        "trace_id": "4f56daafca2f90baed4eb51f8ed20c1e",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1746,
+        "status": "ok"
+      },
+      {
+        "trace_id": "553a180c492f2631065812e7672da4ee",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.9784,
+        "status": "ok"
+      },
+      {
+        "trace_id": "58cb7d3d624a87c05d5bc8224228f25e",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.9563,
+        "status": "ok"
+      },
+      {
+        "trace_id": "62e7815c9535aaeec90f1180e9926d90",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.4787,
+        "status": "ok"
+      },
+      {
+        "trace_id": "63149a549078f819b59e768762ba87dc",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0794,
+        "status": "ok"
+      },
+      {
+        "trace_id": "669489fac28f3cb7e24acd658d5ce8f5",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 2.5866,
+        "status": "ok"
+      },
+      {
+        "trace_id": "6788b93bbbd6fa9c2e687f5679deffc4",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1806,
+        "status": "ok"
+      },
+      {
+        "trace_id": "69a13000e0c610a84dd0761abd5f2802",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.5431,
+        "status": "budget_exceeded"
+      },
+      {
+        "trace_id": "78b30bf1a769761734e5e921cbf8b895",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.082,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "8d43f03aef5327927af65c954f23e891",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1076,
+        "status": "ok"
+      },
+      {
+        "trace_id": "943b0754753451d385f3fb6fc7a6b45c",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0435,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "990a917e8257886a46d28d6cfcc56fc2",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1613,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "a58f3f8297132d26ceb1d53fd49e825b",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.3903,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "b042cecc15d532ca9f164ca216567f77",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1913,
+        "status": "budget_exceeded"
+      },
+      {
+        "trace_id": "b1dc4ec6f8707883ba42b34ed9798e43",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0827,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "b5015c56aaadd5f743ec3176a0d0f2e3",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.5066,
+        "status": "ok"
+      },
+      {
+        "trace_id": "c233f76754a5ab2f0be7b7a2f69c4a54",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0607,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "d1db9b4dffffebf69c76d9445bee24ad",
+        "name": "agent.request",
+        "spans": 3,
+        "duration_ms": 5.6809,
+        "status": "ok"
+      },
+      {
+        "trace_id": "d395d0ff1e4d4339533bda10f6b18a28",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 2.7654,
+        "status": "ok"
+      },
+      {
+        "trace_id": "d3fb3d78fe3198753934cc027bd8e99b",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.4053,
+        "status": "ok"
+      },
+      {
+        "trace_id": "d8eedcd3129c99e051dabb4928e20a32",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.4588,
+        "status": "ok"
+      },
+      {
+        "trace_id": "dac8f443881a9336b5857ff938dc0d2c",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 1.908,
+        "status": "ok"
+      },
+      {
+        "trace_id": "e0e947f74c50198183f027a853d8c488",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.1008,
+        "status": "ok"
+      },
+      {
+        "trace_id": "e687ec7f163f47439927e48f85dccaa6",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0763,
+        "status": "ok"
+      },
+      {
+        "trace_id": "e729b6fcc53aff1399ea9a30961fb5b3",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0507,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "f3ff9db47bbce287ff39332c8ce8b5da",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 2.0471,
+        "status": "ok"
+      },
+      {
+        "trace_id": "f52903715261b025d38c1883220af61f",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 3.2947,
+        "status": "ok"
+      },
+      {
+        "trace_id": "f59caa9fe4da007971dd1fb5d7ce94ad",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 3.0919,
+        "status": "ok"
+      },
+      {
+        "trace_id": "f987974841d2a682fe752daf711433c6",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.0643,
+        "status": "rate_limited"
+      },
+      {
+        "trace_id": "fddd27c08e91403497065d817a52dcc6",
+        "name": "gateway.handle",
+        "spans": 1,
+        "duration_ms": 0.083,
+        "status": "budget_exceeded"
+      }
+    ],
+    "rendered_sample": [
+      "trace 0c5a278bca8c6e63d09f376f9cb414e6 (gateway.handle) spans=1 duration_ms=1.825 status=ok\n  gateway.handle 1.825ms status=ok budget_exceeded=False budget_remaining=83 cached=False cost_usd=1.85e-05 estimated_tokens=29 fallback_used=False latency_ms=1.9493999425321817 query=How many stories are there? rate_limited=False route=tiny_model route_reason=short simple query tokens_in=7 tokens_out=10 user_id=user_3",
+      "trace 19f441d6ccec9385ff2bb3e374703b14 (gateway.handle) spans=1 duration_ms=1.424 status=ok\n  gateway.handle 1.424ms status=ok budget_exceeded=False budget_remaining=25 cached=False cost_usd=2e-05 estimated_tokens=32 fallback_used=False latency_ms=1.5010000206530094 query=Explain the ending of the story in detail. rate_limited=False route=llm route_reason=complex keyword: explain tokens_in=10 tokens_out=10 user_id=user_3",
+      "trace 1bb02db23c1515abc645ebd1486fd137 (gateway.handle) spans=1 duration_ms=0.114 status=ok\n  gateway.handle 0.114ms status=ok budget_exceeded=False cached=True cost_usd=0.0 estimated_tokens=31 fallback_used=False latency_ms=0.18079997971653938 query=the compare garden and the river settings rate_limited=False route=cache tokens_in=0 tokens_out=0 user_id=user_4"
+    ]
+  },
+  "caveats": [
+    "The gateway workload uses deterministic stub generators; the tracing layer is independent of the generator backend.",
+    "The JSONL file is written to a temporary directory unless --jsonl is provided.",
+    "OTLP export is configured but not exercised unless --exporter otlp points at a reachable collector."
+  ]
+}

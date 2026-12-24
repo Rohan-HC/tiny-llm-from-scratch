@@ -1,0 +1,127 @@
+{
+  "verdict": "CUDA graph decode 25.86x faster than eager at batch 4 (385.7 -> 9975.4 tok/s); max abs diff 0.00e+00, outputs match: True",
+  "summary": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "checkpoint": "checkpoints\\phase2\\clean\\best.pt",
+    "prompt_len": 64,
+    "decode_steps": 64,
+    "max_abs_diff_overall": 0.0,
+    "outputs_match_all": true,
+    "best_speedup": 25.86332119710339,
+    "eager_tokens_per_s_b1": 94.27064277873328,
+    "cuda_graph_tokens_per_s_b1": 2069.0680773480713,
+    "speedup_b1": 21.948169826363344,
+    "eager_tokens_per_s_b4": 385.6972608334715,
+    "cuda_graph_tokens_per_s_b4": 9975.412141779037,
+    "speedup_b4": 25.86332119710339
+  },
+  "config": {
+    "checkpoint": "checkpoints\\phase2\\clean\\best.pt",
+    "device": "cuda",
+    "prompt_len": 64,
+    "decode_steps": 64,
+    "batch_sizes": [
+      1,
+      4
+    ],
+    "repeats": 5,
+    "seed": 1337
+  },
+  "benchmark": {
+    "rows": [
+      {
+        "batch_size": 1,
+        "prompt_len": 64,
+        "decode_steps": 64,
+        "eager": {
+          "ms_total": 678.8963999133557,
+          "ms_per_step": 10.607756248646183,
+          "tokens_per_s": 94.27064277873328
+        },
+        "cuda_graph": {
+          "ms_total": 30.931800021789968,
+          "ms_per_step": 0.48330937534046825,
+          "tokens_per_s": 2069.0680773480713
+        },
+        "speedup": 21.948169826363344,
+        "max_abs_diff": 0.0,
+        "token_match_rate": 1.0,
+        "final_tokens_match": true,
+        "outputs_match": true
+      },
+      {
+        "batch_size": 4,
+        "prompt_len": 64,
+        "decode_steps": 64,
+        "eager": {
+          "ms_total": 663.7329999357462,
+          "ms_per_step": 10.370828123996034,
+          "tokens_per_s": 385.6972608334715
+        },
+        "cuda_graph": {
+          "ms_total": 25.66310006659478,
+          "ms_per_step": 0.40098593854054343,
+          "tokens_per_s": 9975.412141779037
+        },
+        "speedup": 25.86332119710339,
+        "max_abs_diff": 0.0,
+        "token_match_rate": 1.0,
+        "final_tokens_match": true,
+        "outputs_match": true
+      }
+    ],
+    "prompt_len": 64,
+    "decode_steps": 64,
+    "max_len": 128,
+    "repeats": 5,
+    "seed": 1337
+  },
+  "rows": [
+    {
+      "batch_size": 1,
+      "prompt_len": 64,
+      "decode_steps": 64,
+      "eager": {
+        "ms_total": 678.8963999133557,
+        "ms_per_step": 10.607756248646183,
+        "tokens_per_s": 94.27064277873328
+      },
+      "cuda_graph": {
+        "ms_total": 30.931800021789968,
+        "ms_per_step": 0.48330937534046825,
+        "tokens_per_s": 2069.0680773480713
+      },
+      "speedup": 21.948169826363344,
+      "max_abs_diff": 0.0,
+      "token_match_rate": 1.0,
+      "final_tokens_match": true,
+      "outputs_match": true
+    },
+    {
+      "batch_size": 4,
+      "prompt_len": 64,
+      "decode_steps": 64,
+      "eager": {
+        "ms_total": 663.7329999357462,
+        "ms_per_step": 10.370828123996034,
+        "tokens_per_s": 385.6972608334715
+      },
+      "cuda_graph": {
+        "ms_total": 25.66310006659478,
+        "ms_per_step": 0.40098593854054343,
+        "tokens_per_s": 9975.412141779037
+      },
+      "speedup": 25.86332119710339,
+      "max_abs_diff": 0.0,
+      "token_match_rate": 1.0,
+      "final_tokens_match": true,
+      "outputs_match": true
+    }
+  ],
+  "caveats": [
+    "Eager decode is host-dispatch-bound for this 940k model, so the CUDA-graph speedup mostly reflects reduced kernel-launch overhead.",
+    "The graph captures a fixed batch size, sequence layout, and static buffers; changing batch size or cache layout requires a new capture.",
+    "Outputs match eager exactly (max abs diff 0.0) for the measured decode steps."
+  ]
+}

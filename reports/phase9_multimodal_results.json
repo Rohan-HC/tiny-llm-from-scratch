@@ -1,0 +1,414 @@
+{
+  "verdict": "Toy VLM on 120 held-out synthetic images: 98.3% overall (96.7% shape, 100.0% color); speech demo ok.",
+  "summary": {
+    "test_accuracy": 0.9833333333333333,
+    "shape_accuracy": 0.9666666666666667,
+    "color_accuracy": 1.0,
+    "train_accuracy": 0.9866666666666667,
+    "num_train_images": 900,
+    "num_test_images": 120,
+    "num_train_examples": 1800,
+    "num_test_examples": 240,
+    "model_params": 74627,
+    "speech_status": "ok",
+    "speech_transcript": "The red circle is next to the blue square.",
+    "speech_wer": 0.0
+  },
+  "config": {
+    "num_train_images": 900,
+    "num_test_images": 120,
+    "image_size": 32,
+    "patch_size": 4,
+    "d_model": 64,
+    "n_head": 2,
+    "n_layer": 2,
+    "mlp_dim": 128,
+    "epochs": 40,
+    "batch_size": 32,
+    "lr": 0.0015,
+    "weight_decay": 0.01,
+    "seed": 1337,
+    "device": "cuda",
+    "skip_speech": false
+  },
+  "vision": {
+    "model": {
+      "image_size": 32,
+      "patch_size": 4,
+      "n_patches": 64,
+      "d_model": 64,
+      "n_head": 2,
+      "n_layer": 2,
+      "mlp_dim": 128,
+      "params": 74627
+    },
+    "data": {
+      "shapes": [
+        "circle",
+        "square",
+        "triangle"
+      ],
+      "colors": [
+        "red",
+        "blue",
+        "green"
+      ],
+      "questions": {
+        "shape": "What shape is this?",
+        "color": "What color is this?"
+      },
+      "num_train_images": 900,
+      "num_test_images": 120,
+      "num_train_examples": 1800,
+      "num_test_examples": 240
+    },
+    "train": {
+      "epochs": 40,
+      "batch_size": 32,
+      "lr": 0.0015,
+      "weight_decay": 0.01,
+      "loss_curve": [
+        {
+          "epoch": 1,
+          "loss": 0.9838121668497721
+        },
+        {
+          "epoch": 2,
+          "loss": 0.7818387990527683
+        },
+        {
+          "epoch": 3,
+          "loss": 0.6498419780201382
+        },
+        {
+          "epoch": 4,
+          "loss": 0.6128887589772543
+        },
+        {
+          "epoch": 5,
+          "loss": 0.5770568407906427
+        },
+        {
+          "epoch": 6,
+          "loss": 0.5322790707482232
+        },
+        {
+          "epoch": 7,
+          "loss": 0.5129070234298706
+        },
+        {
+          "epoch": 8,
+          "loss": 0.5239673156208462
+        },
+        {
+          "epoch": 9,
+          "loss": 0.46265217940012615
+        },
+        {
+          "epoch": 10,
+          "loss": 0.42592982517348393
+        },
+        {
+          "epoch": 11,
+          "loss": 0.4589193524254693
+        },
+        {
+          "epoch": 12,
+          "loss": 0.4581949757867389
+        },
+        {
+          "epoch": 13,
+          "loss": 0.38103219668070476
+        },
+        {
+          "epoch": 14,
+          "loss": 0.3467691429456075
+        },
+        {
+          "epoch": 15,
+          "loss": 0.3543423981136746
+        },
+        {
+          "epoch": 16,
+          "loss": 0.32383422639634873
+        },
+        {
+          "epoch": 17,
+          "loss": 0.3215164958106147
+        },
+        {
+          "epoch": 18,
+          "loss": 0.2584312224553691
+        },
+        {
+          "epoch": 19,
+          "loss": 0.2571239462825987
+        },
+        {
+          "epoch": 20,
+          "loss": 0.22284344484408697
+        },
+        {
+          "epoch": 21,
+          "loss": 0.21721715999974145
+        },
+        {
+          "epoch": 22,
+          "loss": 0.1773888069556819
+        },
+        {
+          "epoch": 23,
+          "loss": 0.21640399310323927
+        },
+        {
+          "epoch": 24,
+          "loss": 0.17858965049187342
+        },
+        {
+          "epoch": 25,
+          "loss": 0.19505435400538973
+        },
+        {
+          "epoch": 26,
+          "loss": 0.1283494249979655
+        },
+        {
+          "epoch": 27,
+          "loss": 0.11250529259443283
+        },
+        {
+          "epoch": 28,
+          "loss": 0.13921028170320723
+        },
+        {
+          "epoch": 29,
+          "loss": 0.11346025303006173
+        },
+        {
+          "epoch": 30,
+          "loss": 0.11627893295552995
+        },
+        {
+          "epoch": 31,
+          "loss": 0.1142693221093052
+        },
+        {
+          "epoch": 32,
+          "loss": 0.09374039871825113
+        },
+        {
+          "epoch": 33,
+          "loss": 0.07162179491586156
+        },
+        {
+          "epoch": 34,
+          "loss": 0.051555349450144505
+        },
+        {
+          "epoch": 35,
+          "loss": 0.0822637114730767
+        },
+        {
+          "epoch": 36,
+          "loss": 0.04552682504213105
+        },
+        {
+          "epoch": 37,
+          "loss": 0.09625262488093642
+        },
+        {
+          "epoch": 38,
+          "loss": 0.08407547156016032
+        },
+        {
+          "epoch": 39,
+          "loss": 0.2459087395005756
+        },
+        {
+          "epoch": 40,
+          "loss": 0.09312592837545607
+        }
+      ],
+      "elapsed_s": 24.742725600022823
+    },
+    "eval": {
+      "test": {
+        "n": 240,
+        "n_shape": 120,
+        "n_color": 120,
+        "accuracy": 0.9833333333333333,
+        "shape_accuracy": 0.9666666666666667,
+        "color_accuracy": 1.0,
+        "confusion": {
+          "shape": [
+            [
+              40,
+              2,
+              0
+            ],
+            [
+              0,
+              37,
+              2
+            ],
+            [
+              0,
+              0,
+              39
+            ]
+          ],
+          "color": [
+            [
+              40,
+              0,
+              0
+            ],
+            [
+              0,
+              40,
+              0
+            ],
+            [
+              0,
+              0,
+              40
+            ]
+          ]
+        },
+        "per_class": {
+          "shape": {
+            "circle": 0.9523809523809523,
+            "square": 0.9487179487179487,
+            "triangle": 1.0
+          },
+          "color": {
+            "red": 1.0,
+            "blue": 1.0,
+            "green": 1.0
+          }
+        }
+      },
+      "train": {
+        "n": 1800,
+        "n_shape": 900,
+        "n_color": 900,
+        "accuracy": 0.9866666666666667,
+        "shape_accuracy": 0.9744444444444444,
+        "color_accuracy": 0.9988888888888889,
+        "confusion": {
+          "shape": [
+            [
+              288,
+              8,
+              4
+            ],
+            [
+              6,
+              289,
+              5
+            ],
+            [
+              0,
+              0,
+              300
+            ]
+          ],
+          "color": [
+            [
+              299,
+              0,
+              1
+            ],
+            [
+              0,
+              300,
+              0
+            ],
+            [
+              0,
+              0,
+              300
+            ]
+          ]
+        },
+        "per_class": {
+          "shape": {
+            "circle": 0.96,
+            "square": 0.9633333333333334,
+            "triangle": 1.0
+          },
+          "color": {
+            "red": 0.9966666666666667,
+            "blue": 1.0,
+            "green": 1.0
+          }
+        }
+      }
+    },
+    "samples": [
+      {
+        "question": "What shape is this?",
+        "answer": "circle",
+        "prediction": "circle",
+        "correct": true
+      },
+      {
+        "question": "What color is this?",
+        "answer": "red",
+        "prediction": "red",
+        "correct": true
+      },
+      {
+        "question": "What shape is this?",
+        "answer": "circle",
+        "prediction": "circle",
+        "correct": true
+      },
+      {
+        "question": "What color is this?",
+        "answer": "blue",
+        "prediction": "blue",
+        "correct": true
+      },
+      {
+        "question": "What shape is this?",
+        "answer": "circle",
+        "prediction": "circle",
+        "correct": true
+      },
+      {
+        "question": "What color is this?",
+        "answer": "green",
+        "prediction": "green",
+        "correct": true
+      },
+      {
+        "question": "What shape is this?",
+        "answer": "square",
+        "prediction": "square",
+        "correct": true
+      },
+      {
+        "question": "What color is this?",
+        "answer": "red",
+        "prediction": "red",
+        "correct": true
+      }
+    ]
+  },
+  "speech": {
+    "status": "ok",
+    "reason": null,
+    "spoken_text": "The red circle is next to the blue square.",
+    "transcript": "The red circle is next to the blue square.",
+    "wer": 0.0,
+    "exact_match": true,
+    "latency_s": 15.860647600027733,
+    "transcription_elapsed_s": 1.7426667999243364,
+    "model": "base",
+    "model_path": "C:\\Users\\rohan\\.cache\\huggingface\\hub\\models--Systran--faster-whisper-base\\snapshots\\ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66",
+    "language": "en",
+    "language_probability": 0.9912599921226501,
+    "duration_s": 3.5334375
+  }
+}

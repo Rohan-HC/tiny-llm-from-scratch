@@ -1,0 +1,193 @@
+{
+  "verdict": "Sequence-level KD from Qwen/Qwen2.5-0.5B-Instruct on 1500 synthetic stories: student val loss 4.6119 (ppl 100.68) vs real-data 2.3365 (ppl 10.35); delta +2.2754 nats.",
+  "summary": {
+    "teacher_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_synthetic_stories": 1500,
+    "synthetic_chars": 524251,
+    "synthetic_train_tokens": 162772,
+    "real_train_tokens": 6239776,
+    "val_tokens": 703630,
+    "tokens_seen": 6144000,
+    "max_steps": 1500,
+    "batch_size": 32,
+    "synthetic_val_loss": 4.611915760040283,
+    "synthetic_val_perplexity": 100.67683766802757,
+    "real_val_loss": 2.3365106916427614,
+    "real_val_perplexity": 10.345076350987915,
+    "val_loss_delta_synthetic_minus_real": 2.2754050683975215,
+    "val_loss_delta_pct": 97.3847488280793,
+    "logit_kd_feasible": false
+  },
+  "config": {
+    "config_path": "configs\\tiny.toml",
+    "real_data_dir": "data\\phase2\\clean",
+    "tokenizer_path": "data\\phase2\\tokenizer.json",
+    "synthetic_path": "data\\phase9\\synthetic.txt",
+    "work_dir": "data\\phase9",
+    "out_dir": "checkpoints\\phase9\\distill",
+    "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+    "num_stories": 1500,
+    "max_steps": 1500,
+    "batch_size": null,
+    "eval_batches": 50,
+    "seed": 1337,
+    "device": "auto",
+    "effective_max_steps": 1500,
+    "effective_batch_size": 32,
+    "model": {
+      "vocab_size": 1024,
+      "block_size": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_embd": 128,
+      "dropout": 0.0,
+      "tie_weights": true,
+      "pos_encoding": "learned",
+      "rope_theta": 10000.0,
+      "sliding_window": null
+    },
+    "train": {
+      "data_dir": "data/processed",
+      "out_dir": "checkpoints",
+      "batch_size": 32,
+      "grad_accum_steps": 1,
+      "max_steps": 1500,
+      "eval_interval": 250,
+      "eval_iters": 20,
+      "learning_rate": 0.003,
+      "min_lr": 0.0003,
+      "warmup_steps": 50,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "seed": 1337,
+      "device": "auto",
+      "dtype": "auto",
+      "log_interval": 10
+    }
+  },
+  "distillation_method": {
+    "type": "sequence_level_kd",
+    "logit_kd_feasible": false,
+    "reason": "Teacher Qwen2.5-0.5B-Instruct uses a 151,936-token BPE vocabulary while the tiny student uses a 1,024-token byte-level BPE trained from scratch; token ids, token boundaries, and sequence lengths do not align, so per-token logit matching (KL divergence) is undefined. The student is trained on teacher-generated text with standard next-token cross-entropy (sequence-level KD).",
+    "teacher_vocab_size": 151936,
+    "student_vocab_size": 1024
+  },
+  "teacher_generation": {
+    "num_stories": 1500,
+    "requested_stories": 1500,
+    "chars": 524251,
+    "mean_chars": 349.5006666666667,
+    "output_path": "data\\phase9\\synthetic.txt",
+    "elapsed_s": 515.758574699983,
+    "batches": 24,
+    "max_new_tokens": 80,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "batch_size": 64,
+    "seed": 1337,
+    "prompt_tokens": 96550,
+    "completion_tokens": 118065,
+    "reused_existing": false
+  },
+  "runs": {
+    "synthetic": {
+      "data_dir": "data\\phase9\\synthetic",
+      "out_dir": "checkpoints\\phase9\\distill\\synthetic",
+      "train_tokens": 162772,
+      "val_tokens": 703630,
+      "best_val_loss": 4.603019285202026,
+      "best_step": 250,
+      "final_val_loss": 4.611915760040283,
+      "final_val_perplexity": 100.67683766802757,
+      "elapsed_s": 141.36255280009937,
+      "eval_curve": [
+        {
+          "step": 250,
+          "train_loss": 2.589171,
+          "val_loss": 4.603019
+        },
+        {
+          "step": 500,
+          "train_loss": 1.922747,
+          "val_loss": 4.783647
+        },
+        {
+          "step": 750,
+          "train_loss": 1.462057,
+          "val_loss": 5.124614
+        },
+        {
+          "step": 1000,
+          "train_loss": 1.026947,
+          "val_loss": 5.566757
+        },
+        {
+          "step": 1250,
+          "train_loss": 0.733218,
+          "val_loss": 5.943033
+        },
+        {
+          "step": 1500,
+          "train_loss": 0.582986,
+          "val_loss": 6.209542
+        }
+      ],
+      "sample": "Once upon a time, there was a friendly tiny boat called Punny loved swimming in the - a snowman with lots of a morning, fluffy might sun shapess! One day, Cling, the moon was a shiny shiny right under a trees! The trains came into the window, just like a tree to"
+    },
+    "real": {
+      "data_dir": "data\\phase2\\clean",
+      "out_dir": "checkpoints\\phase9\\distill\\real",
+      "train_tokens": 6239776,
+      "val_tokens": 703630,
+      "best_val_loss": 2.3502974271774293,
+      "best_step": 1500,
+      "final_val_loss": 2.3365106916427614,
+      "final_val_perplexity": 10.345076350987915,
+      "elapsed_s": 139.65586850000545,
+      "eval_curve": [
+        {
+          "step": 250,
+          "train_loss": 3.359816,
+          "val_loss": 3.418412
+        },
+        {
+          "step": 500,
+          "train_loss": 2.915591,
+          "val_loss": 2.990309
+        },
+        {
+          "step": 750,
+          "train_loss": 2.652169,
+          "val_loss": 2.722816
+        },
+        {
+          "step": 1000,
+          "train_loss": 2.450378,
+          "val_loss": 2.528279
+        },
+        {
+          "step": 1250,
+          "train_loss": 2.326793,
+          "val_loss": 2.408297
+        },
+        {
+          "step": 1500,
+          "train_loss": 2.262873,
+          "val_loss": 2.350297
+        }
+      ],
+      "sample": "Once upon a time, there was a little boy named Tim. Tim was a very trick with a big river. He loved to play with his toys. One day, he found a price of cribolope.\nTim's friend, Sam, saw him. Sam wanted to help Tim. He picked the price and put it in the crice."
+    }
+  },
+  "comparison": {
+    "delta_definition": "synthetic - real; positive means real TinyStories gave lower validation loss",
+    "val_loss_delta": 2.2754050683975215,
+    "val_loss_delta_pct": 97.3847488280793,
+    "perplexity_ratio": 9.731860283313745,
+    "same_val_set": true,
+    "same_token_budget": true,
+    "tokens_seen": 6144000,
+    "eval_batches": 50,
+    "eval_tokens": 204800
+  }
+}

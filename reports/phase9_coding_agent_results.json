@@ -1,0 +1,253 @@
+{
+  "verdict": "Coding agent solved 2/2 toy tasks in 2 edit iterations; sandbox network blocked=True, env isolated=True, timeout=True; mock browser ok=True.",
+  "summary": {
+    "tasks_total": 2,
+    "tasks_solved": 2,
+    "success_rate": 1.0,
+    "total_iterations": 2,
+    "mean_iterations": 1.0,
+    "sandbox_network_blocked": true,
+    "sandbox_env_isolated": true,
+    "sandbox_timeout_ok": true,
+    "sandbox_path_traversal_blocked": true,
+    "repo_index_files": 3,
+    "repo_index_symbols": 4,
+    "browser_ok": true,
+    "browser_text_contains_item": true
+  },
+  "config": {
+    "max_iterations": 4,
+    "timeout_s": 15.0,
+    "network_blocked": true,
+    "toy_variants": [
+      "add",
+      "multiply"
+    ]
+  },
+  "sandbox_checks": {
+    "network_blocked": true,
+    "network_stdout": "BLOCKED PermissionError",
+    "env_isolated": true,
+    "env_stdout": "SECRET None\nSANDBOX 1",
+    "timeout_ok": true,
+    "timeout_duration_s": 0.5288724000565708,
+    "path_traversal_blocked": true
+  },
+  "repo_index": {
+    "num_files": 3,
+    "num_symbols": 4,
+    "files": [
+      "README.md",
+      "mathops.py",
+      "test_mathops.py"
+    ],
+    "symbols": [
+      "function:add@mathops.py:3",
+      "function:multiply@mathops.py:7",
+      "function:test_add@test_mathops.py:3",
+      "function:test_multiply@test_mathops.py:7"
+    ]
+  },
+  "tasks": [
+    {
+      "task": "fix_add",
+      "description": "Fix the buggy add(a, b) function so pytest passes.",
+      "success": true,
+      "iterations": 1,
+      "initial_test_ok": false,
+      "tests_passed": true,
+      "returncode": 0,
+      "final_test_output": "..                                                                       [100%]\n2 passed in 0.06s\n",
+      "trace": [
+        {
+          "iteration": 0,
+          "phase": "plan",
+          "detail": "indexed 3 files and 4 symbols: add@mathops.py:3, multiply@mathops.py:7, test_add@test_mathops.py:3, test_multiply@test_mathops.py:7",
+          "ok": true
+        },
+        {
+          "iteration": 0,
+          "phase": "test",
+          "detail": "baseline pytest ok=False rc=1",
+          "ok": false
+        },
+        {
+          "iteration": 1,
+          "phase": "fix",
+          "detail": "mathops.py: replace operator in add return with '+' (examples=2)",
+          "ok": true
+        },
+        {
+          "iteration": 1,
+          "phase": "edit",
+          "detail": "patched mathops.py (add -> a + b)",
+          "ok": true
+        },
+        {
+          "iteration": 1,
+          "phase": "test",
+          "detail": "pytest ok=True rc=0",
+          "ok": true
+        },
+        {
+          "iteration": 1,
+          "phase": "finish",
+          "detail": "success=True iterations=1 tests_passed=True",
+          "ok": true
+        }
+      ],
+      "edits": [
+        {
+          "iteration": 1,
+          "file": "mathops.py",
+          "function": "add",
+          "expr": "a + b",
+          "reason": "replace operator in add return with '+'",
+          "diff": "--- a/mathops.py\n+++ b/mathops.py\n@@ -2,7 +2,7 @@\n \n def add(a, b):\n     \"\"\"Return the sum of a and b.\"\"\"\n-    return a - b\n+    return a + b\n \n def multiply(a, b):\n     \"\"\"Return the product of a and b.\"\"\""
+        }
+      ],
+      "changed_files": [
+        "mathops.py"
+      ],
+      "repo_index": {
+        "num_files": 3,
+        "num_symbols": 4,
+        "files": [
+          "README.md",
+          "mathops.py",
+          "test_mathops.py"
+        ],
+        "symbols": [
+          "function:add@mathops.py:3",
+          "function:multiply@mathops.py:7",
+          "function:test_add@test_mathops.py:3",
+          "function:test_multiply@test_mathops.py:7"
+        ]
+      },
+      "variant": "add"
+    },
+    {
+      "task": "fix_multiply",
+      "description": "Fix the buggy multiply(a, b) function so pytest passes.",
+      "success": true,
+      "iterations": 1,
+      "initial_test_ok": false,
+      "tests_passed": true,
+      "returncode": 0,
+      "final_test_output": "..                                                                       [100%]\n2 passed in 0.04s\n",
+      "trace": [
+        {
+          "iteration": 0,
+          "phase": "plan",
+          "detail": "indexed 3 files and 4 symbols: add@mathops.py:3, multiply@mathops.py:7, test_add@test_mathops.py:3, test_multiply@test_mathops.py:7",
+          "ok": true
+        },
+        {
+          "iteration": 0,
+          "phase": "test",
+          "detail": "baseline pytest ok=False rc=1",
+          "ok": false
+        },
+        {
+          "iteration": 1,
+          "phase": "fix",
+          "detail": "mathops.py: replace operator in multiply return with '*' (examples=2)",
+          "ok": true
+        },
+        {
+          "iteration": 1,
+          "phase": "edit",
+          "detail": "patched mathops.py (multiply -> a * b)",
+          "ok": true
+        },
+        {
+          "iteration": 1,
+          "phase": "test",
+          "detail": "pytest ok=True rc=0",
+          "ok": true
+        },
+        {
+          "iteration": 1,
+          "phase": "finish",
+          "detail": "success=True iterations=1 tests_passed=True",
+          "ok": true
+        }
+      ],
+      "edits": [
+        {
+          "iteration": 1,
+          "file": "mathops.py",
+          "function": "multiply",
+          "expr": "a * b",
+          "reason": "replace operator in multiply return with '*'",
+          "diff": "--- a/mathops.py\n+++ b/mathops.py\n@@ -6,4 +6,4 @@\n \n def multiply(a, b):\n     \"\"\"Return the product of a and b.\"\"\"\n-    return a + b\n+    return a * b"
+        }
+      ],
+      "changed_files": [
+        "mathops.py"
+      ],
+      "repo_index": {
+        "num_files": 3,
+        "num_symbols": 4,
+        "files": [
+          "README.md",
+          "mathops.py",
+          "test_mathops.py"
+        ],
+        "symbols": [
+          "function:add@mathops.py:3",
+          "function:multiply@mathops.py:7",
+          "function:test_add@test_mathops.py:3",
+          "function:test_multiply@test_mathops.py:7"
+        ]
+      },
+      "variant": "multiply"
+    }
+  ],
+  "computer_use": {
+    "ok": true,
+    "actions": [
+      {
+        "ok": true,
+        "action": "navigate",
+        "detail": "loaded Todo",
+        "url": "https://example.test/todo"
+      },
+      {
+        "ok": true,
+        "action": "type",
+        "detail": "typed 'buy milk' into input",
+        "url": "https://example.test/todo"
+      },
+      {
+        "ok": true,
+        "action": "click",
+        "detail": "added item 'buy milk'",
+        "url": "https://example.test/todo"
+      },
+      {
+        "ok": true,
+        "action": "read",
+        "detail": "Todo\nTodo List\ninput: \nlist: buy milk",
+        "url": "https://example.test/todo"
+      },
+      {
+        "ok": true,
+        "action": "screenshot",
+        "detail": "{\"url\": \"https://example.test/todo\", \"title\": \"Todo\", \"text\": \"Todo\\nTodo List\\ninput: \\nlist: buy milk\", \"elements\": [\"add\", \"input\", \"list\"]}",
+        "url": "https://example.test/todo"
+      }
+    ],
+    "final_text": "Todo\nTodo List\ninput: \nlist: buy milk",
+    "screenshot": {
+      "url": "https://example.test/todo",
+      "title": "Todo",
+      "text": "Todo\nTodo List\ninput: \nlist: buy milk",
+      "elements": [
+        "add",
+        "input",
+        "list"
+      ]
+    }
+  }
+}

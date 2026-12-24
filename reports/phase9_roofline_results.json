@@ -1,0 +1,315 @@
+{
+  "verdict": "Decode is memory-bound at seq 128 and 512 (AI ~0.49 FLOP/B vs ridge 40.2 fp32 / 321.4 fp16-tensor); prefill is compute-bound in fp32 at seq 128 (AI 56.0) and compute-bound at seq 512 (AI 186.1), but memory-bound in fp16 tensor at seq 128 (AI 112.1) and compute-bound at seq 512 (AI 372.3); counting explicit attention score-matrix traffic makes prefill memory-bound at both lengths",
+  "summary": {
+    "params": 940800,
+    "non_embedding_params": 793344,
+    "position_embedding_params": 16384,
+    "ridge_point_fp32": 40.17857142857143,
+    "ridge_point_fp16_tensor": 321.42857142857144,
+    "prefill_128_flops": 269615104,
+    "prefill_128_ai_fp32": 56.03234730793786,
+    "prefill_128_bound_fp32": "compute",
+    "prefill_128_ai_fp16": 112.06469461587572,
+    "prefill_128_bound_fp16_tensor": "memory",
+    "prefill_128_bound_fp32_with_scores": "memory",
+    "prefill_128_bound_fp16_tensor_with_scores": "memory",
+    "prefill_512_flops": 1481113600,
+    "prefill_512_ai_fp32": 186.12791146570584,
+    "prefill_512_bound_fp32": "compute",
+    "prefill_512_ai_fp16": 372.25582293141167,
+    "prefill_512_bound_fp16_tensor": "compute",
+    "prefill_512_bound_fp32_with_scores": "memory",
+    "prefill_512_bound_fp16_tensor_with_scores": "memory",
+    "decode_128_flops": 2106368,
+    "decode_128_ai_fp32": 0.4903456495828367,
+    "decode_128_bound_fp32": "memory",
+    "decode_128_ai_fp16": 0.9806912991656734,
+    "decode_128_bound_fp16_tensor": "memory",
+    "decode_128_bound_fp32_with_scores": "memory",
+    "decode_128_bound_fp16_tensor_with_scores": "memory",
+    "decode_512_flops": 2892800,
+    "decode_512_ai_fp32": 0.49293317047635665,
+    "decode_512_bound_fp32": "memory",
+    "decode_512_ai_fp16": 0.9858663409527133,
+    "decode_512_bound_fp16_tensor": "memory",
+    "decode_512_bound_fp32_with_scores": "memory",
+    "decode_512_bound_fp16_tensor_with_scores": "memory"
+  },
+  "assumptions": {
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU (estimated peaks)",
+    "peak_fp32_tflops": 9.0,
+    "peak_fp16_tensor_tflops": 72.0,
+    "bandwidth_gbs": 224.0,
+    "ridge_point_fp32": 40.17857142857143,
+    "ridge_point_fp16_tensor": 321.42857142857144,
+    "flops_counting": "2 FLOPs per multiply-add; dense (non-causal-halved) attention; biases and LayerNorm estimated; lm_head applied to every prefill token and one decode token",
+    "bytes_counting": "weights read once per forward + KV cache traffic + logits output; explicit attention score-matrix traffic reported separately",
+    "decode_definition": "one new token with a KV cache at context length seq_len",
+    "seq_512_note": "the 940k checkpoint has block_size 128; seq 512 assumes extending block_size (or using RoPE) to 512"
+  },
+  "model": {
+    "config": {
+      "vocab_size": 1024,
+      "block_size": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_embd": 128,
+      "dropout": 0.0,
+      "tie_weights": true,
+      "pos_encoding": "learned",
+      "rope_theta": 10000.0,
+      "sliding_window": null
+    },
+    "params": {
+      "token_embedding": 131072,
+      "position_embedding": 16384,
+      "per_layer_attention": 66048,
+      "per_layer_mlp": 131712,
+      "per_layer_ln": 512,
+      "per_layer": 198272,
+      "ln_f": 256,
+      "total": 940800,
+      "non_embedding": 793344
+    },
+    "checkpoint_used": "checkpoints/phase2/clean/best.pt"
+  },
+  "cases": [
+    {
+      "phase": "prefill",
+      "seq_len": 128,
+      "tokens": 128,
+      "flops": 269615104,
+      "flops_breakdown": {
+        "linear_per_token": 1835008,
+        "bias_per_token": 4608,
+        "layernorm_per_token": 4608,
+        "per_token_total": 1844224,
+        "token_count": 128,
+        "attention": 33554432
+      },
+      "fp32": {
+        "bytes": 4811776,
+        "bytes_breakdown": {
+          "weights": 3763200,
+          "kv_cache": 524288,
+          "output_logits": 524288,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 56.03234730793786,
+        "ridge_point": 40.17857142857143,
+        "bound": "compute",
+        "compute_time_ms": 0.029957233777777776,
+        "memory_time_ms": 0.021481142857142855,
+        "theoretical_ms": 0.029957233777777776,
+        "theoretical_tokens_per_s": 4272757.656781721,
+        "with_score_traffic": {
+          "bytes": 7957504,
+          "arithmetic_intensity": 33.88186848539441,
+          "bound": "memory",
+          "theoretical_ms": 0.035524571428571426
+        }
+      },
+      "fp16": {
+        "bytes": 2405888,
+        "bytes_breakdown": {
+          "weights": 1881600,
+          "kv_cache": 262144,
+          "output_logits": 262144,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 112.06469461587572,
+        "ridge_point": 321.42857142857144,
+        "bound": "memory",
+        "compute_time_ms": 0.003744654222222222,
+        "memory_time_ms": 0.010740571428571427,
+        "theoretical_ms": 0.010740571428571427,
+        "theoretical_tokens_per_s": 11917429.240263887,
+        "with_score_traffic": {
+          "bytes": 3978752,
+          "arithmetic_intensity": 67.76373697078883,
+          "bound": "memory",
+          "theoretical_ms": 0.017762285714285713
+        }
+      }
+    },
+    {
+      "phase": "prefill",
+      "seq_len": 512,
+      "tokens": 512,
+      "flops": 1481113600,
+      "flops_breakdown": {
+        "linear_per_token": 1835008,
+        "bias_per_token": 4608,
+        "layernorm_per_token": 4608,
+        "per_token_total": 1844224,
+        "token_count": 512,
+        "attention": 536870912
+      },
+      "fp32": {
+        "bytes": 7957504,
+        "bytes_breakdown": {
+          "weights": 3763200,
+          "kv_cache": 2097152,
+          "output_logits": 2097152,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 186.12791146570584,
+        "ridge_point": 40.17857142857143,
+        "bound": "compute",
+        "compute_time_ms": 0.16456817777777777,
+        "memory_time_ms": 0.035524571428571426,
+        "theoretical_ms": 0.16456817777777777,
+        "theoretical_tokens_per_s": 3111172.5663716816,
+        "with_score_traffic": {
+          "bytes": 58289152,
+          "arithmetic_intensity": 25.40976406724874,
+          "bound": "memory",
+          "theoretical_ms": 0.26021942857142855
+        }
+      },
+      "fp16": {
+        "bytes": 3978752,
+        "bytes_breakdown": {
+          "weights": 1881600,
+          "kv_cache": 1048576,
+          "output_logits": 1048576,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 372.25582293141167,
+        "ridge_point": 321.42857142857144,
+        "bound": "compute",
+        "compute_time_ms": 0.02057102222222222,
+        "memory_time_ms": 0.017762285714285713,
+        "theoretical_ms": 0.02057102222222222,
+        "theoretical_tokens_per_s": 24889380.530973453,
+        "with_score_traffic": {
+          "bytes": 29144576,
+          "arithmetic_intensity": 50.81952813449748,
+          "bound": "memory",
+          "theoretical_ms": 0.13010971428571427
+        }
+      }
+    },
+    {
+      "phase": "decode",
+      "seq_len": 128,
+      "tokens": 1,
+      "flops": 2106368,
+      "flops_breakdown": {
+        "linear_per_token": 1835008,
+        "bias_per_token": 4608,
+        "layernorm_per_token": 4608,
+        "per_token_total": 1844224,
+        "token_count": 1,
+        "attention": 262144
+      },
+      "fp32": {
+        "bytes": 4295680,
+        "bytes_breakdown": {
+          "weights": 3763200,
+          "kv_cache": 528384,
+          "output_logits": 4096,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 0.4903456495828367,
+        "ridge_point": 40.17857142857143,
+        "bound": "memory",
+        "compute_time_ms": 0.00023404088888888887,
+        "memory_time_ms": 0.019177142857142854,
+        "theoretical_ms": 0.019177142857142854,
+        "theoretical_tokens_per_s": 52145.41120381407,
+        "with_score_traffic": {
+          "bytes": 4320256,
+          "arithmetic_intensity": 0.48755629296041714,
+          "bound": "memory",
+          "theoretical_ms": 0.019286857142857144
+        }
+      },
+      "fp16": {
+        "bytes": 2147840,
+        "bytes_breakdown": {
+          "weights": 1881600,
+          "kv_cache": 264192,
+          "output_logits": 2048,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 0.9806912991656734,
+        "ridge_point": 321.42857142857144,
+        "bound": "memory",
+        "compute_time_ms": 2.925511111111111e-05,
+        "memory_time_ms": 0.009588571428571427,
+        "theoretical_ms": 0.009588571428571427,
+        "theoretical_tokens_per_s": 104290.82240762813,
+        "with_score_traffic": {
+          "bytes": 2160128,
+          "arithmetic_intensity": 0.9751125859208343,
+          "bound": "memory",
+          "theoretical_ms": 0.009643428571428572
+        }
+      }
+    },
+    {
+      "phase": "decode",
+      "seq_len": 512,
+      "tokens": 1,
+      "flops": 2892800,
+      "flops_breakdown": {
+        "linear_per_token": 1835008,
+        "bias_per_token": 4608,
+        "layernorm_per_token": 4608,
+        "per_token_total": 1844224,
+        "token_count": 1,
+        "attention": 1048576
+      },
+      "fp32": {
+        "bytes": 5868544,
+        "bytes_breakdown": {
+          "weights": 3763200,
+          "kv_cache": 2101248,
+          "output_logits": 4096,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 0.49293317047635665,
+        "ridge_point": 40.17857142857143,
+        "bound": "memory",
+        "compute_time_ms": 0.0003214222222222222,
+        "memory_time_ms": 0.026198857142857142,
+        "theoretical_ms": 0.026198857142857142,
+        "theoretical_tokens_per_s": 38169.60390856744,
+        "with_score_traffic": {
+          "bytes": 5966848,
+          "arithmetic_intensity": 0.48481208168869055,
+          "bound": "memory",
+          "theoretical_ms": 0.026637714285714285
+        }
+      },
+      "fp16": {
+        "bytes": 2934272,
+        "bytes_breakdown": {
+          "weights": 1881600,
+          "kv_cache": 1050624,
+          "output_logits": 2048,
+          "attention_scores": 0
+        },
+        "arithmetic_intensity": 0.9858663409527133,
+        "ridge_point": 321.42857142857144,
+        "bound": "memory",
+        "compute_time_ms": 4.0177777777777776e-05,
+        "memory_time_ms": 0.013099428571428571,
+        "theoretical_ms": 0.013099428571428571,
+        "theoretical_tokens_per_s": 76339.20781713488,
+        "with_score_traffic": {
+          "bytes": 2983424,
+          "arithmetic_intensity": 0.9696241633773811,
+          "bound": "memory",
+          "theoretical_ms": 0.013318857142857143
+        }
+      }
+    }
+  ],
+  "caveats": [
+    "Peak numbers are estimates for an RTX 3050 Laptop GPU (9 TFLOPS fp32, 72 TFLOPS fp16 tensor, 224 GB/s).",
+    "FLOPs count dense attention without causal halving; explicit attention score-matrix traffic is reported separately and makes prefill memory-bound.",
+    "The 940k checkpoint has block_size 128; seq 512 assumes extending block_size or using RoPE."
+  ]
+}

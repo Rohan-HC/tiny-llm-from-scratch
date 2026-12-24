@@ -1,0 +1,48 @@
+{
+  "verdict": "RoPE and sliding window verified; default learned path bit-identical",
+  "summary": {
+    "learned_params": 940800,
+    "learned_non_embedding_params": 793344,
+    "rope_params": 924416,
+    "rope_non_embedding_params": 793344,
+    "position_embedding_params": 16384,
+    "token_embedding_params": 131072,
+    "rope_has_position_embedding": false,
+    "config_matches_default": true,
+    "logits_match_default_vs_checkpoint": true,
+    "logits_max_abs_diff": 0.0,
+    "rope_forward_shape": [
+      2,
+      32,
+      1024
+    ],
+    "rope_forward_finite": true,
+    "rope_cached_max_abs_diff": 0.0,
+    "rope_prefill_max_abs_diff": 4.470348358154297e-07,
+    "rope_decode_max_abs_diff": 5.066394805908203e-07,
+    "sliding_window_far_token_max_abs_diff": 0.0,
+    "sliding_window_near_token_max_abs_diff": 0.15326425433158875,
+    "sliding_window_cached_max_abs_diff": 0.0,
+    "rope_norm_max_abs_diff": 4.76837158203125e-07,
+    "rope_relative_dot_max_abs_diff": 8.344650268554688e-07
+  },
+  "config": {
+    "checkpoint": "checkpoints\\phase2\\clean\\best.pt",
+    "seed": 1337
+  },
+  "caveats": [
+    "The RoPE model in this report is randomly initialized for forward checks; no training is performed here.",
+    "With L layers each using a sliding window of W positions, a token can influence positions up to L*(W-1) ahead."
+  ],
+  "checks": {
+    "learned_path_bit_identical": true,
+    "rope_removes_position_embedding": true,
+    "rope_cached_matches_uncached": true,
+    "rope_prefill_decode_match_uncached": true,
+    "sliding_window_masks_far_tokens": true,
+    "sliding_window_keeps_near_tokens": true,
+    "sliding_window_cached_matches_uncached": true,
+    "rope_preserves_norm": true,
+    "rope_relative_position_property": true
+  }
+}

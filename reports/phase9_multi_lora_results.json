@@ -1,0 +1,466 @@
+{
+  "verdict": "4 LoRA adapters served from one base model: 32/32 outputs match single-adapter runs; 3.35x less model memory; switch overhead 1.062 ms/switch (0.72% of serving time); measured throughput switching 79.6, dedicated 78.0, grouped 97.1, shared 100.4 tok/s (paired median switching/dedicated ratio 0.99x; shared-GPU run-to-run noise) on cuda.",
+  "summary": {
+    "device": "cuda",
+    "num_adapters": 4,
+    "num_requests": 32,
+    "requests_per_adapter": 8,
+    "max_new_tokens": 8,
+    "multi_lora_switch_throughput_tok_s": 79.61391976105942,
+    "multi_lora_grouped_throughput_tok_s": 97.1122607128261,
+    "single_adapter_dedicated_throughput_tok_s": 77.98685464656972,
+    "single_adapter_shared_throughput_tok_s": 100.44557421439124,
+    "switch_throughput_ratio_vs_dedicated": 0.990249677021079,
+    "grouped_throughput_ratio_vs_dedicated": 1.2452388438145274,
+    "switch_throughput_ratio_of_medians": 1.0208633252599226,
+    "grouped_throughput_ratio_of_medians": 1.2452388438145277,
+    "switch_count_interleaved": 32,
+    "switch_count_grouped": 4,
+    "mean_switch_ms": 1.061937992926687,
+    "switch_overhead_fraction": 0.007185902615162088,
+    "outputs_match": true,
+    "exact_match_rate": 1.0,
+    "memory_saving_ratio": 3.3462438816769526,
+    "name_v1_accuracy": 0.953125,
+    "name_half_accuracy": 0.9140625,
+    "name_strong_accuracy": 0.9375,
+    "name_perturbed_accuracy": 0.953125
+  },
+  "config": {
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "adapter": "checkpoints/phase3/lora/adapter.pt",
+    "cleaned_dir": "data/cleaned",
+    "device": "cuda",
+    "max_new_tokens": 8,
+    "requests_per_adapter": 8,
+    "eval_limit": 128,
+    "eval_examples": 128,
+    "eval_available": 327,
+    "switch_iters": 50,
+    "repeat": 5,
+    "seed": 1337
+  },
+  "adapters": {
+    "name_v1": {
+      "description": "Phase 3 name-extraction adapter (original)",
+      "derived_from": null,
+      "scale": 1.0,
+      "config": {
+        "r": 8,
+        "alpha": 16.0,
+        "dropout": 0.0,
+        "target_modules": [
+          "qkv",
+          "proj",
+          "fc"
+        ],
+        "base_checkpoint": "checkpoints/phase2/clean/best.pt",
+        "tokenizer": "data/phase2/tokenizer.json",
+        "step": 600,
+        "eval_accuracy": 0.963302752293578,
+        "eval_loss": 0.1038282454831727,
+        "scale": 1.0
+      },
+      "params": 65536,
+      "bytes": 262144
+    },
+    "name_half": {
+      "description": "name_v1 with B scaled by 0.5 (effective alpha 8)",
+      "derived_from": "name_v1",
+      "scale": 0.5,
+      "config": {
+        "r": 8,
+        "alpha": 16.0,
+        "dropout": 0.0,
+        "target_modules": [
+          "qkv",
+          "proj",
+          "fc"
+        ],
+        "base_checkpoint": "checkpoints/phase2/clean/best.pt",
+        "tokenizer": "data/phase2/tokenizer.json",
+        "step": 600,
+        "eval_accuracy": 0.963302752293578,
+        "eval_loss": 0.1038282454831727,
+        "scale": 0.5,
+        "derived_from": "name_v1"
+      },
+      "params": 65536,
+      "bytes": 262144
+    },
+    "name_strong": {
+      "description": "name_v1 with B scaled by 1.5 (effective alpha 24)",
+      "derived_from": "name_v1",
+      "scale": 1.5,
+      "config": {
+        "r": 8,
+        "alpha": 16.0,
+        "dropout": 0.0,
+        "target_modules": [
+          "qkv",
+          "proj",
+          "fc"
+        ],
+        "base_checkpoint": "checkpoints/phase2/clean/best.pt",
+        "tokenizer": "data/phase2/tokenizer.json",
+        "step": 600,
+        "eval_accuracy": 0.963302752293578,
+        "eval_loss": 0.1038282454831727,
+        "scale": 1.5,
+        "derived_from": "name_v1"
+      },
+      "params": 65536,
+      "bytes": 262144
+    },
+    "name_perturbed": {
+      "description": "name_v1 with deterministic Gaussian noise (std 0.02) added to B",
+      "derived_from": "name_v1",
+      "scale": 1.0,
+      "config": {
+        "r": 8,
+        "alpha": 16.0,
+        "dropout": 0.0,
+        "target_modules": [
+          "qkv",
+          "proj",
+          "fc"
+        ],
+        "base_checkpoint": "checkpoints/phase2/clean/best.pt",
+        "tokenizer": "data/phase2/tokenizer.json",
+        "step": 600,
+        "eval_accuracy": 0.963302752293578,
+        "eval_loss": 0.1038282454831727,
+        "scale": 1.0,
+        "perturb_std": 0.02,
+        "derived_from": "name_v1"
+      },
+      "params": 65536,
+      "bytes": 262144
+    }
+  },
+  "evaluation": {
+    "name_v1": {
+      "accuracy": 0.953125,
+      "target_loss": 0.13327090824599816,
+      "target_perplexity": 1.1425594851938123,
+      "n_examples": 128
+    },
+    "name_half": {
+      "accuracy": 0.9140625,
+      "target_loss": 0.2286056164091667,
+      "target_perplexity": 1.2568462617112304,
+      "n_examples": 128
+    },
+    "name_strong": {
+      "accuracy": 0.9375,
+      "target_loss": 0.14034343082292944,
+      "target_perplexity": 1.1506689061766955,
+      "n_examples": 128
+    },
+    "name_perturbed": {
+      "accuracy": 0.953125,
+      "target_loss": 0.14459266704795634,
+      "target_perplexity": 1.1555687731492847,
+      "n_examples": 128
+    }
+  },
+  "benchmark": {
+    "multi_lora_switching": {
+      "n_requests": 32,
+      "total_tokens": 256,
+      "total_s": 3.215518099954352,
+      "repeat_times_s": [
+        2.990374300046824,
+        2.779238900053315,
+        3.3149261000799015,
+        3.215518099954352,
+        4.001614300068468
+      ],
+      "throughput_req_s": 9.951739970132428,
+      "throughput_tok_s": 79.61391976105942,
+      "latency_ms_p50": 87.48359989840537,
+      "latency_ms_p95": 109.33710006065667,
+      "mean_latency_ms": 92.624649994832,
+      "switch_time_total_ms": 23.106399923563004,
+      "switch_overhead_fraction": 0.007185902615162088,
+      "mean_switch_ms": 0.7220749976113439,
+      "switches": 32,
+      "stats": {
+        "active_adapter": "name_perturbed",
+        "switch_count": 32,
+        "cache_hits": 0,
+        "request_count": 32,
+        "switch_time_total_ms": 23.106399923563004,
+        "mean_switch_ms": 0.7220749976113439
+      }
+    },
+    "multi_lora_grouped": {
+      "n_requests": 32,
+      "total_tokens": 256,
+      "total_s": 2.6361243999563158,
+      "repeat_times_s": [
+        2.9263161999406293,
+        2.1006102000828832,
+        2.6361243999563158,
+        2.2066968999570236,
+        3.1899080000584945
+      ],
+      "throughput_req_s": 12.139032589103262,
+      "throughput_tok_s": 97.1122607128261,
+      "latency_ms_p50": 90.6601999886334,
+      "latency_ms_p95": 114.95800002012402,
+      "mean_latency_ms": 90.98096249363152,
+      "switch_time_total_ms": 2.193099819123745,
+      "switch_overhead_fraction": 0.0008319409429843629,
+      "mean_switch_ms": 0.06853436934761703,
+      "switches": 4,
+      "stats": {
+        "active_adapter": "name_v1",
+        "switch_count": 4,
+        "cache_hits": 28,
+        "request_count": 32,
+        "switch_time_total_ms": 2.193099819123745,
+        "mean_switch_ms": 0.5482749547809362
+      }
+    },
+    "single_adapter_dedicated": {
+      "n_requests": 32,
+      "total_tokens": 256,
+      "total_s": 3.2826044999528676,
+      "repeat_times_s": [
+        2.8798501000273973,
+        3.353419499937445,
+        3.2826044999528676,
+        3.379240900045261,
+        2.667752099921927
+      ],
+      "throughput_req_s": 9.748356830821216,
+      "throughput_tok_s": 77.98685464656972,
+      "latency_ms_p50": 93.4629999101162,
+      "latency_ms_p95": 124.98670001514256,
+      "mean_latency_ms": 89.55945938214427,
+      "switch_time_total_ms": 0.0,
+      "switch_overhead_fraction": 0.0,
+      "mean_switch_ms": 0.0,
+      "switches": 0
+    },
+    "single_adapter_shared": {
+      "n_requests": 32,
+      "total_tokens": 256,
+      "total_s": 2.5486438999651,
+      "repeat_times_s": [
+        2.2209829000057653,
+        3.4285224999766797,
+        2.4350651000859216,
+        2.5486438999651,
+        2.821853299974464
+      ],
+      "throughput_req_s": 12.555696776798905,
+      "throughput_tok_s": 100.44557421439124,
+      "latency_ms_p50": 68.05300002451986,
+      "latency_ms_p95": 96.47089999634773,
+      "mean_latency_ms": 68.89660000160802,
+      "switch_time_total_ms": 0.0,
+      "switch_overhead_fraction": 0.0,
+      "mean_switch_ms": 0.0,
+      "switches": 0
+    },
+    "switch_microbench": {
+      "iters": 50,
+      "mean_ms": 1.061937992926687,
+      "p50_ms": 0.9791000047698617,
+      "p95_ms": 1.689000055193901,
+      "bytes_per_switch": 262144
+    }
+  },
+  "verification": {
+    "switching_vs_dedicated": {
+      "label": "multi_lora_switching",
+      "n_requests": 32,
+      "exact_match_count": 32,
+      "exact_match_rate": 1.0,
+      "all_match": true,
+      "mismatches": []
+    },
+    "grouped_vs_dedicated": {
+      "label": "multi_lora_grouped",
+      "n_requests": 32,
+      "exact_match_count": 32,
+      "exact_match_rate": 1.0,
+      "all_match": true,
+      "mismatches": []
+    },
+    "shared_vs_dedicated": {
+      "label": "single_adapter_shared_vs_dedicated",
+      "n_requests": 8,
+      "exact_match_count": 8,
+      "exact_match_rate": 1.0,
+      "all_match": true,
+      "mismatches": []
+    }
+  },
+  "memory": {
+    "base_model_bytes": 3763200,
+    "adapter_bytes": 1048576,
+    "total_bytes": 4811776,
+    "num_adapters": 4,
+    "dedicated_total_bytes": 16101376,
+    "memory_saving_ratio": 3.3462438816769526
+  },
+  "samples": [
+    {
+      "adapter": "name_v1",
+      "prompt_index": 0,
+      "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        951,
+        117,
+        112,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Pup<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 1.6986000118777156,
+      "generate_ms": 251.43689999822527
+    },
+    {
+      "adapter": "name_half",
+      "prompt_index": 0,
+      "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        951,
+        117,
+        112,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Pup<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 0.7990000303834677,
+      "generate_ms": 106.37139994651079
+    },
+    {
+      "adapter": "name_strong",
+      "prompt_index": 0,
+      "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        951,
+        117,
+        112,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Pup<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 0.8626999333500862,
+      "generate_ms": 106.9074000697583
+    },
+    {
+      "adapter": "name_perturbed",
+      "prompt_index": 0,
+      "prompt": "Once upon a time, there was a little puppy named Pup.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        951,
+        117,
+        112,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Pup<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 0.7431999547407031,
+      "generate_ms": 93.08889997191727
+    },
+    {
+      "adapter": "name_v1",
+      "prompt_index": 1,
+      "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        379,
+        778,
+        121,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Binky<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 0.4463000223040581,
+      "generate_ms": 91.50650002993643
+    },
+    {
+      "adapter": "name_half",
+      "prompt_index": 1,
+      "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        379,
+        778,
+        121,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Binky<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 2.960599958896637,
+      "generate_ms": 95.90499999467283
+    },
+    {
+      "adapter": "name_strong",
+      "prompt_index": 1,
+      "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        379,
+        778,
+        121,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Binky<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 0.6305000279098749,
+      "generate_ms": 108.51130005903542
+    },
+    {
+      "adapter": "name_perturbed",
+      "prompt_index": 1,
+      "prompt": "Once upon a time, there was a clever little dog named Binky.\nQuestion: What is the name of the character?\nAnswer:",
+      "output_ids": [
+        379,
+        778,
+        121,
+        256,
+        435,
+        444,
+        259,
+        403
+      ],
+      "output_text": " Binky<|endoftext|>Once upon a time",
+      "switched": true,
+      "switch_ms": 0.5312999710440636,
+      "generate_ms": 167.3830000218004
+    }
+  ],
+  "notes": "One LoRA-wrapped base model holds all adapters in memory; per-request switching copies the adapter's A/B tensors into the shared LoRALinear modules (skipped when the adapter is already active). name_half, name_strong, and name_perturbed are derived deterministically from the Phase 3 adapter in memory (B scaled or perturbed) so no extra checkpoint files are written. single_adapter_dedicated uses one model per adapter with no switching; single_adapter_shared serves every request with name_v1 on one model. Outputs are compared token-for-token against the dedicated single-adapter runs. Modes are timed in rotated order across repeat runs; throughput is the median over repeats and the throughput ratios are medians of per-repeat paired ratios. On a shared GPU the mode-to-mode ratios still include contention noise, while the switch microbenchmark and switch_overhead_fraction isolate the adapter-switch cost."
+}

@@ -1,0 +1,261 @@
+{
+  "verdict": "4-expert top-2 MoE (943,360 active / 1,470,720 total params) val loss 2.8184 vs dense active-matched 2.8962 and total-matched 2.9184 after 600 steps; MoE 73,221 tok/s.",
+  "summary": {
+    "n_experts": 4,
+    "top_k": 2,
+    "expert_hidden": 256,
+    "aux_loss_coef": 0.01,
+    "max_steps": 600,
+    "tokens_seen": 2457600,
+    "moe_val_loss": 2.8183944511413572,
+    "moe_val_perplexity": 16.74993623069861,
+    "dense_active_val_loss": 2.896207790374756,
+    "dense_active_val_perplexity": 18.10535571527461,
+    "dense_total_val_loss": 2.9183962965011596,
+    "dense_total_val_perplexity": 18.511576562277483,
+    "moe_total_params": 1470720,
+    "moe_active_params": 943360,
+    "dense_active_total_params": 940800,
+    "dense_active_active_params": 940800,
+    "dense_total_total_params": 1467136,
+    "dense_total_active_params": 1467136,
+    "moe_tokens_per_s": 73221.19750845163,
+    "dense_active_tokens_per_s": 250472.50492846465,
+    "dense_total_tokens_per_s": 249209.46517031622,
+    "moe_expert_usage": [
+      0.30286940932273865,
+      0.19324778020381927,
+      0.17509795725345612,
+      0.32878485321998596
+    ],
+    "moe_aux_loss_mean": 4.77328125,
+    "moe_aux_loss_per_layer_mean": 1.1933203125
+  },
+  "config": {
+    "config_path": "configs\\tiny.toml",
+    "data_dir": "data\\phase2\\clean",
+    "model": {
+      "vocab_size": 1024,
+      "block_size": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_embd": 128,
+      "dropout": 0.0,
+      "tie_weights": true,
+      "pos_encoding": "learned",
+      "rope_theta": 10000.0,
+      "sliding_window": null
+    },
+    "train": {
+      "data_dir": "data/processed",
+      "out_dir": "checkpoints",
+      "batch_size": 32,
+      "grad_accum_steps": 1,
+      "max_steps": 600,
+      "eval_interval": 100,
+      "eval_iters": 20,
+      "learning_rate": 0.003,
+      "min_lr": 0.0003,
+      "warmup_steps": 50,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "seed": 1337,
+      "device": "auto",
+      "dtype": "auto",
+      "log_interval": 100
+    },
+    "n_experts": 4,
+    "top_k": 2,
+    "expert_hidden": 256,
+    "aux_loss_coef": 0.01,
+    "dense_active_mult": 4,
+    "dense_total_mult": 8,
+    "final_eval_batches": 50,
+    "device": "cuda",
+    "amp_dtype": "torch.bfloat16"
+  },
+  "runs": {
+    "moe": {
+      "total_params": 1470720,
+      "active_params": 943360,
+      "non_embedding_params": 1323264,
+      "val_loss": 2.8183944511413572,
+      "val_perplexity": 16.74993623069861,
+      "val_aux_loss": 4.731875,
+      "best_val_loss": 2.833521854877472,
+      "best_step": 600,
+      "tokens_seen": 2457600,
+      "tokens_per_s": 73221.19750845163,
+      "elapsed_s": 36.036597099970095,
+      "train_elapsed_s": 33.564050898188725,
+      "train_loss_mean": 3.4533600819110872,
+      "aux_loss_mean": 4.77328125,
+      "aux_loss_per_layer_mean": 1.1933203125,
+      "expert_usage": [
+        0.30286940932273865,
+        0.19324778020381927,
+        0.17509795725345612,
+        0.32878485321998596
+      ],
+      "eval_curve": [
+        {
+          "step": 100,
+          "train_loss": 3.9471678733825684,
+          "val_loss": 3.8844578504562377,
+          "aux_loss": 4.7515625
+        },
+        {
+          "step": 200,
+          "train_loss": 3.5167694091796875,
+          "val_loss": 3.4779561042785643,
+          "aux_loss": 4.9390625
+        },
+        {
+          "step": 300,
+          "train_loss": 3.2824010848999023,
+          "val_loss": 3.2334638953208925,
+          "aux_loss": 4.8609375
+        },
+        {
+          "step": 400,
+          "train_loss": 3.0712945461273193,
+          "val_loss": 3.0424289107322693,
+          "aux_loss": 4.8046875
+        },
+        {
+          "step": 500,
+          "train_loss": 2.771888256072998,
+          "val_loss": 2.9065749526023863,
+          "aux_loss": 4.740625
+        },
+        {
+          "step": 600,
+          "train_loss": 2.921708583831787,
+          "val_loss": 2.833521854877472,
+          "aux_loss": 4.7328125
+        }
+      ]
+    },
+    "dense_active": {
+      "total_params": 940800,
+      "active_params": 940800,
+      "non_embedding_params": 793344,
+      "val_loss": 2.896207790374756,
+      "val_perplexity": 18.10535571527461,
+      "val_aux_loss": 0.0,
+      "best_val_loss": 2.9092063665390016,
+      "best_step": 600,
+      "tokens_seen": 2457600,
+      "tokens_per_s": 250472.50492846465,
+      "elapsed_s": 10.839125599944964,
+      "train_elapsed_s": 9.811855399864726,
+      "train_loss_mean": 3.4941470483938852,
+      "aux_loss_mean": 0.0,
+      "aux_loss_per_layer_mean": 0.0,
+      "expert_usage": null,
+      "eval_curve": [
+        {
+          "step": 100,
+          "train_loss": 3.9668350219726562,
+          "val_loss": 3.902567207813263,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 200,
+          "train_loss": 3.561201572418213,
+          "val_loss": 3.521669399738312,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 300,
+          "train_loss": 3.3489818572998047,
+          "val_loss": 3.2893264174461363,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 400,
+          "train_loss": 3.125277042388916,
+          "val_loss": 3.1034470796585083,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 500,
+          "train_loss": 2.855219841003418,
+          "val_loss": 2.979289245605469,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 600,
+          "train_loss": 2.999005079269409,
+          "val_loss": 2.9092063665390016,
+          "aux_loss": 0.0
+        }
+      ]
+    },
+    "dense_total": {
+      "total_params": 1467136,
+      "active_params": 1467136,
+      "non_embedding_params": 1319680,
+      "val_loss": 2.9183962965011596,
+      "val_perplexity": 18.511576562277483,
+      "val_aux_loss": 0.0,
+      "best_val_loss": 2.933548390865326,
+      "best_step": 600,
+      "tokens_seen": 2457600,
+      "tokens_per_s": 249209.46517031622,
+      "elapsed_s": 11.721223499975167,
+      "train_elapsed_s": 9.861583701567724,
+      "train_loss_mean": 3.503995028734207,
+      "aux_loss_mean": 0.0,
+      "aux_loss_per_layer_mean": 0.0,
+      "expert_usage": null,
+      "eval_curve": [
+        {
+          "step": 100,
+          "train_loss": 3.974587917327881,
+          "val_loss": 3.8955973029136657,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 200,
+          "train_loss": 3.5946221351623535,
+          "val_loss": 3.5451279163360594,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 300,
+          "train_loss": 3.3608593940734863,
+          "val_loss": 3.317163383960724,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 400,
+          "train_loss": 3.152527332305908,
+          "val_loss": 3.1374799251556396,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 500,
+          "train_loss": 2.8844919204711914,
+          "val_loss": 3.0038268208503722,
+          "aux_loss": 0.0
+        },
+        {
+          "step": 600,
+          "train_loss": 3.0257182121276855,
+          "val_loss": 2.933548390865326,
+          "aux_loss": 0.0
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "delta_definition": "moe - dense; negative means the MoE achieved lower validation loss",
+    "moe_vs_dense_active_val_loss_delta": -0.07781333923339862,
+    "moe_vs_dense_total_val_loss_delta": -0.10000184535980239,
+    "active_param_ratio_moe_vs_dense_active": 1.002721088435374,
+    "total_param_ratio_moe_vs_dense_total": 1.0024428546501483,
+    "speed_ratio_moe_vs_dense_active": 0.2923322762686616,
+    "speed_ratio_moe_vs_dense_total": 0.2938138704258699
+  }
+}

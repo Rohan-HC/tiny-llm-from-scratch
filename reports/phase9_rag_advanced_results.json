@@ -1,0 +1,567 @@
+{
+  "verdict": "PDF corpus 20 docs/50 chunks (parse fidelity 1.000); paraphrased retrieval best dense recall@3=0.700 (phrase bm25 1.000); RAG extractive 0.4 vs closed-book LoRA 0.0 (base 0.0) on 20 held-out questions.",
+  "summary": {
+    "pdf_count": 20,
+    "chunk_count": 50,
+    "parse_fidelity": 1.0,
+    "parse_char_similarity": 1.0,
+    "phrase_best_method": "bm25",
+    "phrase_best_recall_at_k": 1.0,
+    "phrase_best_mrr": 0.95,
+    "phrase_best_ndcg_at_k": 0.9630929753571458,
+    "paraphrased_best_method": "dense",
+    "paraphrased_best_recall_at_k": 0.7,
+    "paraphrased_best_mrr": 0.75,
+    "paraphrased_best_ndcg_at_k": 0.6775325271359823,
+    "phrase_mean_content_word_overlap": 1.0,
+    "paraphrased_mean_content_word_overlap": 0.12444444444444444,
+    "metadata_filter_compliance": 1.0,
+    "metadata_filtered_recall_at_k": 0.85,
+    "closed_book_base_accuracy": 0.0,
+    "closed_book_lora_accuracy": 0.0,
+    "rag_extractive_accuracy": 0.4,
+    "rag_tiny_model_accuracy": 0.0,
+    "rag_lora_model_accuracy": 0.0,
+    "n_held_out": 20
+  },
+  "config": {
+    "corpus_source": "data/cleaned/val.txt",
+    "num_pdfs": 20,
+    "chunk_tokens": 90,
+    "overlap_ratio": 0.2,
+    "top_k": 3,
+    "num_questions": 20,
+    "seed": 1337,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_backend": "transformers",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_backend": "cross_encoder",
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "lora_steps": 200,
+    "lora_batch_size": 8,
+    "lora_lr": 0.001,
+    "lora_r": 8,
+    "lora_alpha": 16.0,
+    "max_new_tokens": 12,
+    "use_models": true
+  },
+  "pdf_corpus": {
+    "pdf_count": 20,
+    "total_pages": 21,
+    "pdf_dir": "C:\\Users\\rohan\\AppData\\Local\\Temp\\tiny_llm_phase9_pdfs_54i6xirp",
+    "cleaned_up": true,
+    "parse_fidelity": {
+      "token_recall": 1.0,
+      "token_precision": 1.0,
+      "token_f1": 1.0,
+      "char_similarity": 1.0
+    },
+    "categories": {
+      "adventure": 3,
+      "animals": 8,
+      "everyday": 1,
+      "family": 5,
+      "friendship": 2,
+      "magic": 1
+    },
+    "chunk_count": 50,
+    "chunk_tokens": 90,
+    "overlap_ratio": 0.2,
+    "overlap_tokens": 18,
+    "avg_chunk_tokens": 76.48,
+    "min_chunk_tokens": 23,
+    "max_chunk_tokens": 90,
+    "chunks_per_doc": 2.5
+  },
+  "chunking": {
+    "chunk_tokens": 90,
+    "overlap_ratio": 0.2,
+    "overlap_tokens": 18,
+    "chunk_count": 50,
+    "avg_chunk_tokens": 76.48,
+    "min_chunk_tokens": 23,
+    "max_chunk_tokens": 90,
+    "chunks_per_doc": 2.5,
+    "metadata_fields": [
+      "source",
+      "doc_id",
+      "chunk_id",
+      "category",
+      "chunk_index",
+      "token_count",
+      "story_id"
+    ]
+  },
+  "qa_sets": {
+    "phrase": {
+      "n": 20,
+      "mean_content_word_overlap": 1.0,
+      "examples": [
+        {
+          "question": "Which passage mentions learnt an important lesson?",
+          "answer": "In the end, they both learnt an important lesson: be peaceful, kind, and understanding when faced with a conflict.",
+          "relevant_chunk_ids": [
+            "pdf_001_c02"
+          ],
+          "content_word_overlap": 1.0
+        },
+        {
+          "question": "Which passage mentions girl softened and smiled back?",
+          "answer": "\" The little girl softened and smiled back.",
+          "relevant_chunk_ids": [
+            "pdf_001_c01"
+          ],
+          "content_word_overlap": 1.0
+        },
+        {
+          "question": "Which passage mentions I'm sorry Mia Tom says?",
+          "answer": "\" \"I'm sorry, Mia,\" Tom says.",
+          "relevant_chunk_ids": [
+            "pdf_007_c02"
+          ],
+          "content_word_overlap": 1.0
+        },
+        {
+          "question": "Which passage mentions bread with butter with Max?",
+          "answer": "They played together every day, and Lily would always share her bread with butter with Max.",
+          "relevant_chunk_ids": [
+            "pdf_006_c01"
+          ],
+          "content_word_overlap": 1.0
+        },
+        {
+          "question": "Which passage mentions fit Sue just right?",
+          "answer": "\" She found a small apron that would fit Sue just right.",
+          "relevant_chunk_ids": [
+            "pdf_020_c00"
+          ],
+          "content_word_overlap": 1.0
+        }
+      ]
+    },
+    "paraphrased": {
+      "n": 20,
+      "mean_content_word_overlap": 0.12444444444444444,
+      "mean_jaccard": 0.015665859564169826,
+      "examples": [
+        {
+          "question": "What vegetable sat in the yard with lots of pals?",
+          "answer": "a big pumpkin",
+          "answer_keywords": [
+            "pumpkin"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_013_c00",
+            "pdf_013_c01"
+          ],
+          "shared_content_words": [],
+          "content_word_overlap": 0.0,
+          "jaccard": 0.0
+        },
+        {
+          "question": "Which small creature initially felt awkward around the big vegetable?",
+          "answer": "a little bug",
+          "answer_keywords": [
+            "bug"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_013_c00",
+            "pdf_013_c01"
+          ],
+          "shared_content_words": [
+            "big",
+            "felt"
+          ],
+          "content_word_overlap": 0.25,
+          "jaccard": 0.0425531914893617
+        },
+        {
+          "question": "How did the newcomer eventually win over the group?",
+          "answer": "it started to sing a beautiful song",
+          "answer_keywords": [
+            "sing",
+            "song"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_013_c00",
+            "pdf_013_c01"
+          ],
+          "shared_content_words": [],
+          "content_word_overlap": 0.0,
+          "jaccard": 0.0
+        },
+        {
+          "question": "What was the infant trying to trade at the market?",
+          "answer": "his toy truck",
+          "answer_keywords": [
+            "toy",
+            "truck"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_014_c00"
+          ],
+          "shared_content_words": [
+            "trying"
+          ],
+          "content_word_overlap": 0.25,
+          "jaccard": 0.027777777777777776
+        },
+        {
+          "question": "What sweet did the small child hope to purchase?",
+          "answer": "candy",
+          "answer_keywords": [
+            "candy"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_014_c01"
+          ],
+          "shared_content_words": [],
+          "content_word_overlap": 0.0,
+          "jaccard": 0.0
+        },
+        {
+          "question": "Who stopped to assist the infant?",
+          "answer": "a man",
+          "answer_keywords": [
+            "man"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_014_c00",
+            "pdf_014_c01"
+          ],
+          "shared_content_words": [],
+          "content_word_overlap": 0.0,
+          "jaccard": 0.0
+        },
+        {
+          "question": "What dish was the woman with the yellow home preparing?",
+          "answer": "a special soup",
+          "answer_keywords": [
+            "soup"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_015_c00",
+            "pdf_015_c01"
+          ],
+          "shared_content_words": [
+            "yellow"
+          ],
+          "content_word_overlap": 0.2,
+          "jaccard": 0.01639344262295082
+        },
+        {
+          "question": "What utensil did the relative hand over so the youngster could assist?",
+          "answer": "a wooden spoon",
+          "answer_keywords": [
+            "wooden",
+            "spoon"
+          ],
+          "relevant_chunk_ids": [
+            "pdf_015_c00",
+            "pdf_015_c01"
+          ],
+          "shared_content_words": [],
+          "content_word_overlap": 0.0,
+          "jaccard": 0.0
+        }
+      ]
+    }
+  },
+  "retrieval": {
+    "phrase": {
+      "n": 20,
+      "top_k": 3,
+      "methods": {
+        "bm25": {
+          "recall_at_k": 1.0,
+          "mrr": 0.95,
+          "ndcg_at_k": 0.9630929753571458,
+          "latency_ms": 0.36187501391395926,
+          "latency_p50_ms": 0.3347999881953001,
+          "latency_p95_ms": 0.46490004751831293
+        },
+        "dense": {
+          "recall_at_k": 0.8,
+          "mrr": 0.5833333333333334,
+          "ndcg_at_k": 0.6392789260714372,
+          "latency_ms": 19.64058500016108,
+          "latency_p50_ms": 18.107099924236536,
+          "latency_p95_ms": 27.88840001448989
+        },
+        "hybrid_rrf": {
+          "recall_at_k": 0.9,
+          "mrr": 0.7916666666666666,
+          "ndcg_at_k": 0.8196394630357187,
+          "latency_ms": 25.97127000335604,
+          "latency_p50_ms": 20.967300049960613,
+          "latency_p95_ms": 49.36160007491708
+        },
+        "hybrid_rerank": {
+          "recall_at_k": 0.9,
+          "mrr": 0.9,
+          "ndcg_at_k": 0.9,
+          "latency_ms": 49.11427001352422,
+          "latency_p50_ms": 43.266599997878075,
+          "latency_p95_ms": 68.56439996045083
+        }
+      }
+    },
+    "paraphrased": {
+      "n": 20,
+      "top_k": 3,
+      "methods": {
+        "bm25": {
+          "recall_at_k": 0.3,
+          "mrr": 0.2833333333333333,
+          "ndcg_at_k": 0.2669720789148188,
+          "latency_ms": 0.4423600039444864,
+          "latency_p50_ms": 0.45229995157569647,
+          "latency_p95_ms": 0.5316000897437334
+        },
+        "dense": {
+          "recall_at_k": 0.7,
+          "mrr": 0.75,
+          "ndcg_at_k": 0.6775325271359823,
+          "latency_ms": 24.44717999896966,
+          "latency_p50_ms": 22.313199937343597,
+          "latency_p95_ms": 35.46519996598363
+        },
+        "hybrid_rrf": {
+          "recall_at_k": 0.65,
+          "mrr": 0.525,
+          "ndcg_at_k": 0.5108572708951551,
+          "latency_ms": 22.73510000668466,
+          "latency_p50_ms": 24.364199955016375,
+          "latency_p95_ms": 29.762200079858303
+        },
+        "hybrid_rerank": {
+          "recall_at_k": 0.65,
+          "mrr": 0.775,
+          "ndcg_at_k": 0.6654906455082104,
+          "latency_ms": 51.71158500597812,
+          "latency_p50_ms": 51.53559998143464,
+          "latency_p95_ms": 67.70360004156828
+        }
+      }
+    }
+  },
+  "metadata_filter": {
+    "n_queries": 20,
+    "top_k": 3,
+    "categories": [
+      "adventure",
+      "animals",
+      "everyday",
+      "family",
+      "friendship",
+      "magic"
+    ],
+    "filtered_recall_at_k": 0.85,
+    "unfiltered_recall_at_k": 0.65,
+    "filter_compliance": 1.0,
+    "negative_control_recall_at_k": 0.0,
+    "negative_control_compliance": 1.0,
+    "list_filter_compliance": 1.0
+  },
+  "rag_vs_finetune": {
+    "n_train_pairs": 26,
+    "n_held_out": 20,
+    "rag_retrieval_method": "dense",
+    "train_story_ids": [
+      "story_001",
+      "story_002",
+      "story_003",
+      "story_004",
+      "story_005",
+      "story_006",
+      "story_007",
+      "story_008",
+      "story_009",
+      "story_010",
+      "story_011",
+      "story_012"
+    ],
+    "held_out_story_ids": [
+      "story_013",
+      "story_014",
+      "story_015",
+      "story_016",
+      "story_017",
+      "story_018",
+      "story_019",
+      "story_020"
+    ],
+    "closed_book_base": {
+      "n": 20,
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "token_f1": 0.04103535353535353
+    },
+    "closed_book_lora": {
+      "best_step": 50,
+      "n": 20,
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "token_f1": 0.08944444444444445
+    },
+    "rag_extractive": {
+      "n": 20,
+      "accuracy": 0.4,
+      "exact_match": 0.0,
+      "token_f1": 0.1829837925232662
+    },
+    "rag_tiny_model": {
+      "n": 20,
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "token_f1": 0.053102453102453095
+    },
+    "rag_lora_model": {
+      "n": 20,
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "token_f1": 0.0
+    },
+    "retrieval_hit_rate": 0.85,
+    "lora": {
+      "config": {
+        "base_checkpoint": "checkpoints/phase2/clean/best.pt",
+        "tokenizer": "data/phase2/tokenizer.json",
+        "lora_r": 8,
+        "lora_alpha": 16.0,
+        "lora_dropout": 0.0,
+        "target_modules": [
+          "qkv",
+          "proj",
+          "fc"
+        ],
+        "lr": 0.001,
+        "weight_decay": 0.0,
+        "steps": 200,
+        "batch_size": 8,
+        "eval_interval": 50,
+        "max_new_tokens": 12,
+        "seed": 1337,
+        "device": "cuda",
+        "block_size": 128,
+        "n_train_pairs": 26,
+        "n_train_examples": 26,
+        "n_eval": 20
+      },
+      "model": {
+        "total_params": 1006336,
+        "trainable_params": 65536,
+        "trainable_fraction": 0.06512337827524803
+      },
+      "curve": [
+        {
+          "step": 0,
+          "eval_accuracy": 0.0,
+          "eval_exact_match": 0.0,
+          "eval_token_f1": 0.04103535353535353,
+          "train_loss": null
+        },
+        {
+          "step": 50,
+          "eval_accuracy": 0.0,
+          "eval_exact_match": 0.0,
+          "eval_token_f1": 0.08944444444444445,
+          "train_loss": 3.982825129032135
+        },
+        {
+          "step": 100,
+          "eval_accuracy": 0.0,
+          "eval_exact_match": 0.0,
+          "eval_token_f1": 0.0125,
+          "train_loss": 0.6731194794178009
+        },
+        {
+          "step": 150,
+          "eval_accuracy": 0.0,
+          "eval_exact_match": 0.0,
+          "eval_token_f1": 0.025,
+          "train_loss": 0.11782137975096703
+        },
+        {
+          "step": 200,
+          "eval_accuracy": 0.0,
+          "eval_exact_match": 0.0,
+          "eval_token_f1": 0.025,
+          "train_loss": 0.05014568615704775
+        }
+      ],
+      "comparison": {
+        "accuracy_delta": 0.0,
+        "exact_match_delta": 0.0,
+        "token_f1_delta": 0.04840909090909092
+      }
+    },
+    "samples": [
+      {
+        "question": "What vegetable sat in the yard with lots of pals?",
+        "gold": "a big pumpkin",
+        "base_prediction": "Grace, you can go to the park and",
+        "lora_prediction": "a fake bug",
+        "base_correct": false,
+        "lora_correct": false
+      },
+      {
+        "question": "Which small creature initially felt awkward around the big vegetable?",
+        "gold": "a little bug",
+        "base_prediction": "Grace, Grace. She was",
+        "lora_prediction": "a little girl named Lily",
+        "base_correct": false,
+        "lora_correct": false
+      },
+      {
+        "question": "How did the newcomer eventually win over the group?",
+        "gold": "it started to sing a beautiful song",
+        "base_prediction": "\"It's a funny voice. I",
+        "lora_prediction": "the old man",
+        "base_correct": false,
+        "lora_correct": false
+      },
+      {
+        "question": "What was the infant trying to trade at the market?",
+        "gold": "his toy truck",
+        "base_prediction": "\"It's a mine, please!\"",
+        "lora_prediction": "the mark",
+        "base_correct": false,
+        "lora_correct": false
+      },
+      {
+        "question": "What sweet did the small child hope to purchase?",
+        "gold": "candy",
+        "base_prediction": "\"It's a big, scary rain",
+        "lora_prediction": "the big red ball",
+        "base_correct": false,
+        "lora_correct": false
+      },
+      {
+        "question": "Who stopped to assist the infant?",
+        "gold": "a man",
+        "base_prediction": "\"It's a mine, you can make a",
+        "lora_prediction": "the oven was a little girl playing",
+        "base_correct": false,
+        "lora_correct": false
+      },
+      {
+        "question": "What dish was the woman with the yellow home preparing?",
+        "gold": "a special soup",
+        "base_prediction": "\"It's a crazy day, J",
+        "lora_prediction": "a create",
+        "base_correct": false,
+        "lora_correct": false
+      },
+      {
+        "question": "What utensil did the relative hand over so the youngster could assist?",
+        "gold": "a wooden spoon",
+        "base_prediction": "Grace, you can\u2019t be careful",
+        "lora_prediction": "the oven",
+        "base_correct": false,
+        "lora_correct": false
+      }
+    ]
+  }
+}

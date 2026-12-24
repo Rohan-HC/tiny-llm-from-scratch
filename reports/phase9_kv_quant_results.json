@@ -1,0 +1,491 @@
+{
+  "verdict": "int8 KV cache is 3.56x smaller and int4 6.40x smaller than fp32; val loss fp32 2.0568 -> int8 2.0569 (+0.00005), int4 2.0674 (+0.01057); greedy match 100% (int8) / 12% (int4); decode 80.4 -> 54.3 / 31.6 tok/s on cuda.",
+  "summary": {
+    "device": "cuda",
+    "kv_memory_fp32_bytes": 524288,
+    "kv_memory_int8_bytes": 147456,
+    "kv_memory_int4_bytes": 81920,
+    "int8_memory_reduction": 3.5555555555555554,
+    "int4_memory_reduction": 6.4,
+    "val_loss_fp32": 2.0568086552619933,
+    "val_loss_int8": 2.0568550848960876,
+    "val_loss_int4": 2.0673741126060485,
+    "val_perplexity_fp32": 7.820970527731672,
+    "val_perplexity_int8": 7.8213336609615425,
+    "val_perplexity_int4": 7.904040722781353,
+    "int8_greedy_match_rate": 1.0,
+    "int4_greedy_match_rate": 0.125,
+    "decode_tps_fp32": 80.42345967537057,
+    "decode_tps_int8": 54.31970217540498,
+    "decode_tps_int4": 31.586527614805668,
+    "decode_speed_ratio_int8": 0.6754211071578685,
+    "decode_speed_ratio_int4": 0.3927526587677867
+  },
+  "config": {
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "tokenizer": "data/phase2/tokenizer.json",
+    "val_bin": "data/phase2/clean/val.bin",
+    "device": "cuda",
+    "batch_size": 32,
+    "max_batches": 50,
+    "block_size": 128,
+    "prompt_tokens": 16,
+    "new_tokens": 64,
+    "num_prompts": 8,
+    "speed_iters": 5,
+    "seed": 1337,
+    "model": {
+      "vocab_size": 1024,
+      "block_size": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_embd": 128,
+      "head_dim": 32
+    }
+  },
+  "memory": {
+    "fp32": {
+      "bits": 32,
+      "bytes": 524288,
+      "data_bytes": 524288,
+      "scale_bytes": 0,
+      "bytes_per_token": 4096.0,
+      "reduction_vs_fp32": 1.0
+    },
+    "int8": {
+      "bits": 8,
+      "bytes": 147456,
+      "data_bytes": 131072,
+      "scale_bytes": 16384,
+      "bytes_per_token": 1152.0,
+      "reduction_vs_fp32": 3.5555555555555554
+    },
+    "int4": {
+      "bits": 4,
+      "bytes": 81920,
+      "data_bytes": 65536,
+      "scale_bytes": 16384,
+      "bytes_per_token": 640.0,
+      "reduction_vs_fp32": 6.4
+    }
+  },
+  "validation": {
+    "fp32": {
+      "bits": 0,
+      "loss": 2.0568086552619933,
+      "perplexity": 7.820970527731672,
+      "n_tokens": 204800,
+      "n_batches": 50,
+      "batch_size": 32,
+      "block_size": 128,
+      "batch_losses": [
+        2.2006912231445312,
+        2.1692304611206055,
+        2.0201449394226074,
+        2.0522096157073975,
+        1.921574592590332,
+        1.9830107688903809,
+        2.1151325702667236,
+        1.9362132549285889,
+        1.9518572092056274,
+        1.9809281826019287,
+        1.934131145477295,
+        2.022213935852051,
+        2.0907158851623535,
+        2.088315963745117,
+        2.0525081157684326,
+        2.192484140396118,
+        2.062070369720459,
+        2.082366466522217,
+        2.137376546859741,
+        1.9876171350479126,
+        2.067192554473877,
+        1.9884361028671265,
+        2.0127596855163574,
+        2.1169557571411133,
+        2.183213949203491,
+        2.151309013366699,
+        2.1536130905151367,
+        1.9765028953552246,
+        2.1507208347320557,
+        1.9565201997756958,
+        2.055070400238037,
+        1.9886348247528076,
+        2.081974506378174,
+        1.940016269683838,
+        2.1226401329040527,
+        2.08925199508667,
+        1.996843934059143,
+        2.052428722381592,
+        2.016282320022583,
+        2.100849151611328,
+        2.1177978515625,
+        2.071397304534912,
+        1.9569039344787598,
+        2.148655891418457,
+        2.1393179893493652,
+        2.03472638130188,
+        2.1207876205444336,
+        2.0991311073303223,
+        1.9465415477752686,
+        2.0231642723083496
+      ]
+    },
+    "int8": {
+      "bits": 8,
+      "loss": 2.0568550848960876,
+      "perplexity": 7.8213336609615425,
+      "n_tokens": 204800,
+      "n_batches": 50,
+      "batch_size": 32,
+      "block_size": 128,
+      "batch_losses": [
+        2.2006349563598633,
+        2.169422149658203,
+        2.020160436630249,
+        2.0523109436035156,
+        1.92158842086792,
+        1.9829449653625488,
+        2.115255355834961,
+        1.9359493255615234,
+        1.9519609212875366,
+        1.9812592267990112,
+        1.933961033821106,
+        2.0223636627197266,
+        2.0908403396606445,
+        2.088202476501465,
+        2.052490234375,
+        2.192760944366455,
+        2.0620293617248535,
+        2.0825374126434326,
+        2.1372716426849365,
+        1.9875398874282837,
+        2.0671801567077637,
+        1.988373041152954,
+        2.012969493865967,
+        2.117077112197876,
+        2.1834723949432373,
+        2.1512584686279297,
+        2.1536757946014404,
+        1.9764859676361084,
+        2.150824546813965,
+        1.9565328359603882,
+        2.054960250854492,
+        1.9886316061019897,
+        2.0820846557617188,
+        1.9399688243865967,
+        2.1227810382843018,
+        2.0892553329467773,
+        1.9968464374542236,
+        2.052586078643799,
+        2.016364097595215,
+        2.100872039794922,
+        2.1178977489471436,
+        2.0714004039764404,
+        1.9568461179733276,
+        2.1488194465637207,
+        2.1394596099853516,
+        2.0346741676330566,
+        2.121035099029541,
+        2.0991127490997314,
+        1.9464428424835205,
+        2.0233821868896484
+      ],
+      "loss_delta": 4.642963409429157e-05,
+      "perplexity_delta": 0.00036313322987080454,
+      "perplexity_ratio": 1.0000464307119663
+    },
+    "int4": {
+      "bits": 4,
+      "loss": 2.0673741126060485,
+      "perplexity": 7.904040722781353,
+      "n_tokens": 204800,
+      "n_batches": 50,
+      "batch_size": 32,
+      "block_size": 128,
+      "batch_losses": [
+        2.2127742767333984,
+        2.17771315574646,
+        2.028357744216919,
+        2.0593223571777344,
+        1.9285364151000977,
+        1.9951882362365723,
+        2.123478412628174,
+        1.9480230808258057,
+        1.9680616855621338,
+        1.9892003536224365,
+        1.9423584938049316,
+        2.0335745811462402,
+        2.1013071537017822,
+        2.0971829891204834,
+        2.064608097076416,
+        2.203540086746216,
+        2.068450927734375,
+        2.096625804901123,
+        2.1526098251342773,
+        1.99583101272583,
+        2.0806455612182617,
+        2.001554489135742,
+        2.021923065185547,
+        2.1277859210968018,
+        2.1948485374450684,
+        2.161116600036621,
+        2.165621280670166,
+        1.9889729022979736,
+        2.1623640060424805,
+        1.9620702266693115,
+        2.0646257400512695,
+        2.000507354736328,
+        2.092271089553833,
+        1.9495506286621094,
+        2.1330270767211914,
+        2.1006791591644287,
+        2.003553867340088,
+        2.0660603046417236,
+        2.0245442390441895,
+        2.114314556121826,
+        2.1261870861053467,
+        2.0853843688964844,
+        1.96867835521698,
+        2.1601500511169434,
+        2.1500399112701416,
+        2.0457606315612793,
+        2.133075714111328,
+        2.1031088829040527,
+        1.9591717720031738,
+        2.034367561340332
+      ],
+      "loss_delta": 0.010565457344055229,
+      "perplexity_delta": 0.0830701950496815,
+      "perplexity_ratio": 1.0106214688771848
+    }
+  },
+  "generation": {
+    "fp32": {
+      "bits": 0,
+      "n_prompts": 8,
+      "new_tokens": 64,
+      "exact_match_count": 8,
+      "exact_match_rate": 1.0,
+      "mean_common_prefix_tokens": 64.0,
+      "min_common_prefix_tokens": 64,
+      "prefill_max_abs_logit_diff": 0.0,
+      "prefill_top1_agreement": 1.0,
+      "per_prompt": [
+        {
+          "prompt_index": 0,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 1,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 2,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 3,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 4,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 5,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 6,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 7,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        }
+      ]
+    },
+    "int8": {
+      "bits": 8,
+      "n_prompts": 8,
+      "new_tokens": 64,
+      "exact_match_count": 8,
+      "exact_match_rate": 1.0,
+      "mean_common_prefix_tokens": 64.0,
+      "min_common_prefix_tokens": 64,
+      "prefill_max_abs_logit_diff": 0.03858661651611328,
+      "prefill_top1_agreement": 1.0,
+      "per_prompt": [
+        {
+          "prompt_index": 0,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 1,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 2,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 3,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 4,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 5,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 6,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 7,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        }
+      ]
+    },
+    "int4": {
+      "bits": 4,
+      "n_prompts": 8,
+      "new_tokens": 64,
+      "exact_match_count": 1,
+      "exact_match_rate": 0.125,
+      "mean_common_prefix_tokens": 28.125,
+      "min_common_prefix_tokens": 1,
+      "prefill_max_abs_logit_diff": 0.7040481567382812,
+      "prefill_top1_agreement": 1.0,
+      "per_prompt": [
+        {
+          "prompt_index": 0,
+          "exact_match": false,
+          "common_prefix_tokens": 1,
+          "first_divergence_step": 1
+        },
+        {
+          "prompt_index": 1,
+          "exact_match": false,
+          "common_prefix_tokens": 27,
+          "first_divergence_step": 27
+        },
+        {
+          "prompt_index": 2,
+          "exact_match": true,
+          "common_prefix_tokens": 64,
+          "first_divergence_step": null
+        },
+        {
+          "prompt_index": 3,
+          "exact_match": false,
+          "common_prefix_tokens": 57,
+          "first_divergence_step": 57
+        },
+        {
+          "prompt_index": 4,
+          "exact_match": false,
+          "common_prefix_tokens": 13,
+          "first_divergence_step": 13
+        },
+        {
+          "prompt_index": 5,
+          "exact_match": false,
+          "common_prefix_tokens": 9,
+          "first_divergence_step": 9
+        },
+        {
+          "prompt_index": 6,
+          "exact_match": false,
+          "common_prefix_tokens": 36,
+          "first_divergence_step": 36
+        },
+        {
+          "prompt_index": 7,
+          "exact_match": false,
+          "common_prefix_tokens": 18,
+          "first_divergence_step": 18
+        }
+      ]
+    },
+    "prompt_source": "val.bin"
+  },
+  "decode_speed": {
+    "fp32": {
+      "bits": 0,
+      "prompt_tokens": 16,
+      "new_tokens": 64,
+      "warmup": 1,
+      "iters": 5,
+      "median_s": 0.7957876999862492,
+      "min_s": 0.5086669999873266,
+      "max_s": 0.9233589000068605,
+      "tokens_per_sec": 80.42345967537057,
+      "ms_per_token": 12.434182812285144,
+      "speed_vs_fp32": 1.0
+    },
+    "int8": {
+      "bits": 8,
+      "prompt_tokens": 16,
+      "new_tokens": 64,
+      "warmup": 1,
+      "iters": 5,
+      "median_s": 1.1782096999231726,
+      "min_s": 1.0710428000893444,
+      "max_s": 1.4291297999443486,
+      "tokens_per_sec": 54.31970217540498,
+      "ms_per_token": 18.40952656129957,
+      "speed_vs_fp32": 0.6754211071578685
+    },
+    "int4": {
+      "bits": 4,
+      "prompt_tokens": 16,
+      "new_tokens": 64,
+      "warmup": 1,
+      "iters": 5,
+      "median_s": 2.02618030004669,
+      "min_s": 1.6093049000483006,
+      "max_s": 2.442890099948272,
+      "tokens_per_sec": 31.586527614805668,
+      "ms_per_token": 31.65906718822953,
+      "speed_vs_fp32": 0.3927526587677867
+    }
+  },
+  "notes": "Quantization is symmetric per head and per token (one float32 scale per (batch, head, position) vector of length head_dim); int4 packs two signed nibbles per uint8 byte. Memory includes the float32 scales. Validation uses the same seeded BinaryDataset windows as evals.evaluate_perplexity (max_batches * batch_size * block_size tokens). Greedy generation compares token ids against the fp32 KVCache path; decode speed includes prefill and decode for new_tokens tokens and is the median of speed_iters runs on the available device (absolute tok/s depends on GPU load)."
+}

@@ -1,0 +1,1958 @@
+{
+  "verdict": "Citation verification supported 1.000 of 40 grounded answers and flagged 0.975 of wrong citations / 1.000 of fabricated claims; abstention (combined_score >= 0.30) covers 0.740 of 50 questions at 0.622 accuracy on answered with 0.000 false-answer rate on 10 unanswerable questions.",
+  "summary": {
+    "pdf_count": 20,
+    "chunk_count": 50,
+    "n_answerable": 40,
+    "n_unanswerable": 10,
+    "citation_supported_rate": 1.0,
+    "wrong_citation_detection_rate": 0.975,
+    "fabricated_claim_detection_rate": 1.0,
+    "mixed_claim_flagged_rate": 1.0,
+    "abstention_signal": "combined_score",
+    "abstention_threshold": 0.3,
+    "abstention_coverage": 0.74,
+    "abstention_accuracy_on_answered": 0.6216216216216216,
+    "abstention_false_answer_rate": 0.0,
+    "abstention_answerable_coverage": 0.925,
+    "abstention_answerable_accuracy": 0.575
+  },
+  "config": {
+    "corpus_source": "data/cleaned/val.txt",
+    "num_pdfs": 20,
+    "chunk_tokens": 90,
+    "overlap_ratio": 0.2,
+    "top_k": 3,
+    "num_questions": 20,
+    "num_unanswerable": 10,
+    "seed": 1337,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "embedding_backend": "transformers",
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_backend": "cross_encoder",
+    "support_threshold": 0.5,
+    "max_false_answer_rate": 0.1,
+    "use_models": true
+  },
+  "pdf_corpus": {
+    "pdf_count": 20,
+    "total_pages": 21,
+    "pdf_dir": "C:\\Users\\rohan\\AppData\\Local\\Temp\\tiny_llm_phase9_pdfs_zx3e7qfy",
+    "cleaned_up": true,
+    "parse_fidelity": {
+      "token_recall": 1.0,
+      "token_precision": 1.0,
+      "token_f1": 1.0,
+      "char_similarity": 1.0
+    },
+    "categories": {
+      "adventure": 3,
+      "animals": 8,
+      "everyday": 1,
+      "family": 5,
+      "friendship": 2,
+      "magic": 1
+    },
+    "chunk_count": 50,
+    "chunk_tokens": 90,
+    "overlap_ratio": 0.2,
+    "overlap_tokens": 18,
+    "avg_chunk_tokens": 76.48,
+    "min_chunk_tokens": 23,
+    "max_chunk_tokens": 90,
+    "chunks_per_doc": 2.5
+  },
+  "citation_verification": {
+    "method": "0.60*sigmoid(cross_encoder_logit) + 0.25*embedding_cosine + 0.15*lexical_stem_overlap",
+    "backend": {
+      "embedder": "transformers",
+      "reranker": "cross_encoder"
+    },
+    "support_threshold": 0.5,
+    "supported_cases": {
+      "n": 40,
+      "supported_rate": 1.0,
+      "mean_score": 0.9015274959020207,
+      "min_score": 0.825013720120361,
+      "mean_claim_support_rate": 1.0
+    },
+    "wrong_citation_cases": {
+      "n": 40,
+      "detection_rate": 0.975,
+      "mean_score": 0.08544479210806724,
+      "mean_claim_support_rate": 0.025
+    },
+    "fabricated_claim_cases": {
+      "n": 10,
+      "detection_rate": 1.0,
+      "mean_score": 0.029642233006036134
+    },
+    "mixed_claim_cases": {
+      "n": 10,
+      "flagged_rate": 1.0,
+      "mean_claim_support_rate": 0.5,
+      "mean_unsupported_claims": 1.0
+    },
+    "examples": {
+      "supported": [
+        {
+          "question": "What vegetable sat in the yard with lots of pals?",
+          "question_type": "paraphrased",
+          "answer": "Once upon a time, there was a big tree with lots of prunes.",
+          "citation_id": "pdf_004_c00",
+          "all_supported": true,
+          "claim_support_rate": 1.0,
+          "mean_score": 0.8962927466318299,
+          "min_score": 0.8962927466318299,
+          "unsupported_citations": []
+        },
+        {
+          "question": "Which small creature initially felt awkward around the big vegetable?",
+          "question_type": "paraphrased",
+          "answer": "The pumpkin and the other friends wanted to welcome the bug, but the bug felt uncomfortable.",
+          "citation_id": "pdf_013_c00",
+          "all_supported": true,
+          "claim_support_rate": 1.0,
+          "mean_score": 0.9121476356150207,
+          "min_score": 0.9121476356150207,
+          "unsupported_citations": []
+        },
+        {
+          "question": "How did the newcomer eventually win over the group?",
+          "question_type": "paraphrased",
+          "answer": "They all became the best of friends.",
+          "citation_id": "pdf_013_c01",
+          "all_supported": true,
+          "claim_support_rate": 1.0,
+          "mean_score": 0.900670774304463,
+          "min_score": 0.900670774304463,
+          "unsupported_citations": []
+        }
+      ],
+      "wrong_citation": [
+        {
+          "question": "What vegetable sat in the yard with lots of pals?",
+          "answer": "Once upon a time, there was a big tree with lots of prunes.",
+          "citation_id": "pdf_015_c01",
+          "flagged": true,
+          "claim_support_rate": 0.0,
+          "mean_score": 0.04652382611662013
+        },
+        {
+          "question": "Which small creature initially felt awkward around the big vegetable?",
+          "answer": "The pumpkin and the other friends wanted to welcome the bug, but the bug felt uncomfortable.",
+          "citation_id": "pdf_015_c00",
+          "flagged": true,
+          "claim_support_rate": 0.0,
+          "mean_score": 0.039904524292356705
+        },
+        {
+          "question": "How did the newcomer eventually win over the group?",
+          "answer": "They all became the best of friends.",
+          "citation_id": "pdf_005_c02",
+          "flagged": false,
+          "claim_support_rate": 1.0,
+          "mean_score": 0.6819390221454489
+        }
+      ],
+      "fabricated_claim": [
+        {
+          "claim": "The little girl flew to the moon on a purple dragon.",
+          "citation_id": "pdf_001_c00",
+          "flagged": true,
+          "mean_score": 0.12162269042962157,
+          "claim_support_rate": 0.0
+        },
+        {
+          "claim": "The king built a spaceship in the garden.",
+          "citation_id": "pdf_001_c01",
+          "flagged": true,
+          "mean_score": 0.027795565800979402,
+          "claim_support_rate": 0.0
+        },
+        {
+          "claim": "The dog cooked a pizza in the kitchen.",
+          "citation_id": "pdf_001_c02",
+          "flagged": true,
+          "mean_score": 0.00515786199288458,
+          "claim_support_rate": 0.0
+        }
+      ],
+      "mixed_claim": [
+        {
+          "question": "What vegetable sat in the yard with lots of pals?",
+          "supported_claim": "Once upon a time, there was a big tree with lots of prunes.",
+          "fabricated_claim": "The little girl flew to the moon on a purple dragon.",
+          "citation_id": "pdf_004_c00",
+          "flagged": true,
+          "claim_support_rate": 0.5,
+          "n_unsupported_claims": 1
+        },
+        {
+          "question": "Which small creature initially felt awkward around the big vegetable?",
+          "supported_claim": "The pumpkin and the other friends wanted to welcome the bug, but the bug felt uncomfortable.",
+          "fabricated_claim": "The king built a spaceship in the garden.",
+          "citation_id": "pdf_013_c00",
+          "flagged": true,
+          "claim_support_rate": 0.5,
+          "n_unsupported_claims": 1
+        },
+        {
+          "question": "How did the newcomer eventually win over the group?",
+          "supported_claim": "They all became the best of friends.",
+          "fabricated_claim": "The dog cooked a pizza in the kitchen.",
+          "citation_id": "pdf_013_c01",
+          "flagged": true,
+          "claim_support_rate": 0.5,
+          "n_unsupported_claims": 1
+        }
+      ]
+    }
+  },
+  "abstention": {
+    "n_total": 50,
+    "n_answerable": 40,
+    "n_unanswerable": 10,
+    "thresholds": [
+      0.0,
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "max_false_answer_rate": 0.1,
+    "selection_rule": "maximize coverage subject to false_answer_rate <= max_false_answer_rate; tie-break by accuracy_on_answered, then threshold; if no threshold is eligible, minimize false_answer_rate then maximize coverage",
+    "signals": {
+      "retrieval_score": {
+        "curve": [
+          {
+            "threshold": 0.0,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.05,
+            "n_answered": 43,
+            "n_correct": 24,
+            "coverage": 0.86,
+            "accuracy_on_answered": 0.5581395348837209,
+            "false_answer_rate": 0.3,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.5581395348837209,
+            "recall": 0.6,
+            "f1": 0.5783132530120482
+          },
+          {
+            "threshold": 0.1,
+            "n_answered": 36,
+            "n_correct": 23,
+            "coverage": 0.72,
+            "accuracy_on_answered": 0.6388888888888888,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.9,
+            "answerable_accuracy": 0.575,
+            "precision": 0.6388888888888888,
+            "recall": 0.575,
+            "f1": 0.6052631578947367
+          },
+          {
+            "threshold": 0.15,
+            "n_answered": 22,
+            "n_correct": 18,
+            "coverage": 0.44,
+            "accuracy_on_answered": 0.8181818181818182,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.55,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8181818181818182,
+            "recall": 0.45,
+            "f1": 0.5806451612903226
+          },
+          {
+            "threshold": 0.2,
+            "n_answered": 22,
+            "n_correct": 18,
+            "coverage": 0.44,
+            "accuracy_on_answered": 0.8181818181818182,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.55,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8181818181818182,
+            "recall": 0.45,
+            "f1": 0.5806451612903226
+          },
+          {
+            "threshold": 0.25,
+            "n_answered": 21,
+            "n_correct": 18,
+            "coverage": 0.42,
+            "accuracy_on_answered": 0.8571428571428571,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.525,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8571428571428571,
+            "recall": 0.45,
+            "f1": 0.5901639344262294
+          },
+          {
+            "threshold": 0.3,
+            "n_answered": 21,
+            "n_correct": 18,
+            "coverage": 0.42,
+            "accuracy_on_answered": 0.8571428571428571,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.525,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8571428571428571,
+            "recall": 0.45,
+            "f1": 0.5901639344262294
+          },
+          {
+            "threshold": 0.35,
+            "n_answered": 19,
+            "n_correct": 17,
+            "coverage": 0.38,
+            "accuracy_on_answered": 0.8947368421052632,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.475,
+            "answerable_accuracy": 0.425,
+            "precision": 0.8947368421052632,
+            "recall": 0.425,
+            "f1": 0.576271186440678
+          },
+          {
+            "threshold": 0.4,
+            "n_answered": 18,
+            "n_correct": 16,
+            "coverage": 0.36,
+            "accuracy_on_answered": 0.8888888888888888,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.45,
+            "answerable_accuracy": 0.4,
+            "precision": 0.8888888888888888,
+            "recall": 0.4,
+            "f1": 0.5517241379310346
+          },
+          {
+            "threshold": 0.45,
+            "n_answered": 16,
+            "n_correct": 14,
+            "coverage": 0.32,
+            "accuracy_on_answered": 0.875,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.4,
+            "answerable_accuracy": 0.35,
+            "precision": 0.875,
+            "recall": 0.35,
+            "f1": 0.4999999999999999
+          },
+          {
+            "threshold": 0.5,
+            "n_answered": 15,
+            "n_correct": 13,
+            "coverage": 0.3,
+            "accuracy_on_answered": 0.8666666666666667,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.375,
+            "answerable_accuracy": 0.325,
+            "precision": 0.8666666666666667,
+            "recall": 0.325,
+            "f1": 0.4727272727272728
+          },
+          {
+            "threshold": 0.55,
+            "n_answered": 14,
+            "n_correct": 12,
+            "coverage": 0.28,
+            "accuracy_on_answered": 0.8571428571428571,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.35,
+            "answerable_accuracy": 0.3,
+            "precision": 0.8571428571428571,
+            "recall": 0.3,
+            "f1": 0.4444444444444444
+          },
+          {
+            "threshold": 0.6,
+            "n_answered": 13,
+            "n_correct": 11,
+            "coverage": 0.26,
+            "accuracy_on_answered": 0.8461538461538461,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.325,
+            "answerable_accuracy": 0.275,
+            "precision": 0.8461538461538461,
+            "recall": 0.275,
+            "f1": 0.41509433962264153
+          },
+          {
+            "threshold": 0.65,
+            "n_answered": 13,
+            "n_correct": 11,
+            "coverage": 0.26,
+            "accuracy_on_answered": 0.8461538461538461,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.325,
+            "answerable_accuracy": 0.275,
+            "precision": 0.8461538461538461,
+            "recall": 0.275,
+            "f1": 0.41509433962264153
+          },
+          {
+            "threshold": 0.7,
+            "n_answered": 12,
+            "n_correct": 10,
+            "coverage": 0.24,
+            "accuracy_on_answered": 0.8333333333333334,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.3,
+            "answerable_accuracy": 0.25,
+            "precision": 0.8333333333333334,
+            "recall": 0.25,
+            "f1": 0.3846153846153846
+          },
+          {
+            "threshold": 0.75,
+            "n_answered": 9,
+            "n_correct": 7,
+            "coverage": 0.18,
+            "accuracy_on_answered": 0.7777777777777778,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.225,
+            "answerable_accuracy": 0.175,
+            "precision": 0.7777777777777778,
+            "recall": 0.175,
+            "f1": 0.2857142857142857
+          },
+          {
+            "threshold": 0.8,
+            "n_answered": 5,
+            "n_correct": 3,
+            "coverage": 0.1,
+            "accuracy_on_answered": 0.6,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.125,
+            "answerable_accuracy": 0.075,
+            "precision": 0.6,
+            "recall": 0.075,
+            "f1": 0.13333333333333333
+          },
+          {
+            "threshold": 0.85,
+            "n_answered": 2,
+            "n_correct": 1,
+            "coverage": 0.04,
+            "accuracy_on_answered": 0.5,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.05,
+            "answerable_accuracy": 0.025,
+            "precision": 0.5,
+            "recall": 0.025,
+            "f1": 0.047619047619047616
+          },
+          {
+            "threshold": 0.9,
+            "n_answered": 0,
+            "n_correct": 0,
+            "coverage": 0.0,
+            "accuracy_on_answered": 0.0,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.0,
+            "answerable_accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.95,
+            "n_answered": 0,
+            "n_correct": 0,
+            "coverage": 0.0,
+            "accuracy_on_answered": 0.0,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.0,
+            "answerable_accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 1.0,
+            "n_answered": 0,
+            "n_correct": 0,
+            "coverage": 0.0,
+            "accuracy_on_answered": 0.0,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.0,
+            "answerable_accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "selected": {
+          "threshold": 0.1,
+          "n_answered": 36,
+          "n_correct": 23,
+          "coverage": 0.72,
+          "accuracy_on_answered": 0.6388888888888888,
+          "false_answer_rate": 0.0,
+          "answerable_coverage": 0.9,
+          "answerable_accuracy": 0.575,
+          "precision": 0.6388888888888888,
+          "recall": 0.575,
+          "f1": 0.6052631578947367,
+          "eligible": true
+        }
+      },
+      "entailment_score": {
+        "curve": [
+          {
+            "threshold": 0.0,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.05,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.1,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.15,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.2,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.25,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.3,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.35,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.4,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.45,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.5,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.55,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.6,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.65,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.7,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.75,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.8,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.85,
+            "n_answered": 46,
+            "n_correct": 24,
+            "coverage": 0.92,
+            "accuracy_on_answered": 0.5217391304347826,
+            "false_answer_rate": 0.7,
+            "answerable_coverage": 0.975,
+            "answerable_accuracy": 0.6,
+            "precision": 0.5217391304347826,
+            "recall": 0.6,
+            "f1": 0.5581395348837209
+          },
+          {
+            "threshold": 0.9,
+            "n_answered": 24,
+            "n_correct": 15,
+            "coverage": 0.48,
+            "accuracy_on_answered": 0.625,
+            "false_answer_rate": 0.2,
+            "answerable_coverage": 0.55,
+            "answerable_accuracy": 0.375,
+            "precision": 0.625,
+            "recall": 0.375,
+            "f1": 0.46875
+          },
+          {
+            "threshold": 0.95,
+            "n_answered": 2,
+            "n_correct": 1,
+            "coverage": 0.04,
+            "accuracy_on_answered": 0.5,
+            "false_answer_rate": 0.1,
+            "answerable_coverage": 0.025,
+            "answerable_accuracy": 0.025,
+            "precision": 0.5,
+            "recall": 0.025,
+            "f1": 0.047619047619047616
+          },
+          {
+            "threshold": 1.0,
+            "n_answered": 0,
+            "n_correct": 0,
+            "coverage": 0.0,
+            "accuracy_on_answered": 0.0,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.0,
+            "answerable_accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "selected": {
+          "threshold": 0.95,
+          "n_answered": 2,
+          "n_correct": 1,
+          "coverage": 0.04,
+          "accuracy_on_answered": 0.5,
+          "false_answer_rate": 0.1,
+          "answerable_coverage": 0.025,
+          "answerable_accuracy": 0.025,
+          "precision": 0.5,
+          "recall": 0.025,
+          "f1": 0.047619047619047616,
+          "eligible": true
+        }
+      },
+      "combined_score": {
+        "curve": [
+          {
+            "threshold": 0.0,
+            "n_answered": 50,
+            "n_correct": 24,
+            "coverage": 1.0,
+            "accuracy_on_answered": 0.48,
+            "false_answer_rate": 1.0,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.48,
+            "recall": 0.6,
+            "f1": 0.5333333333333332
+          },
+          {
+            "threshold": 0.05,
+            "n_answered": 48,
+            "n_correct": 24,
+            "coverage": 0.96,
+            "accuracy_on_answered": 0.5,
+            "false_answer_rate": 0.8,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.5,
+            "recall": 0.6,
+            "f1": 0.5454545454545454
+          },
+          {
+            "threshold": 0.1,
+            "n_answered": 47,
+            "n_correct": 24,
+            "coverage": 0.94,
+            "accuracy_on_answered": 0.5106382978723404,
+            "false_answer_rate": 0.7,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.5106382978723404,
+            "recall": 0.6,
+            "f1": 0.5517241379310344
+          },
+          {
+            "threshold": 0.15,
+            "n_answered": 47,
+            "n_correct": 24,
+            "coverage": 0.94,
+            "accuracy_on_answered": 0.5106382978723404,
+            "false_answer_rate": 0.7,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.5106382978723404,
+            "recall": 0.6,
+            "f1": 0.5517241379310344
+          },
+          {
+            "threshold": 0.2,
+            "n_answered": 43,
+            "n_correct": 24,
+            "coverage": 0.86,
+            "accuracy_on_answered": 0.5581395348837209,
+            "false_answer_rate": 0.3,
+            "answerable_coverage": 1.0,
+            "answerable_accuracy": 0.6,
+            "precision": 0.5581395348837209,
+            "recall": 0.6,
+            "f1": 0.5783132530120482
+          },
+          {
+            "threshold": 0.25,
+            "n_answered": 41,
+            "n_correct": 23,
+            "coverage": 0.82,
+            "accuracy_on_answered": 0.5609756097560976,
+            "false_answer_rate": 0.2,
+            "answerable_coverage": 0.975,
+            "answerable_accuracy": 0.575,
+            "precision": 0.5609756097560976,
+            "recall": 0.575,
+            "f1": 0.5679012345679012
+          },
+          {
+            "threshold": 0.3,
+            "n_answered": 37,
+            "n_correct": 23,
+            "coverage": 0.74,
+            "accuracy_on_answered": 0.6216216216216216,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.925,
+            "answerable_accuracy": 0.575,
+            "precision": 0.6216216216216216,
+            "recall": 0.575,
+            "f1": 0.5974025974025973
+          },
+          {
+            "threshold": 0.35,
+            "n_answered": 24,
+            "n_correct": 19,
+            "coverage": 0.48,
+            "accuracy_on_answered": 0.7916666666666666,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.6,
+            "answerable_accuracy": 0.475,
+            "precision": 0.7916666666666666,
+            "recall": 0.475,
+            "f1": 0.5937499999999999
+          },
+          {
+            "threshold": 0.4,
+            "n_answered": 22,
+            "n_correct": 18,
+            "coverage": 0.44,
+            "accuracy_on_answered": 0.8181818181818182,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.55,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8181818181818182,
+            "recall": 0.45,
+            "f1": 0.5806451612903226
+          },
+          {
+            "threshold": 0.45,
+            "n_answered": 21,
+            "n_correct": 18,
+            "coverage": 0.42,
+            "accuracy_on_answered": 0.8571428571428571,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.525,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8571428571428571,
+            "recall": 0.45,
+            "f1": 0.5901639344262294
+          },
+          {
+            "threshold": 0.5,
+            "n_answered": 21,
+            "n_correct": 18,
+            "coverage": 0.42,
+            "accuracy_on_answered": 0.8571428571428571,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.525,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8571428571428571,
+            "recall": 0.45,
+            "f1": 0.5901639344262294
+          },
+          {
+            "threshold": 0.55,
+            "n_answered": 21,
+            "n_correct": 18,
+            "coverage": 0.42,
+            "accuracy_on_answered": 0.8571428571428571,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.525,
+            "answerable_accuracy": 0.45,
+            "precision": 0.8571428571428571,
+            "recall": 0.45,
+            "f1": 0.5901639344262294
+          },
+          {
+            "threshold": 0.6,
+            "n_answered": 18,
+            "n_correct": 16,
+            "coverage": 0.36,
+            "accuracy_on_answered": 0.8888888888888888,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.45,
+            "answerable_accuracy": 0.4,
+            "precision": 0.8888888888888888,
+            "recall": 0.4,
+            "f1": 0.5517241379310346
+          },
+          {
+            "threshold": 0.65,
+            "n_answered": 16,
+            "n_correct": 14,
+            "coverage": 0.32,
+            "accuracy_on_answered": 0.875,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.4,
+            "answerable_accuracy": 0.35,
+            "precision": 0.875,
+            "recall": 0.35,
+            "f1": 0.4999999999999999
+          },
+          {
+            "threshold": 0.7,
+            "n_answered": 15,
+            "n_correct": 13,
+            "coverage": 0.3,
+            "accuracy_on_answered": 0.8666666666666667,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.375,
+            "answerable_accuracy": 0.325,
+            "precision": 0.8666666666666667,
+            "recall": 0.325,
+            "f1": 0.4727272727272728
+          },
+          {
+            "threshold": 0.75,
+            "n_answered": 13,
+            "n_correct": 11,
+            "coverage": 0.26,
+            "accuracy_on_answered": 0.8461538461538461,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.325,
+            "answerable_accuracy": 0.275,
+            "precision": 0.8461538461538461,
+            "recall": 0.275,
+            "f1": 0.41509433962264153
+          },
+          {
+            "threshold": 0.8,
+            "n_answered": 12,
+            "n_correct": 10,
+            "coverage": 0.24,
+            "accuracy_on_answered": 0.8333333333333334,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.3,
+            "answerable_accuracy": 0.25,
+            "precision": 0.8333333333333334,
+            "recall": 0.25,
+            "f1": 0.3846153846153846
+          },
+          {
+            "threshold": 0.85,
+            "n_answered": 3,
+            "n_correct": 2,
+            "coverage": 0.06,
+            "accuracy_on_answered": 0.6666666666666666,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.075,
+            "answerable_accuracy": 0.05,
+            "precision": 0.6666666666666666,
+            "recall": 0.05,
+            "f1": 0.09302325581395349
+          },
+          {
+            "threshold": 0.9,
+            "n_answered": 0,
+            "n_correct": 0,
+            "coverage": 0.0,
+            "accuracy_on_answered": 0.0,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.0,
+            "answerable_accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 0.95,
+            "n_answered": 0,
+            "n_correct": 0,
+            "coverage": 0.0,
+            "accuracy_on_answered": 0.0,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.0,
+            "answerable_accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          {
+            "threshold": 1.0,
+            "n_answered": 0,
+            "n_correct": 0,
+            "coverage": 0.0,
+            "accuracy_on_answered": 0.0,
+            "false_answer_rate": 0.0,
+            "answerable_coverage": 0.0,
+            "answerable_accuracy": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        ],
+        "selected": {
+          "threshold": 0.3,
+          "n_answered": 37,
+          "n_correct": 23,
+          "coverage": 0.74,
+          "accuracy_on_answered": 0.6216216216216216,
+          "false_answer_rate": 0.0,
+          "answerable_coverage": 0.925,
+          "answerable_accuracy": 0.575,
+          "precision": 0.6216216216216216,
+          "recall": 0.575,
+          "f1": 0.5974025974025973,
+          "eligible": true
+        }
+      }
+    },
+    "selected_signal": "combined_score",
+    "selected_threshold": 0.3,
+    "selected_metrics": {
+      "threshold": 0.3,
+      "n_answered": 37,
+      "n_correct": 23,
+      "coverage": 0.74,
+      "accuracy_on_answered": 0.6216216216216216,
+      "false_answer_rate": 0.0,
+      "answerable_coverage": 0.925,
+      "answerable_accuracy": 0.575,
+      "precision": 0.6216216216216216,
+      "recall": 0.575,
+      "f1": 0.5974025974025973,
+      "eligible": true
+    },
+    "per_subset_at_selected": {
+      "paraphrased": {
+        "n": 20,
+        "n_answered": 19,
+        "coverage": 0.95,
+        "accuracy_on_answered": 0.3157894736842105,
+        "correct": 6
+      },
+      "phrase": {
+        "n": 20,
+        "n_answered": 18,
+        "coverage": 0.9,
+        "accuracy_on_answered": 0.9444444444444444,
+        "correct": 17
+      },
+      "unanswerable": {
+        "n": 10,
+        "n_answered": 0,
+        "coverage": 0.0,
+        "accuracy_on_answered": 0.0,
+        "correct": 0
+      }
+    },
+    "records": [
+      {
+        "question": "What vegetable sat in the yard with lots of pals?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "Once upon a time, there was a big tree with lots of prunes.",
+        "citation_id": "pdf_004_c00",
+        "scores": {
+          "retrieval_score": 0.08489386856718006,
+          "entailment_score": 0.8962927466318299,
+          "combined_score": 0.27584372138999175
+        },
+        "dense_similarity": 0.2829335629940033,
+        "rerank_score": 1.9713812827259146e-05,
+        "rerank_raw": -10.834171295166016,
+        "correct": false
+      },
+      {
+        "question": "Which small creature initially felt awkward around the big vegetable?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "The pumpkin and the other friends wanted to welcome the bug, but the bug felt uncomfortable.",
+        "citation_id": "pdf_013_c00",
+        "scores": {
+          "retrieval_score": 0.14507690162148637,
+          "entailment_score": 0.9121476356150207,
+          "combined_score": 0.3637740408500746
+        },
+        "dense_similarity": 0.4744928777217865,
+        "rerank_score": 0.0038986261499291508,
+        "rerank_raw": -5.543224811553955,
+        "correct": true
+      },
+      {
+        "question": "How did the newcomer eventually win over the group?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "They all became the best of friends.",
+        "citation_id": "pdf_013_c01",
+        "scores": {
+          "retrieval_score": 0.11312800049171631,
+          "entailment_score": 0.900670774304463,
+          "combined_score": 0.31920382798204316
+        },
+        "dense_similarity": 0.3769831359386444,
+        "rerank_score": 4.722815731856708e-05,
+        "rerank_raw": -9.96047306060791,
+        "correct": false
+      },
+      {
+        "question": "What was the infant trying to trade at the market?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "He was trying to sell his toy truck.",
+        "citation_id": "pdf_014_c00",
+        "scores": {
+          "retrieval_score": 0.8006324896136809,
+          "entailment_score": 0.8710339176503451,
+          "combined_score": 0.835091644088452
+        },
+        "dense_similarity": 0.4636004567146301,
+        "rerank_score": 0.94507478942756,
+        "rerank_raw": 2.8452916145324707,
+        "correct": true
+      },
+      {
+        "question": "What sweet did the small child hope to purchase?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "The baby was very excited to get his special treat!",
+        "citation_id": "pdf_014_c01",
+        "scores": {
+          "retrieval_score": 0.14633013108110987,
+          "entailment_score": 0.8928374237979025,
+          "combined_score": 0.36145403201301757
+        },
+        "dense_similarity": 0.46325647830963135,
+        "rerank_score": 0.010504553697457822,
+        "rerank_raw": -4.54538631439209,
+        "correct": false
+      },
+      {
+        "question": "Who stopped to assist the infant?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "Once there was a baby.",
+        "citation_id": "pdf_014_c00",
+        "scores": {
+          "retrieval_score": 0.10573164691917715,
+          "entailment_score": 0.8639276054863326,
+          "combined_score": 0.30223250742931523
+        },
+        "dense_similarity": 0.3521077036857605,
+        "rerank_score": 0.00014190830492715825,
+        "rerank_raw": -8.860187530517578,
+        "correct": false
+      },
+      {
+        "question": "What dish was the woman with the yellow home preparing?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "She had a yellow house and an aunt who loved to stir things.",
+        "citation_id": "pdf_015_c00",
+        "scores": {
+          "retrieval_score": 0.33890581947197496,
+          "entailment_score": 0.902551131333886,
+          "combined_score": 0.5530640385887232
+        },
+        "dense_similarity": 0.5069989562034607,
+        "rerank_score": 0.26686590372990965,
+        "rerank_raw": -1.0105823278427124,
+        "correct": false
+      },
+      {
+        "question": "What utensil did the relative hand over so the youngster could assist?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "So her aunt handed her a wooden spoon and instructed her to, \"stir slowly and carefully.",
+        "citation_id": "pdf_015_c00",
+        "scores": {
+          "retrieval_score": 0.12246882470507511,
+          "entailment_score": 0.9177280912034801,
+          "combined_score": 0.3352507728977253
+        },
+        "dense_similarity": 0.4081909954547882,
+        "rerank_score": 1.6465812340937646e-05,
+        "rerank_raw": -11.01420783996582,
+        "correct": true
+      },
+      {
+        "question": "What hue were the dishes used for serving the meal?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "She ate all the soup and thanked her aunt for the delicious meal.",
+        "citation_id": "pdf_015_c01",
+        "scores": {
+          "retrieval_score": 0.10677478948123127,
+          "entailment_score": 0.9144110485328661,
+          "combined_score": 0.3124676738582869
+        },
+        "dense_similarity": 0.3558152914047241,
+        "rerank_score": 4.314579973432694e-05,
+        "rerank_raw": -10.050882339477539,
+        "correct": false
+      },
+      {
+        "question": "What did the child use to construct a road system for her playthings?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "She wanted to make a big network of roads and tracks for her toys to play on.",
+        "citation_id": "pdf_016_c00",
+        "scores": {
+          "retrieval_score": 0.2036345911952847,
+          "entailment_score": 0.8652776666844106,
+          "combined_score": 0.41976238984178865
+        },
+        "dense_similarity": 0.42382219433784485,
+        "rerank_score": 0.10926847556275894,
+        "rerank_raw": -2.0982351303100586,
+        "correct": false
+      },
+      {
+        "question": "What surprising thing happened to the vehicles and locomotives?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "Her toy cars and trains started to move on their own!",
+        "citation_id": "pdf_016_c00",
+        "scores": {
+          "retrieval_score": 0.100463513948013,
+          "entailment_score": 0.9067294852610595,
+          "combined_score": 0.3018165507217904
+        },
+        "dense_similarity": 0.316366046667099,
+        "rerank_score": 0.007933857068404736,
+        "rerank_raw": -4.82865047454834,
+        "correct": true
+      },
+      {
+        "question": "What did the living playthings ask the youngster?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "Every day, she would ask her mom to put butter on her bread.",
+        "citation_id": "pdf_006_c00",
+        "scores": {
+          "retrieval_score": 0.11907718435315547,
+          "entailment_score": 0.8773330542360357,
+          "combined_score": 0.3232187337367396
+        },
+        "dense_similarity": 0.3968096077442169,
+        "rerank_score": 4.90028998434147e-05,
+        "rerank_raw": -9.923582077026367,
+        "correct": false
+      },
+      {
+        "question": "What did the youngster spot lying on the pavement in the quiet town?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "They had a fun day in the peaceful town.",
+        "citation_id": "pdf_017_c01",
+        "scores": {
+          "retrieval_score": 0.1247556745810763,
+          "entailment_score": 0.8978909048345624,
+          "combined_score": 0.3346893866450635
+        },
+        "dense_similarity": 0.41567814350128174,
+        "rerank_score": 7.461647241682523e-05,
+        "rerank_raw": -9.503074645996094,
+        "correct": false
+      },
+      {
+        "question": "How did the children manage to finish the brainteaser?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "They drew crayons on the window and the dresser.",
+        "citation_id": "pdf_002_c01",
+        "scores": {
+          "retrieval_score": 0.12612038523095506,
+          "entailment_score": 0.9025501025647761,
+          "combined_score": 0.3373869686661113
+        },
+        "dense_similarity": 0.42036691308021545,
+        "rerank_score": 1.4730438414902219e-05,
+        "rerank_raw": -11.125579833984375,
+        "correct": false
+      },
+      {
+        "question": "What did the youngsters discover inside the large violet container?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "She wanted to see what was inside.",
+        "citation_id": "pdf_018_c00",
+        "scores": {
+          "retrieval_score": 0.11922678085750907,
+          "entailment_score": 0.8501638718774038,
+          "combined_score": 0.31837446764038513
+        },
+        "dense_similarity": 0.397259384393692,
+        "rerank_score": 6.995077057353271e-05,
+        "rerank_raw": -9.567648887634277,
+        "correct": false
+      },
+      {
+        "question": "What did the mother tell the children to do with the ball?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "They decided to play with the ball together.",
+        "citation_id": "pdf_018_c01",
+        "scores": {
+          "retrieval_score": 0.8649086005823635,
+          "entailment_score": 0.9002881877991076,
+          "combined_score": 0.8824210993795186
+        },
+        "dense_similarity": 0.5700861811637878,
+        "rerank_score": 0.9912610660474674,
+        "rerank_raw": 4.731189727783203,
+        "correct": false
+      },
+      {
+        "question": "What lesson did the pair learn at the end?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "In the end, they both learnt an important lesson: be peaceful, kind, and understanding when faced with a conflict.",
+        "citation_id": "pdf_001_c02",
+        "scores": {
+          "retrieval_score": 0.8238322362150987,
+          "entailment_score": 0.8577212782321065,
+          "combined_score": 0.8406059949198728
+        },
+        "dense_similarity": 0.4349975883960724,
+        "rerank_score": 0.9904756567089672,
+        "rerank_raw": 4.644334316253662,
+        "correct": false
+      },
+      {
+        "question": "What made the other people jealous of the child?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "The pumpkin and the other friends were so happy.",
+        "citation_id": "pdf_013_c01",
+        "scores": {
+          "retrieval_score": 0.11978307543023164,
+          "entailment_score": 0.9447429067575727,
+          "combined_score": 0.3363988865354917
+        },
+        "dense_similarity": 0.3986160457134247,
+        "rerank_score": 0.00028323102314891865,
+        "rerank_raw": -8.168964385986328,
+        "correct": false
+      },
+      {
+        "question": "What did the enchanted being do with his wand?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "With the wave of his wand, her skin glowed a brilliant rainbow color and everyone couldn't believe it!",
+        "citation_id": "pdf_019_c01",
+        "scores": {
+          "retrieval_score": 0.33699249933782827,
+          "entailment_score": 0.9314290984408408,
+          "combined_score": 0.5602540672226833
+        },
+        "dense_similarity": 0.4702993929386139,
+        "rerank_score": 0.2798609735089202,
+        "rerank_raw": -0.9451513290405273,
+        "correct": true
+      },
+      {
+        "question": "What garment did the youngster want to put on while helping her mother prepare food?",
+        "question_type": "paraphrased",
+        "is_answerable": true,
+        "answer": "Sue wanted to help her mom cook, so she asked, \"Mom, can I wear an apron too?",
+        "citation_id": "pdf_020_c00",
+        "scores": {
+          "retrieval_score": 0.7233919071021822,
+          "entailment_score": 0.9559124707066945,
+          "combined_score": 0.8315643963081119
+        },
+        "dense_similarity": 0.5001025795936584,
+        "rerank_score": 0.8190873331772639,
+        "rerank_raw": 1.5101763010025024,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions learnt an important lesson?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "In the end, they both learnt an important lesson: be peaceful, kind, and understanding when faced with a conflict.",
+        "citation_id": "pdf_001_c02",
+        "scores": {
+          "retrieval_score": 0.13234065629175573,
+          "entailment_score": 0.8577212782321065,
+          "combined_score": 0.3369145245854512
+        },
+        "dense_similarity": 0.2282518595457077,
+        "rerank_score": 0.0912358548972049,
+        "rerank_raw": -2.298637628555298,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions girl softened and smiled back?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "\" The little girl softened and smiled back.",
+        "citation_id": "pdf_001_c01",
+        "scores": {
+          "retrieval_score": 0.7442488272590164,
+          "entailment_score": 0.8740185696465588,
+          "combined_score": 0.806527926027397
+        },
+        "dense_similarity": 0.386909157037735,
+        "rerank_score": 0.8973944002109943,
+        "rerank_raw": 2.16860294342041,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions I'm sorry Mia Tom says?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "\" \"I'm sorry, Mia,\" Tom says.",
+        "citation_id": "pdf_007_c02",
+        "scores": {
+          "retrieval_score": 0.8344133840055004,
+          "entailment_score": 0.8860632029106046,
+          "combined_score": 0.8598505658446646
+        },
+        "dense_similarity": 0.45289501547813416,
+        "rerank_score": 0.9979212562315145,
+        "rerank_raw": 6.173910617828369,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions bread with butter with Max?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "They played together every day, and Lily would always share her bread with butter with Max.",
+        "citation_id": "pdf_006_c01",
+        "scores": {
+          "retrieval_score": 0.7731144676858351,
+          "entailment_score": 0.9329222185601755,
+          "combined_score": 0.8492677224494278
+        },
+        "dense_similarity": 0.3703630566596985,
+        "rerank_score": 0.9457222152684651,
+        "rerank_raw": 2.8578338623046875,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions fit Sue just right?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "\" She found a small apron that would fit Sue just right.",
+        "citation_id": "pdf_020_c00",
+        "scores": {
+          "retrieval_score": 0.7386809565191473,
+          "entailment_score": 0.9327906288926852,
+          "combined_score": 0.830081124940536
+        },
+        "dense_similarity": 0.35996201634407043,
+        "rerank_score": 0.9009890737370374,
+        "rerank_raw": 2.2082629203796387,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions sailed the boat and fed?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "They sailed the boat and fed the duck.",
+        "citation_id": "pdf_010_c03",
+        "scores": {
+          "retrieval_score": 0.4159484698722922,
+          "entailment_score": 0.9133150626768919,
+          "combined_score": 0.6163537968016177
+        },
+        "dense_similarity": 0.3769778311252594,
+        "rerank_score": 0.4326501721924492,
+        "rerank_raw": -0.27104660868644714,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions finished soaking and stepped out?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "When he had finished soaking and stepped out of the bathtub, the king noticed that the water had spilled out of the tub and all over the floor.",
+        "citation_id": "pdf_003_c00",
+        "scores": {
+          "retrieval_score": 0.3503252794445319,
+          "entailment_score": 0.9473353436541194,
+          "combined_score": 0.576086381537796
+        },
+        "dense_similarity": 0.48525941371917725,
+        "rerank_score": 0.2924963647553982,
+        "rerank_raw": -0.8832905292510986,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions round and has many colors?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "They saw many things and met many friends.",
+        "citation_id": "pdf_005_c01",
+        "scores": {
+          "retrieval_score": 0.08179002285610741,
+          "entailment_score": 0.825013720120361,
+          "combined_score": 0.25976506890890183
+        },
+        "dense_similarity": 0.2726038992404938,
+        "rerank_score": 1.2647262798979961e-05,
+        "rerank_raw": -11.278057098388672,
+        "correct": false
+      },
+      {
+        "question": "Which passage mentions let her rub his head?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "\" Bob flew to Mia and let her rub his head.",
+        "citation_id": "pdf_011_c01",
+        "scores": {
+          "retrieval_score": 0.5461754946051167,
+          "entailment_score": 0.9404107958897648,
+          "combined_score": 0.7166793785069331
+        },
+        "dense_similarity": 0.303488552570343,
+        "rerank_score": 0.6501841840485912,
+        "rerank_raw": 0.619848906993866,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions cage door and let Bob?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "Mia opened the cage door and let Bob out.",
+        "citation_id": "pdf_011_c00",
+        "scores": {
+          "retrieval_score": 0.755288749207173,
+          "entailment_score": 0.8991026956044168,
+          "combined_score": 0.8240644091160942
+        },
+        "dense_similarity": 0.40580761432647705,
+        "rerank_score": 0.9050663784417571,
+        "rerank_raw": 2.2548303604125977,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions come to life and join?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "And from that day on, whenever Lisa played with her toys, they would come to life and join her in her adventures.",
+        "citation_id": "pdf_016_c01",
+        "scores": {
+          "retrieval_score": 0.06612605263479987,
+          "entailment_score": 0.9409842272226546,
+          "combined_score": 0.24944653242296583
+        },
+        "dense_similarity": 0.15835252404212952,
+        "rerank_score": 0.02660042203165861,
+        "rerank_raw": -3.599867582321167,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions day in the peaceful town?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "They had a fun day in the peaceful town.",
+        "citation_id": "pdf_017_c01",
+        "scores": {
+          "retrieval_score": 0.6700449932348197,
+          "entailment_score": 0.8978909048345624,
+          "combined_score": 0.7756463789997865
+        },
+        "dense_similarity": 0.4880252778530121,
+        "rerank_score": 0.7480534426841658,
+        "rerank_raw": 1.0882574319839478,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions always playing and having fun?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "They played together every day, and Lily would always share her bread with butter with Max.",
+        "citation_id": "pdf_006_c01",
+        "scores": {
+          "retrieval_score": 0.09733162276800052,
+          "entailment_score": 0.9329222185601755,
+          "combined_score": 0.3013350849947366
+        },
+        "dense_similarity": 0.32387933135032654,
+        "rerank_score": 0.00023974766128936472,
+        "rerank_raw": -8.335683822631836,
+        "correct": false
+      },
+      {
+        "question": "Which passage mentions glowed a brilliant rainbow color?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "With the wave of his wand, her skin glowed a brilliant rainbow color and everyone couldn't believe it!",
+        "citation_id": "pdf_019_c01",
+        "scores": {
+          "retrieval_score": 0.4580346721124312,
+          "entailment_score": 0.9314290984408408,
+          "combined_score": 0.6531667640812168
+        },
+        "dense_similarity": 0.3785589933395386,
+        "rerank_score": 0.49209567730081377,
+        "rerank_raw": -0.031619925051927567,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions Max didn't want to surrender?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "\" Max didn't want to surrender the tray, but he knew Luna was right.",
+        "citation_id": "pdf_012_c00",
+        "scores": {
+          "retrieval_score": 0.7639041369416258,
+          "entailment_score": 0.9113931066902375,
+          "combined_score": 0.834396167645054
+        },
+        "dense_similarity": 0.3233848214149475,
+        "rerank_score": 0.9526981293102024,
+        "rerank_raw": 3.0027482509613037,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions bed the wall the door?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "She saw the floor, the bed, the wall, the door, the window, and the dresser.",
+        "citation_id": "pdf_002_c02",
+        "scores": {
+          "retrieval_score": 0.10463366639016211,
+          "entailment_score": 0.8688202872197394,
+          "combined_score": 0.3015092902150032
+        },
+        "dense_similarity": 0.34344974160194397,
+        "rerank_score": 0.002283919870827038,
+        "rerank_raw": -6.079575538635254,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions took a broom a dustpan?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "\" They took a broom, a dustpan, and a cloth.",
+        "citation_id": "pdf_002_c04",
+        "scores": {
+          "retrieval_score": 0.44082569513017655,
+          "entailment_score": 0.8871139350152143,
+          "combined_score": 0.6253499956526329
+        },
+        "dense_similarity": 0.41293445229530334,
+        "rerank_score": 0.45277908491655083,
+        "rerank_raw": -0.1894482523202896,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions Spot started to feel less?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "Spot started to feel less scared with the bear by his side.",
+        "citation_id": "pdf_005_c01",
+        "scores": {
+          "retrieval_score": 0.7553762733597509,
+          "entailment_score": 0.9280776684061692,
+          "combined_score": 0.8372860028383723
+        },
+        "dense_similarity": 0.44929268956184387,
+        "rerank_score": 0.8865549521302825,
+        "rerank_raw": 2.0560245513916016,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions found a shiny copper pot?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "One day, they found a shiny copper pot in the kitchen.",
+        "citation_id": "pdf_002_c00",
+        "scores": {
+          "retrieval_score": 0.578528706612113,
+          "entailment_score": 0.8679864882561953,
+          "combined_score": 0.7086290287644492
+        },
+        "dense_similarity": 0.4467357397079468,
+        "rerank_score": 0.6350114067138986,
+        "rerank_raw": 0.5537768602371216,
+        "correct": true
+      },
+      {
+        "question": "Which passage mentions Anna's aunt would stir different?",
+        "question_type": "phrase",
+        "is_answerable": true,
+        "answer": "Every day, Anna's aunt would stir different ingredients in a pot.",
+        "citation_id": "pdf_015_c00",
+        "scores": {
+          "retrieval_score": 0.8641544827551907,
+          "entailment_score": 0.9241489832966607,
+          "combined_score": 0.8936484133312503
+        },
+        "dense_similarity": 0.5575515627861023,
+        "rerank_score": 0.9955557341705144,
+        "rerank_raw": 5.411686420440674,
+        "correct": true
+      },
+      {
+        "question": "What is the capital city of France?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "sail.",
+        "citation_id": "pdf_010_c01",
+        "scores": {
+          "retrieval_score": 0.00951587295721323,
+          "entailment_score": 0.8460838108453713,
+          "combined_score": 0.0897286245027716
+        },
+        "dense_similarity": 0.03168131038546562,
+        "rerank_score": 1.639977367649097e-05,
+        "rerank_raw": -11.018226623535156,
+        "correct": false
+      },
+      {
+        "question": "Who invented the telephone?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "So, she started to build it with her toy blocks.",
+        "citation_id": "pdf_016_c00",
+        "scores": {
+          "retrieval_score": 0.0838426268622737,
+          "entailment_score": 0.8563025870934785,
+          "combined_score": 0.26794525241339534
+        },
+        "dense_similarity": 0.27944105863571167,
+        "rerank_score": 1.4727530800292812e-05,
+        "rerank_raw": -11.125777244567871,
+        "correct": false
+      },
+      {
+        "question": "Which planet is known as the Red Planet?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "The pumpkin lived in a garden with many friends.",
+        "citation_id": "pdf_013_c00",
+        "scores": {
+          "retrieval_score": 0.03309076223963099,
+          "entailment_score": 0.9012391654482377,
+          "combined_score": 0.17269247506736096
+        },
+        "dense_similarity": 0.11026837676763535,
+        "rerank_score": 1.4641727629128436e-05,
+        "rerank_raw": -11.131620407104492,
+        "correct": false
+      },
+      {
+        "question": "What is the boiling point of water in Celsius at sea level?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "He put a lot of bubbles in the water to make it nice and bubbly.",
+        "citation_id": "pdf_003_c01",
+        "scores": {
+          "retrieval_score": 0.03079182886817278,
+          "entailment_score": 0.882140215486969,
+          "combined_score": 0.1648111360103067
+        },
+        "dense_similarity": 0.10260635614395142,
+        "rerank_score": 1.417432141051424e-05,
+        "rerank_raw": -11.164064407348633,
+        "correct": false
+      },
+      {
+        "question": "Who wrote the play Romeo and Juliet?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "\" So, Lucy smiled at the girl and said, \"Can we play together?",
+        "citation_id": "pdf_001_c01",
+        "scores": {
+          "retrieval_score": 0.09285860833899602,
+          "entailment_score": 0.9530991989815615,
+          "combined_score": 0.297495319671486
+        },
+        "dense_similarity": 0.3094836175441742,
+        "rerank_score": 1.931867963394021e-05,
+        "rerank_raw": -10.854418754577637,
+        "correct": false
+      },
+      {
+        "question": "What is the largest ocean on Earth?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "sail.",
+        "citation_id": "pdf_010_c01",
+        "scores": {
+          "retrieval_score": 0.047254681098491985,
+          "entailment_score": 0.8460838108453713,
+          "combined_score": 0.19995354626536344
+        },
+        "dense_similarity": 0.1574779897928238,
+        "rerank_score": 1.6120229492643996e-05,
+        "rerank_raw": -11.035419464111328,
+        "correct": false
+      },
+      {
+        "question": "How many bones are in the adult human body?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "They saw many things and met many friends.",
+        "citation_id": "pdf_005_c01",
+        "scores": {
+          "retrieval_score": 9.901739771057674e-06,
+          "entailment_score": 0.825013720120361,
+          "combined_score": 0.0028581587017140987
+        },
+        "dense_similarity": 0.0,
+        "rerank_score": 1.4145342530082392e-05,
+        "rerank_raw": -11.16611099243164,
+        "correct": false
+      },
+      {
+        "question": "What gas do plants absorb from the atmosphere during photosynthesis?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "They started to fight over the ball.",
+        "citation_id": "pdf_018_c01",
+        "scores": {
+          "retrieval_score": 0.03977084909518858,
+          "entailment_score": 0.8817303130331605,
+          "combined_score": 0.18726228456978522
+        },
+        "dense_similarity": 0.13253143429756165,
+        "rerank_score": 1.631257988584495e-05,
+        "rerank_raw": -11.023557662963867,
+        "correct": false
+      },
+      {
+        "question": "In which year did the first human land on the Moon?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "He said, \"Look, Luna!",
+        "citation_id": "pdf_012_c00",
+        "scores": {
+          "retrieval_score": 0.052032577136372674,
+          "entailment_score": 0.8724178853262601,
+          "combined_score": 0.21305903152269737
+        },
+        "dense_similarity": 0.17340853810310364,
+        "rerank_score": 1.4308150630834668e-05,
+        "rerank_raw": -11.154666900634766,
+        "correct": false
+      },
+      {
+        "question": "What is the chemical symbol for gold?",
+        "question_type": "unanswerable",
+        "is_answerable": false,
+        "answer": "She felt sorry for Ben.",
+        "citation_id": "pdf_010_c01",
+        "scores": {
+          "retrieval_score": 9.399941988721271e-06,
+          "entailment_score": 0.8543478639168685,
+          "combined_score": 0.002833870208567516
+        },
+        "dense_similarity": 0.0,
+        "rerank_score": 1.3428488555316104e-05,
+        "rerank_raw": -11.218118667602539,
+        "correct": false
+      }
+    ]
+  }
+}

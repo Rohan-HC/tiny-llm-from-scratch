@@ -1,0 +1,163 @@
+{
+  "verdict": "SDPA mem_efficient 8.66x faster than explicit at seq 1024 (max abs diff 1.61e-03); auto 8.66x; available: auto, mem_efficient, math",
+  "summary": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "dtype": "float16",
+    "available_backends": [
+      "auto",
+      "mem_efficient",
+      "math"
+    ],
+    "unavailable_backends": {
+      "flash": "RuntimeError: No available kernel. Aborting execution."
+    },
+    "max_abs_diff_overall": 0.0016142725944519043,
+    "best_backend_at_max_seq": "mem_efficient",
+    "best_ms_at_max_seq": 0.21022720336914064,
+    "best_requested_backend_at_max_seq": "mem_efficient",
+    "best_requested_ms_at_max_seq": 0.21022720336914064,
+    "explicit_ms_at_max_seq": 1.819832305908203,
+    "speedup_vs_explicit_at_max_seq": 8.656502473244323,
+    "auto_speedup_vs_explicit_at_max_seq": 8.656502473244323
+  },
+  "config": {
+    "seq_lens": [
+      128,
+      256,
+      512,
+      1024
+    ],
+    "batch_size": 1,
+    "n_head": 4,
+    "head_dim": 32,
+    "dtype": "float16",
+    "device": "cuda",
+    "warmup": 10,
+    "iters": 50,
+    "seed": 1337
+  },
+  "results": [
+    {
+      "seq_len": 128,
+      "explicit": {
+        "available": true,
+        "ms": 0.9217638397216796,
+        "max_abs_diff": 0.0013837218284606934
+      },
+      "backends": {
+        "auto": {
+          "available": true,
+          "ms": 0.15910911560058594,
+          "max_abs_diff": 0.0009293556213378906
+        },
+        "flash": {
+          "available": false,
+          "error": "RuntimeError: No available kernel. Aborting execution."
+        },
+        "mem_efficient": {
+          "available": true,
+          "ms": 0.16044031143188475,
+          "max_abs_diff": 0.0009293556213378906
+        },
+        "math": {
+          "available": true,
+          "ms": 1.3521510314941407,
+          "max_abs_diff": 0.0009293556213378906
+        }
+      }
+    },
+    {
+      "seq_len": 256,
+      "explicit": {
+        "available": true,
+        "ms": 0.8482816314697266,
+        "max_abs_diff": 0.0016142725944519043
+      },
+      "backends": {
+        "auto": {
+          "available": true,
+          "ms": 0.14710783958435059,
+          "max_abs_diff": 0.0008280277252197266
+        },
+        "flash": {
+          "available": false,
+          "error": "RuntimeError: No available kernel. Aborting execution."
+        },
+        "mem_efficient": {
+          "available": true,
+          "ms": 0.24395776748657227,
+          "max_abs_diff": 0.0008280277252197266
+        },
+        "math": {
+          "available": true,
+          "ms": 1.1911782073974608,
+          "max_abs_diff": 0.0008280277252197266
+        }
+      }
+    },
+    {
+      "seq_len": 512,
+      "explicit": {
+        "available": true,
+        "ms": 0.7461273956298828,
+        "max_abs_diff": 0.001404881477355957
+      },
+      "backends": {
+        "auto": {
+          "available": true,
+          "ms": 0.09506815910339356,
+          "max_abs_diff": 0.0006922483444213867
+        },
+        "flash": {
+          "available": false,
+          "error": "RuntimeError: No available kernel. Aborting execution."
+        },
+        "mem_efficient": {
+          "available": true,
+          "ms": 0.24338432312011718,
+          "max_abs_diff": 0.0006922483444213867
+        },
+        "math": {
+          "available": true,
+          "ms": 1.0203955078125,
+          "max_abs_diff": 0.00048041343688964844
+        }
+      }
+    },
+    {
+      "seq_len": 1024,
+      "explicit": {
+        "available": true,
+        "ms": 1.819832305908203,
+        "max_abs_diff": 0.0012325644493103027
+      },
+      "backends": {
+        "auto": {
+          "available": true,
+          "ms": 0.30945280075073245,
+          "max_abs_diff": 0.0005567073822021484
+        },
+        "flash": {
+          "available": false,
+          "error": "RuntimeError: No available kernel. Aborting execution."
+        },
+        "mem_efficient": {
+          "available": true,
+          "ms": 0.21022720336914064,
+          "max_abs_diff": 0.0005567073822021484
+        },
+        "math": {
+          "available": true,
+          "ms": 2.8904653930664064,
+          "max_abs_diff": 0.0004736185073852539
+        }
+      }
+    }
+  ],
+  "caveats": [
+    "Flash attention is unavailable in this PyTorch build when the flash probe fails; mem_efficient, math, and auto are measured where available.",
+    "Timings were collected on a shared RTX 3050 laptop GPU; absolute milliseconds can vary with GPU contention.",
+    "Max abs diff is measured against a float32 explicit reference; fp16 SDPA outputs are expected to differ by roughly 1e-3."
+  ]
+}
