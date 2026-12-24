@@ -27,6 +27,10 @@ keywords = [
     "interpretability",
     "rag",
     "prompt-injection",
+    "paged-attention",
+    "mcp",
+    "ragas",
+    "observability",
 ]
 classifiers = [
     "Programming Language :: Python :: 3",
@@ -49,6 +53,12 @@ dev = [
 triton = [
     "triton>=3.0; sys_platform == 'linux'",
     "triton-windows>=3.0; sys_platform == 'win32'",
+]
+production = [
+    "mcp>=2.0",
+    "chromadb>=1.0",
+    "transformers>=4.40",
+    "prometheus-client>=0.20",
 ]
 
 [project.urls]
