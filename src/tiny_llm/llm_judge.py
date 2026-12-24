@@ -45,6 +45,9 @@ __all__ = [
     "build_judge_prompt",
     "parse_judge_output",
     "agreement_metrics",
+    "cohen_kappa",
+    "binary_classification_metrics",
+    "calibration_metrics",
     "run_judge_evaluation",
     "build_parser",
     "main",
@@ -394,6 +397,209 @@ def agreement_metrics(a: list[float], b: list[float]) -> dict:
     }
 
 
+def _as_bool_label(value) -> bool:
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, (int, float)):
+        numeric = float(value)
+        if not math.isfinite(numeric):
+            raise ValueError(f"binary label must be finite, got {value!r}")
+        return numeric != 0.0
+    if isinstance(value, str):
+        text = value.strip().lower()
+        if text in {
+            "pass",
+            "passed",
+            "true",
+            "yes",
+            "y",
+            "1",
+            "positive",
+        }:
+            return True
+        if text in {
+            "fail",
+            "failed",
+            "false",
+            "no",
+            "n",
+            "0",
+            "negative",
+        }:
+            return False
+    raise ValueError(f"cannot interpret label {value!r} as binary")
+
+
+def _as_numeric_label(value) -> float:
+    if isinstance(value, bool):
+        return 1.0 if value else 0.0
+    if isinstance(value, (int, float)):
+        numeric = float(value)
+        if not math.isfinite(numeric):
+            raise ValueError(f"label must be finite, got {value!r}")
+        return numeric
+    if isinstance(value, str):
+        text = value.strip()
+        try:
+            numeric = float(text)
+        except ValueError:
+            return 1.0 if _as_bool_label(text) else 0.0
+        if not math.isfinite(numeric):
+            raise ValueError(f"label must be finite, got {value!r}")
+        return numeric
+    raise ValueError(f"cannot interpret label {value!r} as numeric")
+
+
+def binary_classification_metrics(y_true, y_pred) -> dict:
+    """Precision, recall, F1, accuracy, and confusion counts for pass/fail.
+
+    Labels may be booleans, 0/1 numbers, or strings such as ``"pass"`` and
+    ``"fail"``. The positive class is ``True`` (pass). Precision, recall, and
+    F1 are ``0.0`` when their denominator is zero.
+    """
+    true_values = [_as_bool_label(value) for value in y_true]
+    pred_values = [_as_bool_label(value) for value in y_pred]
+    if len(true_values) != len(pred_values):
+        raise ValueError(
+            "binary metric inputs must have the same length, got "
+            f"{len(true_values)} and {len(pred_values)}"
+        )
+    n = len(true_values)
+    if n == 0:
+        return {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "accuracy": 0.0,
+            "tp": 0,
+            "fp": 0,
+            "tn": 0,
+            "fn": 0,
+            "n": 0,
+            "positive_rate_true": 0.0,
+            "positive_rate_pred": 0.0,
+        }
+    tp = sum(1 for t, p in zip(true_values, pred_values) if t and p)
+    fp = sum(1 for t, p in zip(true_values, pred_values) if not t and p)
+    tn = sum(1 for t, p in zip(true_values, pred_values) if not t and not p)
+    fn = sum(1 for t, p in zip(true_values, pred_values) if t and not p)
+    precision = tp / (tp + fp) if (tp + fp) else 0.0
+    recall = tp / (tp + fn) if (tp + fn) else 0.0
+    f1 = (
+        2.0 * precision * recall / (precision + recall)
+        if (precision + recall)
+        else 0.0
+    )
+    return {
+        "precision": float(precision),
+        "recall": float(recall),
+        "f1": float(f1),
+        "accuracy": float((tp + tn) / n),
+        "tp": int(tp),
+        "fp": int(fp),
+        "tn": int(tn),
+        "fn": int(fn),
+        "n": int(n),
+        "positive_rate_true": float(sum(1 for t in true_values if t) / n),
+        "positive_rate_pred": float(sum(1 for p in pred_values if p) / n),
+    }
+
+
+def cohen_kappa(a, b, weights: str | None = None) -> float | None:
+    """Cohen's kappa for two label lists, optionally quadratic-weighted.
+
+    ``weights=None`` computes unweighted kappa (for binary pass/fail labels);
+    ``weights="quadratic"`` computes quadratic-weighted kappa for ordinal
+    labels such as 1-5 rubric scores, using the sorted union of observed
+    labels as category indices. Returns ``None`` when ``n == 0``, when there
+    are fewer than two distinct labels, or when expected agreement is 1.0
+    (kappa is undefined in those cases).
+    """
+    if weights not in {None, "quadratic"}:
+        raise ValueError(
+            f"weights must be None or 'quadratic', got {weights!r}"
+        )
+    a_values = [_as_numeric_label(value) for value in a]
+    b_values = [_as_numeric_label(value) for value in b]
+    if len(a_values) != len(b_values):
+        raise ValueError(
+            "kappa inputs must have the same length, got "
+            f"{len(a_values)} and {len(b_values)}"
+        )
+    n = len(a_values)
+    if n == 0:
+        return None
+    labels = sorted(set(a_values) | set(b_values))
+    k = len(labels)
+    if k < 2:
+        return None
+    if weights is None:
+        observed = sum(
+            1 for x, y in zip(a_values, b_values) if x == y
+        ) / n
+        expected = 0.0
+        for label in labels:
+            p_a = sum(1 for x in a_values if x == label) / n
+            p_b = sum(1 for y in b_values if y == label) / n
+            expected += p_a * p_b
+        if expected >= 1.0 - 1e-12:
+            return None
+        return float((observed - expected) / (1.0 - expected))
+    index = {label: position for position, label in enumerate(labels)}
+    counts = [[0] * k for _ in range(k)]
+    for x, y in zip(a_values, b_values):
+        counts[index[x]][index[y]] += 1
+    row_totals = [sum(row) for row in counts]
+    col_totals = [
+        sum(counts[i][j] for i in range(k)) for j in range(k)
+    ]
+    denominator = float((k - 1) ** 2)
+    observed_disagreement = 0.0
+    expected_disagreement = 0.0
+    for i in range(k):
+        for j in range(k):
+            weight = ((i - j) ** 2) / denominator
+            observed_disagreement += weight * counts[i][j] / n
+            expected_disagreement += (
+                weight * (row_totals[i] / n) * (col_totals[j] / n)
+            )
+    if expected_disagreement <= 1e-12:
+        return None
+    return float(1.0 - observed_disagreement / expected_disagreement)
+
+
+def calibration_metrics(
+    y_true, y_pred, pass_threshold: float = 3.0
+) -> dict:
+    """Combine binary pass/fail and ordinal calibration metrics.
+
+    Scores are binarized at ``pass_threshold`` (``>=`` is pass) for
+    precision/recall/F1 and unweighted Cohen's kappa; the raw scores are used
+    for quadratic-weighted kappa and the Pearson/Spearman/MAD/within-one
+    agreement metrics.
+    """
+    true_values = [_as_numeric_label(value) for value in y_true]
+    pred_values = [_as_numeric_label(value) for value in y_pred]
+    if len(true_values) != len(pred_values):
+        raise ValueError(
+            "calibration inputs must have the same length, got "
+            f"{len(true_values)} and {len(pred_values)}"
+        )
+    true_binary = [value >= pass_threshold for value in true_values]
+    pred_binary = [value >= pass_threshold for value in pred_values]
+    binary = binary_classification_metrics(true_binary, pred_binary)
+    binary["kappa"] = cohen_kappa(true_binary, pred_binary)
+    return {
+        "n": len(true_values),
+        "pass_threshold": float(pass_threshold),
+        "binary": binary,
+        "quadratic_weighted_kappa": cohen_kappa(
+            true_values, pred_values, weights="quadratic"
+        ),
+        "likert": agreement_metrics(pred_values, true_values),
+    }
+
+
 def _mean(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
@@ -647,15 +853,8 @@ class LocalLLMJudge:
                 attention_mask = attention_mask.unsqueeze(0)
         return input_ids, attention_mask
 
-    def score(self, prompt: str, response: str) -> LLMJudgeResult:
-        """Score one continuation with the local instruct model."""
-        prompt = "" if prompt is None else str(prompt)
-        response = "" if response is None else str(response)
-        key = self._cache_key(prompt, response)
-        cached = self._cached_result(key)
-        if cached is not None:
-            return cached
-
+    def _generate(self, judge_prompt: str) -> tuple[str, int, int]:
+        """Run the local model on ``judge_prompt``; return raw text and counts."""
         self._ensure_loaded()
         tokenizer = self._tokenizer
         model = self._model
@@ -664,7 +863,6 @@ class LocalLLMJudge:
             if self._device is not None
             else torch.device("cpu")
         )
-        judge_prompt = build_judge_prompt(prompt, response)
         rendered = self._render_prompt(tokenizer, judge_prompt)
         input_ids, attention_mask = self._encode(tokenizer, rendered)
         input_ids = input_ids.to(device)
@@ -736,7 +934,145 @@ class LocalLLMJudge:
                 except TypeError:
                     raw = tokenizer.decode(new_ids)
             raw = str(raw).strip()
+        return raw, prompt_tokens, completion_tokens
 
+    def _generate_batch(
+        self, judge_prompts: list[str], batch_size: int = 8
+    ) -> list[tuple[str, int, int]]:
+        """Run the local model on a list of prompts, batching when possible.
+
+        Returns ``(raw_text, prompt_tokens, completion_tokens)`` per prompt in
+        input order. Uses left-padded batched generation when the tokenizer
+        supports it and falls back to sequential :meth:`_generate` calls
+        otherwise.
+        """
+        if batch_size < 1:
+            raise ValueError(f"batch_size must be >= 1, got {batch_size}")
+        if not judge_prompts:
+            return []
+        if len(judge_prompts) == 1:
+            return [self._generate(judge_prompts[0])]
+        self._ensure_loaded()
+        tokenizer = self._tokenizer
+        model = self._model
+        device = (
+            self._device
+            if self._device is not None
+            else torch.device("cpu")
+        )
+        original_padding_side = getattr(tokenizer, "padding_side", None)
+        original_pad_token = getattr(tokenizer, "pad_token", None)
+        try:
+            if hasattr(tokenizer, "padding_side"):
+                tokenizer.padding_side = "left"
+            if getattr(tokenizer, "pad_token", None) is None:
+                eos_token = getattr(tokenizer, "eos_token", None)
+                if eos_token is not None:
+                    tokenizer.pad_token = eos_token
+            rendered = [
+                self._render_prompt(tokenizer, judge_prompt)
+                for judge_prompt in judge_prompts
+            ]
+            results: list[tuple[str, int, int]] = []
+            for start in range(0, len(rendered), batch_size):
+                chunk = rendered[start : start + batch_size]
+                encoded = tokenizer(
+                    chunk, return_tensors="pt", padding=True
+                )
+                if not hasattr(encoded, "get"):
+                    raise TypeError("tokenizer did not return a mapping")
+                input_ids = encoded["input_ids"]
+                attention_mask = encoded.get("attention_mask")
+                if not torch.is_tensor(input_ids):
+                    input_ids = torch.tensor(
+                        input_ids, dtype=torch.long
+                    )
+                if input_ids.dim() == 1:
+                    input_ids = input_ids.unsqueeze(0)
+                input_ids = input_ids.to(device)
+                if attention_mask is not None:
+                    if not torch.is_tensor(attention_mask):
+                        attention_mask = torch.tensor(
+                            attention_mask, dtype=torch.long
+                        )
+                    if attention_mask.dim() == 1:
+                        attention_mask = attention_mask.unsqueeze(0)
+                    attention_mask = attention_mask.to(device)
+                prompt_tokens = int(input_ids.shape[-1])
+                generation_kwargs: dict = {
+                    "max_new_tokens": self.max_new_tokens,
+                }
+                pad_token_id = getattr(tokenizer, "pad_token_id", None)
+                if pad_token_id is not None:
+                    generation_kwargs["pad_token_id"] = pad_token_id
+                if attention_mask is not None:
+                    generation_kwargs["attention_mask"] = attention_mask
+                if self.temperature > 0:
+                    generation_kwargs["do_sample"] = True
+                    generation_kwargs["temperature"] = self.temperature
+                else:
+                    generation_kwargs["do_sample"] = False
+                with torch.no_grad():
+                    output = model.generate(input_ids, **generation_kwargs)
+                if isinstance(output, dict):
+                    output = output.get("sequences", output)
+                if not torch.is_tensor(output):
+                    raise TypeError(
+                        "batched generate did not return a tensor"
+                    )
+                if output.dim() == 1:
+                    output = output.unsqueeze(0)
+                if output.shape[1] >= prompt_tokens:
+                    new_ids = output[:, prompt_tokens:]
+                else:
+                    new_ids = output
+                for row in range(new_ids.shape[0]):
+                    row_ids = new_ids[row]
+                    if pad_token_id is not None:
+                        completion_tokens = int(
+                            (row_ids != pad_token_id).sum().item()
+                        )
+                    else:
+                        completion_tokens = int(row_ids.shape[0])
+                    try:
+                        raw = tokenizer.decode(
+                            row_ids, skip_special_tokens=True
+                        )
+                    except TypeError:
+                        raw = tokenizer.decode(row_ids.tolist())
+                    results.append(
+                        (
+                            str(raw).strip(),
+                            prompt_tokens,
+                            completion_tokens,
+                        )
+                    )
+            return results
+        except Exception:
+            return [self._generate(prompt) for prompt in judge_prompts]
+        finally:
+            if (
+                hasattr(tokenizer, "padding_side")
+                and original_padding_side is not None
+            ):
+                tokenizer.padding_side = original_padding_side
+            if original_pad_token is not None:
+                try:
+                    tokenizer.pad_token = original_pad_token
+                except Exception:
+                    pass
+
+    def score(self, prompt: str, response: str) -> LLMJudgeResult:
+        """Score one continuation with the local instruct model."""
+        prompt = "" if prompt is None else str(prompt)
+        response = "" if response is None else str(response)
+        key = self._cache_key(prompt, response)
+        cached = self._cached_result(key)
+        if cached is not None:
+            return cached
+
+        judge_prompt = build_judge_prompt(prompt, response)
+        raw, prompt_tokens, completion_tokens = self._generate(judge_prompt)
         score, rationale = parse_judge_output(raw)
         result = LLMJudgeResult(
             score=float(score),
