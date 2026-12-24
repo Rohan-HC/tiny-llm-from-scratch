@@ -492,8 +492,10 @@ class Gateway:
         rate_limiter: TokenBucketRateLimiter | None = None,
         budget: UserBudget | None = None,
         router: Router | None = None,
+        signal_recorder=None,
     ) -> None:
         self.config = config if config is not None else GatewayConfig()
+        self.signal_recorder = signal_recorder
         self.primary_generator = primary_generator
         self.fallback_generator = fallback_generator
         self.observability = (
@@ -536,6 +538,7 @@ class Gateway:
         user_id: str,
         query: str,
         max_new_tokens: int = 32,
+        session_id: str | None = None,
     ) -> dict:
         start = time.perf_counter()
         query = "" if query is None else str(query)
@@ -562,6 +565,8 @@ class Gateway:
         cost_usd = 0.0
         status = "ok"
         extra_attributes: dict = {}
+        if session_id is not None:
+            extra_attributes["session_id"] = session_id
 
         def finish() -> dict:
             latency_s = time.perf_counter() - start
@@ -595,7 +600,7 @@ class Gateway:
                 tokens_out=tokens_out,
                 cost_usd=cost_usd,
             )
-            return {
+            result = {
                 "user_id": user_id,
                 "query": query,
                 "route": route,
@@ -609,6 +614,23 @@ class Gateway:
                 "trace_id": trace_id,
                 "latency_ms": latency_ms,
             }
+            if self.signal_recorder is not None:
+                self.signal_recorder.record_turn(
+                    session_id=session_id or user_id,
+                    user_id=user_id,
+                    query=query,
+                    answer=answer,
+                    route=route,
+                    status=status,
+                    trace_id=trace_id,
+                    error=error,
+                    cached=cached,
+                    fallback_used=fallback_used,
+                    rate_limited=rate_limited,
+                    budget_exceeded=budget_exceeded,
+                    timestamp=time.time(),
+                )
+            return result
 
         if not self.rate_limiter.allow(user_id):
             rate_limited = True
@@ -721,6 +743,25 @@ class Gateway:
             user_id
         )
         return finish()
+
+    def record_feedback(
+        self, session_id: str, signal_type: str, **kwargs
+    ) -> bool:
+        """Forward explicit user feedback to the optional signal recorder."""
+        if self.signal_recorder is None:
+            return False
+        self.signal_recorder.record_feedback(
+            session_id, signal_type, **kwargs
+        )
+        return True
+
+    def finalize_session(self, session_id: str, **kwargs) -> bool:
+        """Finalize a session on the optional signal recorder."""
+        if self.signal_recorder is None:
+            return False
+        return bool(
+            self.signal_recorder.finalize_session(session_id, **kwargs)
+        )
 
 
 # --- benchmark -------------------------------------------------------------
