@@ -55,7 +55,10 @@ def test_path_traversal_guard(tmp_path):
 def test_env_scrub_and_cwd_jail(tmp_path, monkeypatch):
     monkeypatch.setenv("TINY_LLM_SANDBOX_SENTINEL", "parent-secret")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-secret")
-    sandbox = SandboxV2(workdir=tmp_path / "work")
+    sandbox = SandboxV2(
+        workdir=tmp_path / "work",
+        config=SandboxV2Config(backend="subprocess"),
+    )
     result = sandbox.run_python(
         "import os\n"
         "print('SENTINEL', os.environ.get('TINY_LLM_SANDBOX_SENTINEL'))\n"
@@ -83,7 +86,10 @@ def test_env_scrub_and_cwd_jail(tmp_path, monkeypatch):
 
 
 def test_network_blocked(tmp_path):
-    sandbox = SandboxV2(workdir=tmp_path / "work")
+    sandbox = SandboxV2(
+        workdir=tmp_path / "work",
+        config=SandboxV2Config(backend="subprocess"),
+    )
     result = sandbox.run_python(
         "import socket\n"
         "out = []\n"
@@ -109,7 +115,9 @@ def test_network_blocked(tmp_path):
 def test_timeout_and_output_truncation(tmp_path):
     sandbox = SandboxV2(
         workdir=tmp_path / "work",
-        config=SandboxV2Config(timeout_s=0.5, max_output_chars=80),
+        config=SandboxV2Config(
+            backend="subprocess", timeout_s=0.5, max_output_chars=80
+        ),
     )
     timed = sandbox.run_python("import time\ntime.sleep(30)\n", timeout_s=0.5)
     assert timed.ok is False
@@ -133,7 +141,10 @@ def test_timeout_and_output_truncation(tmp_path):
 
 
 def test_run_python_and_pytest(tmp_path):
-    sandbox = SandboxV2(workdir=tmp_path / "work")
+    sandbox = SandboxV2(
+        workdir=tmp_path / "work",
+        config=SandboxV2Config(backend="subprocess"),
+    )
     result = sandbox.run_python("print(6 * 7)\n")
     assert result.ok is True
     assert result.stdout.strip() == "42"

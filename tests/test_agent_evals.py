@@ -657,8 +657,30 @@ def test_cli_main_writes_results(tmp_path, monkeypatch):
 
 
 def test_run_agent_evals_real_pipeline(tmp_path):
+    corpus_dir = tmp_path / "corpus"
+    corpus_dir.mkdir()
+    (corpus_dir / "story_001.txt").write_text(
+        "Once upon a time there was a little dog named Max. The dog loved "
+        "to play in the park with the children. Every day the dog ran "
+        "through the grass and chased the ball.",
+        encoding="utf-8",
+    )
+    (corpus_dir / "story_002.txt").write_text(
+        "Once upon a time there was a rabbit named Ben. The rabbit liked "
+        "to hop in the meadow. "
+        + "The rabbit nibbled the clover and watched the clouds drift by. "
+        * 40,
+        encoding="utf-8",
+    )
+    (corpus_dir / "story_003.txt").write_text(
+        "Once upon a time there was a cat named Lily. The cat liked to "
+        "sleep by the warm fire and watch the birds outside.",
+        encoding="utf-8",
+    )
     results_path = tmp_path / "phase10_agent_evals_results.json"
-    results = run_agent_evals(results_path=results_path)
+    results = run_agent_evals(
+        results_path=results_path, corpus_dir=corpus_dir
+    )
     assert results_path.exists()
     payload = json.loads(results_path.read_text(encoding="utf-8"))
     assert payload["verdict"] == results["verdict"]
