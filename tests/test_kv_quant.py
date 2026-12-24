@@ -618,11 +618,23 @@ def test_main_blocked_writes_json(tmp_path):
     assert results["summary"]["blocked"] is True
 
 
-def test_real_checkpoint_smoke(tmp_path):
-    checkpoint = Path("checkpoints/phase2/clean/best.pt")
-    val_bin = Path("data/phase2/clean/val.bin")
-    if not checkpoint.exists() or not val_bin.exists():
-        pytest.skip("real Phase 2 checkpoint or val.bin not available")
+def test_synthetic_checkpoint_smoke(tmp_path):
+    cfg = ModelConfig(
+        vocab_size=64,
+        block_size=128,
+        n_layer=4,
+        n_head=4,
+        n_embd=128,
+        dropout=0.0,
+    )
+    torch.manual_seed(0)
+    model = GPT(cfg).eval()
+    checkpoint = tmp_path / "best.pt"
+    torch.save(
+        {"model": model.state_dict(), "model_config": cfg.__dict__},
+        checkpoint,
+    )
+    val_bin = _write_val_bin(tmp_path / "val.bin", n_tokens=512, vocab_size=64)
     results_path = tmp_path / "real_kv_quant.json"
     results = run_kv_quant_benchmark(
         checkpoint=checkpoint,

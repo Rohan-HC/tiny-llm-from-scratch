@@ -652,20 +652,50 @@ def test_main_blocked_writes_json(tmp_path):
     assert results["summary"]["blocked"] is True
 
 
-def test_real_checkpoint_smoke(tmp_path):
-    checkpoint = Path("checkpoints/phase2/clean/best.pt")
-    tokenizer_path = Path("data/phase2/tokenizer.json")
-    adapter_path = Path("checkpoints/phase3/lora/adapter.pt")
-    val_path = Path("data/cleaned/val.txt")
-    if not (
-        checkpoint.exists()
-        and tokenizer_path.exists()
-        and adapter_path.exists()
-        and val_path.exists()
-    ):
-        pytest.skip("real Phase 2/3 assets not available")
-    tokenizer = BPETokenizer.load(tokenizer_path)
-    text = val_path.read_text(encoding="utf-8")[:200000]
+def test_synthetic_checkpoint_smoke(tmp_path):
+    names = ["Mia", "Leo", "Zoe", "Max", "Ada", "Sam", "Ivy", "Ben"]
+    docs = [
+        f"Once upon a time there was a child named {name}. "
+        f"Story number {i} was happy and fun."
+        for i, name in enumerate(names)
+    ]
+    text = "<|endoftext|>".join(docs) + "<|endoftext|>"
+    tokenizer = BPETokenizer.train(text, vocab_size=300)
+    tokenizer_path = tmp_path / "tokenizer.json"
+    tokenizer.save(tokenizer_path)
+    cfg = ModelConfig(
+        vocab_size=tokenizer.vocab_size,
+        block_size=128,
+        n_layer=2,
+        n_head=2,
+        n_embd=32,
+        dropout=0.0,
+    )
+    torch.manual_seed(0)
+    base = GPT(cfg).eval()
+    checkpoint = tmp_path / "best.pt"
+    torch.save(
+        {"model": base.state_dict(), "model_config": cfg.__dict__},
+        checkpoint,
+    )
+    torch.manual_seed(1)
+    lora_model = GPT(cfg).eval()
+    apply_lora(lora_model, r=4, alpha=8.0, target_modules=("qkv", "proj", "fc"))
+    generator = torch.Generator().manual_seed(2)
+    with torch.no_grad():
+        for param in lora_parameters(lora_model):
+            param.copy_(torch.randn(param.shape, generator=generator) * 0.05)
+    adapter_path = tmp_path / "adapter.pt"
+    save_lora(
+        lora_model,
+        adapter_path,
+        {
+            "r": 4,
+            "alpha": 8.0,
+            "dropout": 0.0,
+            "target_modules": ["qkv", "proj", "fc"],
+        },
+    )
     task = build_name_task(
         text,
         text,
@@ -676,8 +706,6 @@ def test_real_checkpoint_smoke(tmp_path):
         seed=1337,
     )
     examples = task["eval"]
-    if len(examples) < 4:
-        pytest.skip("not enough real name-task examples in the val slice")
     results_path = tmp_path / "real_multi_lora.json"
     results = run_multi_lora_benchmark(
         checkpoint=checkpoint,

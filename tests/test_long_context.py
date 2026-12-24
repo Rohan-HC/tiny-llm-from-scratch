@@ -22,27 +22,37 @@ from tiny_llm.long_context import (
 )
 from tiny_llm.tokenizer import BPETokenizer
 
-TOKENIZER_PATH = Path("data/phase2/clean/tokenizer.json")
-requires_tokenizer = pytest.mark.skipif(
-    not TOKENIZER_PATH.exists(),
-    reason="data/phase2/clean/tokenizer.json is not available",
+_NEEDLE_WORDS = (
+    "cat dog ball tree star sun book bird fish red blue happy "
+    "house car toy cake bear friend mom dad Lily Tom Anna Ben"
+)
+_TOKENIZER_TEXT = (
+    (_NEEDLE_WORDS + ". ") * 20
+    + ("The secret word is " + _NEEDLE_WORDS + ". ") * 5
 )
 
 
 @pytest.fixture(scope="module")
-def tokenizer():
-    if not TOKENIZER_PATH.exists():
-        pytest.skip("tokenizer not available")
-    return BPETokenizer.load(TOKENIZER_PATH)
+def tokenizer_path(tmp_path_factory):
+    path = tmp_path_factory.mktemp("tokenizer") / "tokenizer.json"
+    tokenizer = BPETokenizer.train(_TOKENIZER_TEXT, vocab_size=360)
+    tokenizer.save(path)
+    return path
 
 
-def _write_tokens(path: Path, count: int = 4096, seed: int = 0) -> None:
+@pytest.fixture(scope="module")
+def tokenizer(tokenizer_path):
+    return BPETokenizer.load(tokenizer_path)
+
+
+def _write_tokens(
+    path: Path, count: int = 4096, seed: int = 0, vocab_size: int = 1024
+) -> None:
     rng = np.random.default_rng(seed)
-    tokens = rng.integers(0, 1024, size=count, dtype=np.uint16)
+    tokens = rng.integers(0, vocab_size, size=count, dtype=np.uint16)
     tokens.tofile(path)
 
 
-@requires_tokenizer
 def test_build_needle_task_and_context(tokenizer):
     task = build_needle_task(tokenizer, context_tokens=224, max_words=8)
     assert len(task.words) == 8
@@ -70,11 +80,10 @@ def test_build_needle_task_and_context(tokenizer):
         task.build_context(haystack[:-1], 0, 0.5)
 
 
-@requires_tokenizer
 def test_sample_training_batch_shapes_and_answer_target(tokenizer, tmp_path):
     task = build_needle_task(tokenizer, context_tokens=64, max_words=4)
     path = tmp_path / "train.bin"
-    _write_tokens(path, count=2048, seed=1)
+    _write_tokens(path, count=2048, seed=1, vocab_size=tokenizer.vocab_size)
     stream = _TokenStream(path)
     generator = torch.Generator().manual_seed(123)
     x, y, needle_mask, answers = _sample_training_batch(
@@ -104,7 +113,6 @@ def test_sample_training_batch_shapes_and_answer_target(tokenizer, tmp_path):
     assert torch.equal(answers, answers2)
 
 
-@requires_tokenizer
 def test_evaluate_depth_curve_schema(tokenizer):
     task = build_needle_task(tokenizer, context_tokens=64, max_words=4)
     from tiny_llm.config import ModelConfig
@@ -137,16 +145,19 @@ def test_evaluate_depth_curve_schema(tokenizer):
         assert 0.0 <= row["mrr"] <= 1.0
 
 
-@requires_tokenizer
-def test_run_long_context_eval_tiny_cpu(tokenizer, tmp_path):
+def test_run_long_context_eval_tiny_cpu(tokenizer, tokenizer_path, tmp_path):
     data_dir = tmp_path / "data"
     data_dir.mkdir()
-    _write_tokens(data_dir / "train.bin", count=4096, seed=2)
-    _write_tokens(data_dir / "val.bin", count=2048, seed=3)
+    _write_tokens(
+        data_dir / "train.bin", count=4096, seed=2, vocab_size=tokenizer.vocab_size
+    )
+    _write_tokens(
+        data_dir / "val.bin", count=2048, seed=3, vocab_size=tokenizer.vocab_size
+    )
     results_path = tmp_path / "long_context.json"
     report = run_long_context_eval(
         data_dir=data_dir,
-        tokenizer_path=TOKENIZER_PATH,
+        tokenizer_path=tokenizer_path,
         results_path=results_path,
         steps=1,
         batch_size=2,
@@ -198,17 +209,20 @@ def test_run_long_context_eval_tiny_cpu(tokenizer, tmp_path):
     assert "learned_length_gen_mean_accuracy" in summary
 
 
-@requires_tokenizer
-def test_main_cli_tiny_cpu(tokenizer, tmp_path):
+def test_main_cli_tiny_cpu(tokenizer, tokenizer_path, tmp_path):
     data_dir = tmp_path / "data"
     data_dir.mkdir()
-    _write_tokens(data_dir / "train.bin", count=2048, seed=4)
-    _write_tokens(data_dir / "val.bin", count=1024, seed=5)
+    _write_tokens(
+        data_dir / "train.bin", count=2048, seed=4, vocab_size=tokenizer.vocab_size
+    )
+    _write_tokens(
+        data_dir / "val.bin", count=1024, seed=5, vocab_size=tokenizer.vocab_size
+    )
     results_path = tmp_path / "cli.json"
     code = main(
         [
             "--data-dir", str(data_dir),
-            "--tokenizer", str(TOKENIZER_PATH),
+            "--tokenizer", str(tokenizer_path),
             "--results", str(results_path),
             "--steps", "1",
             "--batch-size", "2",

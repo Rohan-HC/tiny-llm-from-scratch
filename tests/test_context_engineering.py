@@ -31,6 +31,8 @@ from tiny_llm.context_engineering import (
     truncate_text,
 )
 from tiny_llm.rag import Document, DocumentStore, SearchResult
+from tiny_llm.rag import build_corpus as rag_build_corpus
+from tiny_llm.tokenizer import BPETokenizer
 
 
 class _CharTokenizer:
@@ -451,14 +453,38 @@ def test_context_engine_default_config_and_custom_summarizer():
 # --- evaluation and CLI ----------------------------------------------------
 
 
-def test_run_context_evaluation_real_corpus(tmp_path):
-    corpus_dir = Path("data/phase7/corpus")
-    if not corpus_dir.exists():
-        pytest.skip("story corpus not available")
+def test_run_context_evaluation_temp_corpus(tmp_path, monkeypatch):
+    stories = [
+        "Tom and Mia are friends. They like to play with toys. One day, "
+        "they find a new object in the park. A big dog comes by. He thinks "
+        "it is a ball.",
+        "Once upon a time, there was a weak little bird named Tweet. "
+        "Tweet lived in a big tree in a park.",
+        "One day, a little boy named Tim and his dog, Spot, went to the "
+        "wood to play. They liked to play hide and seek.",
+        "A squirrel named Sam hid nuts in the forest. He hid its nuts "
+        "under a big tree.",
+        "A little cat sat on the mat and dreamed of catching a fish in "
+        "the river.",
+    ]
+    text = "<|endoftext|>".join(stories)
+    val_path = tmp_path / "val.txt"
+    val_path.write_text(text, encoding="utf-8")
+    tokenizer = BPETokenizer.train(text, vocab_size=300)
+    tokenizer_path = tmp_path / "tokenizer.json"
+    tokenizer.save(tokenizer_path)
+    corpus_dir = tmp_path / "corpus"
+    monkeypatch.setattr(
+        ce,
+        "build_corpus",
+        lambda corpus_dir=corpus_dir: rag_build_corpus(
+            path=val_path, corpus_dir=corpus_dir
+        ),
+    )
     results_path = tmp_path / "context_results.json"
     results = run_context_evaluation(
         corpus_dir=corpus_dir,
-        tokenizer_path="data/phase2/tokenizer.json",
+        tokenizer_path=tokenizer_path,
         num_questions=4,
         seed=1337,
         results_path=results_path,

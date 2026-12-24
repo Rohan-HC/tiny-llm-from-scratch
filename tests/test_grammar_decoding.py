@@ -11,6 +11,7 @@ import pytest
 import torch
 
 from tiny_llm import grammar_decoding as gd
+from tiny_llm.config import ModelConfig
 from tiny_llm.grammar_decoding import (
     DEMO_REGEX,
     DEMO_SCHEMA,
@@ -24,6 +25,7 @@ from tiny_llm.grammar_decoding import (
     token_bytes,
     unconstrained_generate,
 )
+from tiny_llm.model import GPT
 from tiny_llm.tokenizer import BPETokenizer
 
 
@@ -423,11 +425,33 @@ def test_cli_main_blocked(tmp_path, capsys):
     assert "Wrote" in output
 
 
-def test_run_grammar_benchmark_real_pipeline(tmp_path):
-    checkpoint = Path("checkpoints/phase2/clean/best.pt")
-    tokenizer_path = Path("data/phase2/tokenizer.json")
-    if not checkpoint.exists() or not tokenizer_path.exists():
-        pytest.skip("checkpoint or tokenizer not available")
+def test_run_grammar_benchmark_tiny_pipeline(tmp_path):
+    text = (
+        '{"answer": "yes", "confidence": 0.5} '
+        '{"answer": "no", "confidence": 0.25} '
+        "Answer yes, no, or maybe. Answer: yes. "
+        "Should we go outside? Reply yes, no, or maybe. "
+        "Is this a good idea? Reply yes, no, or maybe. "
+        "Will it rain today? Reply yes, no, or maybe. "
+    ) * 10
+    tokenizer = BPETokenizer.train(text, vocab_size=340)
+    tokenizer_path = tmp_path / "tokenizer.json"
+    tokenizer.save(tokenizer_path)
+    cfg = ModelConfig(
+        vocab_size=tokenizer.vocab_size,
+        block_size=64,
+        n_layer=2,
+        n_head=2,
+        n_embd=32,
+        dropout=0.0,
+    )
+    torch.manual_seed(0)
+    model = GPT(cfg).eval()
+    checkpoint = tmp_path / "best.pt"
+    torch.save(
+        {"model": model.state_dict(), "model_config": cfg.__dict__},
+        checkpoint,
+    )
     results_path = tmp_path / "grammar_results.json"
     results = run_grammar_benchmark(
         checkpoint=checkpoint,

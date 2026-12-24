@@ -7,9 +7,11 @@ import subprocess
 from pathlib import Path
 
 import pytest
+import torch
 import yaml
 
 from tiny_llm import deployment as deployment_module
+from tiny_llm.config import ModelConfig
 from tiny_llm.deployment import (
     DEFAULT_CHECKPOINT,
     DEFAULT_DEPLOY_DIR,
@@ -32,6 +34,34 @@ from tiny_llm.deployment import (
     run_failover_simulation,
     run_load_test,
 )
+from tiny_llm.model import GPT
+from tiny_llm.tokenizer import BPETokenizer
+
+
+def _build_tiny_assets(tmp_path):
+    text = (
+        "Once upon a time there was a little cat. The cat liked to play in the park. "
+        "A dog named Max ran after a ball. They were happy friends. "
+    ) * 10
+    tokenizer = BPETokenizer.train(text, vocab_size=300)
+    tokenizer_path = tmp_path / "tokenizer.json"
+    tokenizer.save(tokenizer_path)
+    cfg = ModelConfig(
+        vocab_size=tokenizer.vocab_size,
+        block_size=64,
+        n_layer=2,
+        n_head=2,
+        n_embd=32,
+        dropout=0.0,
+    )
+    torch.manual_seed(0)
+    model = GPT(cfg).eval()
+    checkpoint = tmp_path / "best.pt"
+    torch.save(
+        {"model": model.state_dict(), "model_config": cfg.__dict__},
+        checkpoint,
+    )
+    return checkpoint, tokenizer_path
 
 
 # --- stats helpers ---------------------------------------------------------
@@ -214,14 +244,14 @@ def test_measure_cold_start_missing_tokenizer(tmp_path):
     assert "tokenizer not found" in result["blocker"]
 
 
-@pytest.mark.skipif(
-    not Path(DEFAULT_CHECKPOINT).exists()
-    or not Path(DEFAULT_TOKENIZER).exists(),
-    reason="tiny-llm checkpoint/tokenizer not present",
-)
-def test_measure_cold_start_real_tiny_model():
+def test_measure_cold_start_tiny_model(tmp_path):
+    checkpoint, tokenizer_path = _build_tiny_assets(tmp_path)
     result = measure_cold_start(
-        device="cpu", runs=1, subprocess_runs=0
+        checkpoint=str(checkpoint),
+        tokenizer_path=str(tokenizer_path),
+        device="cpu",
+        runs=1,
+        subprocess_runs=0,
     )
     assert result["blocked"] is False
     assert len(result["in_process"]["runs"]) == 1
@@ -234,14 +264,14 @@ def test_measure_cold_start_real_tiny_model():
     assert result["summary"]["subprocess_wall_ms"] is None
 
 
-@pytest.mark.skipif(
-    not Path(DEFAULT_CHECKPOINT).exists()
-    or not Path(DEFAULT_TOKENIZER).exists(),
-    reason="tiny-llm checkpoint/tokenizer not present",
-)
-def test_measure_cold_start_real_subprocess():
+def test_measure_cold_start_tiny_subprocess(tmp_path):
+    checkpoint, tokenizer_path = _build_tiny_assets(tmp_path)
     result = measure_cold_start(
-        device="cpu", runs=0, subprocess_runs=1
+        checkpoint=str(checkpoint),
+        tokenizer_path=str(tokenizer_path),
+        device="cpu",
+        runs=0,
+        subprocess_runs=1,
     )
     assert result["blocked"] is False
     assert result["in_process"]["runs"] == []

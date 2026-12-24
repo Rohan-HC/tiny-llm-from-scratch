@@ -618,11 +618,25 @@ def test_main_blocked_writes_json(tmp_path):
     assert results["summary"]["blocked"] is True
 
 
-def test_real_checkpoint_smoke(tmp_path):
-    checkpoint = Path("checkpoints/phase2/clean/best.pt")
-    tokenizer_path = Path("data/phase2/tokenizer.json")
-    if not checkpoint.exists() or not tokenizer_path.exists():
-        pytest.skip("real Phase 2 checkpoint or tokenizer not available")
+def test_synthetic_checkpoint_smoke(tmp_path):
+    tokenizer = BPETokenizer.train(TEXT, vocab_size=300)
+    tokenizer_path = tmp_path / "tokenizer.json"
+    tokenizer.save(tokenizer_path)
+    cfg = ModelConfig(
+        vocab_size=tokenizer.vocab_size,
+        block_size=64,
+        n_layer=2,
+        n_head=2,
+        n_embd=32,
+        dropout=0.0,
+    )
+    torch.manual_seed(0)
+    model = GPT(cfg).eval()
+    checkpoint = tmp_path / "best.pt"
+    torch.save(
+        {"model": model.state_dict(), "model_config": cfg.__dict__},
+        checkpoint,
+    )
     results_path = tmp_path / "real_kv_offload.json"
     results = run_kv_offload_benchmark(
         checkpoint=checkpoint,

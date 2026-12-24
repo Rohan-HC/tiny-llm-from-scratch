@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import random
+import string
 import sys
 import time
 from pathlib import Path
@@ -11,6 +13,7 @@ from types import SimpleNamespace
 import pytest
 import torch
 
+from tiny_llm.config import ModelConfig
 from tiny_llm.gateway import GenerationResult
 from tiny_llm.gateway_real import (
     DEFAULT_CHECKPOINT,
@@ -24,6 +27,8 @@ from tiny_llm.gateway_real import (
     main,
     run_gateway_real_benchmark,
 )
+from tiny_llm.model import GPT
+from tiny_llm.tokenizer import BPETokenizer
 
 
 # --- helpers ---------------------------------------------------------------
@@ -642,17 +647,34 @@ def test_run_gateway_real_benchmark_without_results_path(tmp_path):
     assert results["summary"]["num_requests"] == 12
 
 
-@pytest.mark.skipif(
-    not Path(DEFAULT_CHECKPOINT).exists()
-    or not Path(DEFAULT_TOKENIZER).exists(),
-    reason="tiny-llm checkpoint/tokenizer not present",
-)
-def test_run_gateway_real_benchmark_with_real_tiny_model(tmp_path):
+def test_run_gateway_real_benchmark_with_tiny_model(tmp_path):
+    rng = random.Random(0)
+    words = [
+        "".join(
+            rng.choice(string.ascii_lowercase)
+            for _ in range(rng.randint(3, 8))
+        )
+        for _ in range(400)
+    ]
+    text = " ".join(rng.choice(words) for _ in range(3000)) + "."
+    tokenizer = BPETokenizer.train(text, vocab_size=1024)
+    tokenizer_path = tmp_path / "tokenizer.json"
+    tokenizer.save(tokenizer_path)
+    cfg = ModelConfig()
+    torch.manual_seed(0)
+    model = GPT(cfg).eval()
+    checkpoint = tmp_path / "best.pt"
+    torch.save(
+        {"model": model.state_dict(), "model_config": cfg.__dict__},
+        checkpoint,
+    )
     results = run_gateway_real_benchmark(
         num_requests=4,
         users=1,
         seed=7,
         results_path=str(tmp_path / "real.json"),
+        checkpoint=str(checkpoint),
+        tokenizer_path=str(tokenizer_path),
         device="cpu",
         max_new_tokens=4,
         rate_limit_per_min=100,
