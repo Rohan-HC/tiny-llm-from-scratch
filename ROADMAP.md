@@ -1,6 +1,6 @@
 # Roadmap
 
-Seven phases that take `tiny-llm` from a readable from-scratch baseline to a small system with data discipline, scaling evidence, optimized inference, evals, interpretability, and an application layer. The full arc is roughly **8–12 weeks at a few hours per day**.
+Eight phases that take `tiny-llm` from a readable from-scratch baseline to a small production-style AI system with data discipline, scaling evidence, optimized inference, evals, interpretability, an application layer, and production AI engineering. The full arc is roughly **10–14 weeks at a few hours per day**.
 
 ## How to use this roadmap
 
@@ -15,6 +15,7 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 | 5 | Evals | 1–1.5 weeks | Done |
 | 6 | Interpretability | 1–1.5 weeks | Done |
 | 7 | Application layer | 1–1.5 weeks | Done |
+| 8 | Production AI engineering | 2–3 weeks | Done |
 
 ---
 
@@ -239,3 +240,41 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 - Write-up: [reports/phase7.md](reports/phase7.md) with [red-team](reports/phase7_redteam.png), [guardrail catches](reports/phase7_guardrails.png), and [token usage](reports/phase7_budget.png) charts.
 
 **Estimate:** ~1–1.5 weeks (done).
+
+---
+
+## Phase 8 — Production AI engineering
+
+**Goal:** Close the gap between a portfolio model and a production AI system: paged serving with prefix caching and chunked prefill, a local LLM judge and golden regression set, a real retrieval stack with RAGAS-style evals, MCP/memory/multi-agent patterns, and an observability + gateway layer.
+
+**Tasks**
+
+- [x] Paged KV cache with block manager, prefix caching, chunked prefill, and a serving benchmark (`paged_kv.py`)
+- [x] Local LLM judge with agreement metrics, self-consistency, and a human-label sheet (`llm_judge.py`)
+- [x] Golden-set regression suite with stored baseline and gate (`golden_set.py`)
+- [x] Embeddings, vector store, hybrid retrieval, reranker, and RAGAS-style metrics (`rag_v2.py`, `rag_eval.py`)
+- [x] MCP server, short/long-term memory, and multi-agent orchestration (`mcp_server.py`, `memory.py`, `multi_agent.py`)
+- [x] Observability, rate limits, caching, budgets, fallback, and routing (`observability.py`, `gateway.py`)
+- [x] One-command report with charts (`phase8_report.py`)
+- [x] Write up the results
+
+**Deliverable:** A production-style serving + eval + RAG + agent + gateway stack with a reproducible report.
+
+**Success metrics:**
+- Paged serving beats the contiguous baseline on throughput with identical outputs.
+- Golden set passes with zero regressions.
+- RAG retrieval and RAGAS-style metrics reported per method.
+- Gateway cache, rate-limit, budget, fallback, and router metrics reported.
+
+**Results (reference run, RTX 3050 laptop GPU, seed 1337):**
+- Serving: baseline_contiguous 146.1 tok/s (TTFT p50 7.3 ms, latency p50 216.2 ms); paged 523.1 tok/s (3.58×, TTFT p50 575.4 ms, latency p50 1011.4 ms); paged_prefix_cache 491.8 tok/s (prefix hit rate 33.3%, 8 hits, 128 prefill tokens saved); paged_chunked_prefill 170.1 tok/s (chunk size 32, 16 chunks); all outputs match.
+- Local LLM judge (Qwen/Qwen2.5-0.5B-Instruct, 48 generations = 16 prompts × 3 seeds): judge mean 3.21 ± 0.58 (95% CI 3.04–3.38) vs rubric 3.82 (3.70–3.94); Pearson 0.21, Spearman 0.20, mean abs diff 0.73, within-one 79.2%; self-consistency mean abs diff 0.70, within-one 87.5%; human labels 0/48 (blank template at `reports/phase8_judge_labels.csv`).
+- Golden set: 18/18 passed (100.0%) — determinism 3/3, guardrail 4/4, RAG 4/4, refusal 4/4, tool use 3/3; 0 regressions; gate passed.
+- RAG (20 questions, top_k=3, real all-MiniLM-L6-v2 + ms-marco-MiniLM-L-6-v2): BM25 recall@3 1.000 / MRR 1.000 / nDCG 1.000 (0.3 ms); dense 0.850 / 0.792 / 0.807 (26.4 ms); hybrid RRF 0.950 / 0.925 / 0.932 (20.5 ms); hybrid + rerank 0.950 / 0.950 / 0.950 (437.1 ms). RAGAS-style: faithfulness 1.000, answer relevancy 0.632, context precision 0.317, context recall 0.950.
+- Agents: MCP stdio roundtrip ok (2/2 calls: search_corpus, calculator); memory recall hit rate 50.0% (6 short-term turns, 4 long-term facts); multi-agent planner/researcher/critic completed in 3 turns with 2 tool calls, critic verdict accept.
+- Gateway: 40 requests, cache hit rate 33.3% (4 exact + 4 semantic hits, 16 misses), 12 rate-limited (28 allowed, 4 rejected users), 4 users over budget (4 rejected), 3 fallbacks (18.8% fallback rate), router accuracy 100% (8 tiny_model, 8 llm, 8 cache), p95 latency 2.4 ms.
+- Caveats: local 0.5B judge is not a frontier judge; human labels blank; vLLM/SGLang comparison requires Linux/CUDA (not run here); gateway uses deterministic stub generators; RAG QA set is phrase-based so BM25 is the upper bound; paged batching trades per-request latency for throughput.
+- Reproduce: `python -m tiny_llm.paged_kv`, `python -m tiny_llm.llm_judge`, `python -m tiny_llm.golden_set`, `python -m tiny_llm.rag_eval`, `python -m tiny_llm.multi_agent`, `python -m tiny_llm.gateway`, `python -m tiny_llm.phase8_report`.
+- Write-up: [reports/phase8.md](reports/phase8.md) with [serving](reports/phase8_serving.png), [judge/golden](reports/phase8_judge.png), [RAG](reports/phase8_rag.png), [agents](reports/phase8_agents.png), and [gateway](reports/phase8_gateway.png) charts.
+
+**Estimate:** ~2–3 weeks (done).

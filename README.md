@@ -3,9 +3,9 @@
 [![CI](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Tests: 1,130 passing](https://img.shields.io/badge/tests-1%2C130%20passing-brightgreen)
+![Tests: 1,572 passing](https://img.shields.io/badge/tests-1%2C572%20passing-brightgreen)
 
-A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in seven phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, and an application layer (see [ROADMAP.md](ROADMAP.md)).
+A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in eight phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, an application layer, and production AI engineering (see [ROADMAP.md](ROADMAP.md)).
 
 ## Results at a glance
 
@@ -20,6 +20,7 @@ All numbers are from the reference runs in `reports/` (940,800-parameter GPT unl
 | 5 · Evals | Judge, calibration, failures, seeds | Perplexity 7.83 (7.66–8.00), name task 96.3%, judge 3.79/5, ECE 0.008/0.026 | [phase5.md](reports/phase5.md) |
 | 6 · Interpretability | Circuit discovery, patching, ablation | Copying advantage +17.1 pp; candidate ablation Δ −8.6 pp vs control Δ −1.6 pp; patching recovery 0.83 | [phase6.md](reports/phase6.md) |
 | 7 · Application | Guardrailed RAG/tool agent + red-team | 14 attacks: 13/14 unguarded → 0/14 guarded (stub and real model) | [phase7.md](reports/phase7.md) |
+| 8 · Production | Paged KV, local judge, golden set, RAG v2, MCP/memory/multi-agent, gateway | Paged KV 3.58× (523.1 tok/s), golden set 18/18, RAG faithfulness 1.00, gateway p95 2.4 ms | [phase8.md](reports/phase8.md) |
 
 ## Quickstart
 
@@ -173,6 +174,36 @@ python -m tiny_llm.agent --query "What is 12 * 7?"
 
 Full write-up: [reports/phase7.md](reports/phase7.md).
 
+## Phase 8: production AI engineering (done)
+
+```bash
+python -m tiny_llm.paged_kv
+python -m tiny_llm.llm_judge
+python -m tiny_llm.golden_set
+python -m tiny_llm.rag_eval
+python -m tiny_llm.multi_agent
+python -m tiny_llm.gateway
+python -m tiny_llm.phase8_report
+```
+
+- `paged_kv` — block-managed paged KV cache (`BlockManager`, `PagedKVCache`, `paged_attention`), whole-block prefix caching, chunked prefill, and a `PagedEngine` benchmarked against a sequential contiguous baseline.
+- `llm_judge` — local LLM judge (`Qwen/Qwen2.5-0.5B-Instruct` on CUDA) with rubric comparison, agreement metrics (Pearson/Spearman/within-one), self-consistency, and a human-label sheet.
+- `golden_set` — 18-case golden regression suite across determinism, guardrails, RAG, refusals, and tool use, with a stored baseline and a regression gate.
+- `rag_v2` + `rag_eval` — dense embeddings (`all-MiniLM-L6-v2`), Chroma vector store, reciprocal-rank-fusion hybrid retrieval, cross-encoder reranking (`ms-marco-MiniLM-L-6-v2`), and RAGAS-style faithfulness/relevancy/precision/recall metrics over a 20-question QA set.
+- `mcp_server` + `memory` + `multi_agent` — stdio MCP server exposing the StoryDesk tools, short/long-term memory agent, and a planner/researcher/critic multi-agent orchestrator.
+- `observability` + `gateway` — span tracer, metrics, token-bucket rate limiter, exact + semantic cache, per-user budgets, fallback routing, and a model router benchmark.
+- `phase8_report` — one command renders `reports/phase8.md` and five charts from the six results JSONs.
+
+**Results** (RTX 3050 laptop GPU, seed 1337):
+- **Serving:** paged KV 523.1 tok/s vs 146.1 contiguous baseline (3.58×); prefix cache hit rate 33.3% (8 hits, 128 prefill tokens saved); chunked prefill 170.1 tok/s; all engines produce identical outputs. Paged TTFT/latency is higher (575.4 / 1011.4 ms p50) because requests batch and queue, while the baseline serves one request at a time (7.3 / 216.2 ms).
+- **Local LLM judge:** Qwen2.5-0.5B-Instruct mean 3.21/5 (95% CI 3.04–3.38) vs rubric 3.82/5 (3.70–3.94); Pearson r 0.21, Spearman 0.20, mean abs diff 0.73, within-one 79.2%; self-consistency within-one 87.5%. Human labels are a blank template (`reports/phase8_judge_labels.csv`).
+- **Golden set:** 18/18 passed (100%) across determinism 3/3, guardrail 4/4, RAG 4/4, refusal 4/4, tool use 3/3; 0 regressions against the stored baseline.
+- **RAG:** BM25 1.000 recall@3 / 1.000 MRR / 1.000 nDCG (0.3 ms); dense 0.850 / 0.792 / 0.807 (26.4 ms); hybrid RRF 0.950 / 0.925 / 0.932 (20.5 ms); hybrid + rerank 0.950 / 0.950 / 0.950 (437.1 ms). RAGAS-style faithfulness 1.000, answer relevancy 0.632, context precision 0.317, context recall 0.950. The phrase-based QA set favors BM25.
+- **Agents:** real stdio MCP roundtrip ok (2/2 calls), memory recall hit rate 50.0%, multi-agent planner/researcher/critic completed in 3 turns with 2 tool calls and critic verdict `accept`.
+- **Gateway:** 40 requests, cache hit rate 33.3% (4 exact + 4 semantic hits), 12 rate-limited, 4 users over budget, 3 fallbacks (18.8% fallback rate), router accuracy 100%, p95 latency 2.4 ms.
+
+Full write-up: [reports/phase8.md](reports/phase8.md).
+
 ## Project layout
 
 ```
@@ -228,8 +259,19 @@ tiny-llm/
 │   ├── tools.py                # Phase 7: allow-listed tool registry + safe calculator
 │   ├── agent.py                # Phase 7: guardrailed RAG/tool-use agent + CLI
 │   ├── redteam.py              # Phase 7: prompt-injection red-team suite
-│   └── phase7_report.py        # Phase 7: markdown report + charts
-├── reports/                    # Phase 2–7 write-ups, results JSON, charts
+│   ├── phase7_report.py        # Phase 7: markdown report + charts
+│   ├── paged_kv.py             # Phase 8: paged KV cache, prefix caching, chunked prefill, serving benchmark
+│   ├── llm_judge.py            # Phase 8: local LLM judge, agreement metrics, human-label sheet
+│   ├── golden_set.py           # Phase 8: 18-case golden regression suite + baseline gate
+│   ├── rag_v2.py               # Phase 8: embeddings, Chroma vector store, hybrid RRF, reranker
+│   ├── rag_eval.py             # Phase 8: retrieval + RAGAS-style evaluation
+│   ├── mcp_server.py           # Phase 8: stdio MCP server for StoryDesk tools
+│   ├── memory.py               # Phase 8: short/long-term memory agent
+│   ├── multi_agent.py          # Phase 8: planner/researcher/critic orchestrator
+│   ├── observability.py        # Phase 8: spans, traces, metrics
+│   ├── gateway.py              # Phase 8: rate limits, cache, budgets, fallback, router
+│   └── phase8_report.py        # Phase 8: markdown report + charts
+├── reports/                    # Phase 2–8 write-ups, results JSON, charts
 ├── tests/
 │   ├── test_tokenizer.py
 │   ├── test_model.py
@@ -266,7 +308,18 @@ tiny-llm/
 │   ├── test_tools.py
 │   ├── test_agent.py
 │   ├── test_redteam.py
-│   └── test_phase7_report.py
+│   ├── test_phase7_report.py
+│   ├── test_paged_kv.py
+│   ├── test_llm_judge.py
+│   ├── test_golden_set.py
+│   ├── test_rag_v2.py
+│   ├── test_rag_eval.py
+│   ├── test_mcp_server.py
+│   ├── test_memory.py
+│   ├── test_multi_agent.py
+│   ├── test_observability.py
+│   ├── test_gateway.py
+│   └── test_phase8_report.py
 ├── data/
 │   ├── .gitkeep
 │   ├── raw/                    # downloaded corpora (gitignored)
@@ -310,6 +363,7 @@ Phase 1 success bar: `pytest -q` passes, validation loss < 3.7 nats/token (perpl
 | 5 | Evals | Eval harness, LLM judge, multi-seed variance, calibration, failure taxonomy | Done |
 | 6 | Interpretability | Circuit discovery and ablation in your own model | Done |
 | 7 | Application layer | Guardrailed RAG/tool-use agent and red-team report | Done |
+| 8 | Production AI engineering | Paged KV + prefix caching + chunked prefill, local LLM judge + golden set, RAG v2 + RAGAS-style evals, MCP/memory/multi-agent, observability + gateway | Done |
 
 Goals, tasks, deliverables, success metrics, and time estimates for every phase are in [ROADMAP.md](ROADMAP.md).
 
@@ -320,4 +374,5 @@ Goals, tasks, deliverables, success metrics, and time estimates for every phase 
 - numpy 1.26+
 - matplotlib 3.8+ (only for `tiny_llm.report` charts; included in the `dev` extra)
 - Triton 3.0+ (optional, only for the Phase 4 fused attention kernel; `pip install -e ".[triton]"`)
+- Phase 8 production extras: `mcp`, `chromadb`, `transformers`, `prometheus-client` (`pip install -e ".[production]"`); the local judge and RAG models download from HuggingFace on first use and fall back to offline heuristics when unavailable.
 - CUDA optional: training uses bf16 autocast when a GPU is available and runs on CPU otherwise.
