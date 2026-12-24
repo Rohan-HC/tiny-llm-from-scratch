@@ -59,6 +59,16 @@ production = [
     "chromadb>=1.0",
     "transformers>=4.40",
     "prometheus-client>=0.20",
+    "opentelemetry-api>=1.30",
+    "opentelemetry-sdk>=1.30",
+    "pyyaml>=6.0",
+    "pillow>=10.0",
+]
+phase9 = [
+    "pymupdf>=1.24",
+    "pypdf>=5.0",
+    "pandas>=2.0",
+    "faster-whisper>=1.0",
 ]
 
 [project.urls]

@@ -15,6 +15,7 @@ data/cleaned/
 data/corrupted*/
 data/phase2*/
 data/phase7/
+data/phase9/
 checkpoints/*.pt
 checkpoints/log.csv
 checkpoints/**/*.pt
