@@ -2,8 +2,10 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: tiny-llm-gateway
+  namespace: tiny-llm
   labels:
     app: tiny-llm-gateway
+    app.kubernetes.io/name: tiny-llm
 spec:
   scaleTargetRef:
     apiVersion: apps/v1

@@ -2,8 +2,10 @@ apiVersion: keda.sh/v1alpha1
 kind: ScaledObject
 metadata:
   name: tiny-llm-gateway
+  namespace: tiny-llm
   labels:
     app: tiny-llm-gateway
+    app.kubernetes.io/name: tiny-llm
 spec:
   scaleTargetRef:
     name: tiny-llm-gateway
