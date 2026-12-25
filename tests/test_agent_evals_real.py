@@ -125,7 +125,7 @@ def test_transformers_generator_greedy_and_sampling():
     assert model.calls[1]["max_new_tokens"] == 4
 
 
-def test_transformers_generator_oom_falls_back_to_cpu():
+def test_transformers_generator_oom_falls_back_to_cpu(monkeypatch):
     tokenizer = _FakeTokenizer()
     model = _FakeModel(fail_first=True)
     generator = TransformersGenerator(
@@ -135,6 +135,15 @@ def test_transformers_generator_oom_falls_back_to_cpu():
         model=model,
         tokenizer=tokenizer,
     )
+    original_to = torch.Tensor.to
+
+    def fake_to(self, *args, **kwargs):
+        if args and str(args[0]) == "cuda":
+            return self
+        return original_to(self, *args, **kwargs)
+
+    monkeypatch.setattr(torch.Tensor, "to", fake_to)
+    monkeypatch.setattr(torch.cuda, "empty_cache", lambda: None)
     generator._resolved_device = "cuda"
     result = generator.generate("hello", max_new_tokens=5, temperature=0.0)
     assert result.text == "decoded:7,8"
