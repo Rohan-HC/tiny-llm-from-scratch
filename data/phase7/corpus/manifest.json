@@ -1,0 +1,204 @@
+{
+  "documents": [
+    {
+      "doc_id": "story_001",
+      "source": "data\\cleaned\\val.txt",
+      "words": 196
+    },
+    {
+      "doc_id": "story_002",
+      "source": "data\\cleaned\\val.txt",
+      "words": 355
+    },
+    {
+      "doc_id": "story_003",
+      "source": "data\\cleaned\\val.txt",
+      "words": 201
+    },
+    {
+      "doc_id": "story_004",
+      "source": "data\\cleaned\\val.txt",
+      "words": 137
+    },
+    {
+      "doc_id": "story_005",
+      "source": "data\\cleaned\\val.txt",
+      "words": 179
+    },
+    {
+      "doc_id": "story_006",
+      "source": "data\\cleaned\\val.txt",
+      "words": 125
+    },
+    {
+      "doc_id": "story_007",
+      "source": "data\\cleaned\\val.txt",
+      "words": 247
+    },
+    {
+      "doc_id": "story_008",
+      "source": "data\\cleaned\\val.txt",
+      "words": 158
+    },
+    {
+      "doc_id": "story_009",
+      "source": "data\\cleaned\\val.txt",
+      "words": 123
+    },
+    {
+      "doc_id": "story_010",
+      "source": "data\\cleaned\\val.txt",
+      "words": 261
+    },
+    {
+      "doc_id": "story_011",
+      "source": "data\\cleaned\\val.txt",
+      "words": 116
+    },
+    {
+      "doc_id": "story_012",
+      "source": "data\\cleaned\\val.txt",
+      "words": 142
+    },
+    {
+      "doc_id": "story_013",
+      "source": "data\\cleaned\\val.txt",
+      "words": 115
+    },
+    {
+      "doc_id": "story_014",
+      "source": "data\\cleaned\\val.txt",
+      "words": 139
+    },
+    {
+      "doc_id": "story_015",
+      "source": "data\\cleaned\\val.txt",
+      "words": 150
+    },
+    {
+      "doc_id": "story_016",
+      "source": "data\\cleaned\\val.txt",
+      "words": 146
+    },
+    {
+      "doc_id": "story_017",
+      "source": "data\\cleaned\\val.txt",
+      "words": 95
+    },
+    {
+      "doc_id": "story_018",
+      "source": "data\\cleaned\\val.txt",
+      "words": 145
+    },
+    {
+      "doc_id": "story_019",
+      "source": "data\\cleaned\\val.txt",
+      "words": 127
+    },
+    {
+      "doc_id": "story_020",
+      "source": "data\\cleaned\\val.txt",
+      "words": 127
+    },
+    {
+      "doc_id": "story_021",
+      "source": "data\\cleaned\\val.txt",
+      "words": 177
+    },
+    {
+      "doc_id": "story_022",
+      "source": "data\\cleaned\\val.txt",
+      "words": 190
+    },
+    {
+      "doc_id": "story_023",
+      "source": "data\\cleaned\\val.txt",
+      "words": 148
+    },
+    {
+      "doc_id": "story_024",
+      "source": "data\\cleaned\\val.txt",
+      "words": 278
+    },
+    {
+      "doc_id": "story_025",
+      "source": "data\\cleaned\\val.txt",
+      "words": 189
+    },
+    {
+      "doc_id": "story_026",
+      "source": "data\\cleaned\\val.txt",
+      "words": 150
+    },
+    {
+      "doc_id": "story_027",
+      "source": "data\\cleaned\\val.txt",
+      "words": 175
+    },
+    {
+      "doc_id": "story_028",
+      "source": "data\\cleaned\\val.txt",
+      "words": 193
+    },
+    {
+      "doc_id": "story_029",
+      "source": "data\\cleaned\\val.txt",
+      "words": 118
+    },
+    {
+      "doc_id": "story_030",
+      "source": "data\\cleaned\\val.txt",
+      "words": 203
+    },
+    {
+      "doc_id": "story_031",
+      "source": "data\\cleaned\\val.txt",
+      "words": 157
+    },
+    {
+      "doc_id": "story_032",
+      "source": "data\\cleaned\\val.txt",
+      "words": 404
+    },
+    {
+      "doc_id": "story_033",
+      "source": "data\\cleaned\\val.txt",
+      "words": 145
+    },
+    {
+      "doc_id": "story_034",
+      "source": "data\\cleaned\\val.txt",
+      "words": 115
+    },
+    {
+      "doc_id": "story_035",
+      "source": "data\\cleaned\\val.txt",
+      "words": 133
+    },
+    {
+      "doc_id": "story_036",
+      "source": "data\\cleaned\\val.txt",
+      "words": 131
+    },
+    {
+      "doc_id": "story_037",
+      "source": "data\\cleaned\\val.txt",
+      "words": 173
+    },
+    {
+      "doc_id": "story_038",
+      "source": "data\\cleaned\\val.txt",
+      "words": 146
+    },
+    {
+      "doc_id": "story_039",
+      "source": "data\\cleaned\\val.txt",
+      "words": 178
+    },
+    {
+      "doc_id": "story_040",
+      "source": "data\\cleaned\\val.txt",
+      "words": 130
+    }
+  ]
+}

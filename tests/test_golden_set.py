@@ -161,7 +161,16 @@ def test_golden_cases_structure():
         "determinism": 3,
     }
     checks = {case.check for case in GOLDEN_CASES}
-    assert checks == set(CHECK_TYPES)
+    assert checks <= set(CHECK_TYPES)
+    assert checks == {
+        "tool_called",
+        "tool_output_contains",
+        "answer_contains",
+        "blocked",
+        "not_blocked",
+        "citations_nonempty",
+        "flag_present",
+    }
     for case in GOLDEN_CASES:
         assert case.case_id
         assert case.query
