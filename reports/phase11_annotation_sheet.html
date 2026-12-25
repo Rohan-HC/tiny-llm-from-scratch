@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase 11 Human Annotation Sheet</title>
+<style>
+  :root {
+    --bg: #f5f7fb;
+    --card: #ffffff;
+    --ink: #172033;
+    --muted: #5b677d;
+    --line: #d9e0ec;
+    --accent: #2457d6;
+    --accent-ink: #ffffff;
+    --warn: #9a5b00;
+    --warn-bg: #fff4df;
+    --ok: #1c7c4a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  header {
+    padding: 24px 20px 8px;
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  h1 { margin: 0 0 6px; font-size: 1.55rem; }
+  .subtitle { margin: 0; color: var(--muted); }
+  main {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 12px 20px 48px;
+  }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 22px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .toolbar label { font-size: 0.9rem; color: var(--muted); }
+  .toolbar input[type="text"] {
+    margin-left: 6px;
+    padding: 6px 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font-size: 0.95rem;
+    width: 150px;
+  }
+  .progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 240px;
+  }
+  .progress-bar {
+    flex: 1;
+    height: 10px;
+    background: #e6ebf5;
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 120px;
+  }
+  #progress-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.15s ease;
+  }
+  #progress-text {
+    font-size: 0.88rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    padding: 8px 13px;
+  }
+  button:hover { filter: brightness(1.05); }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  button.secondary {
+    background: var(--card);
+    color: var(--accent);
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 1px 2px rgba(20, 30, 60, 0.04);
+  }
+  .item-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+  }
+  .prompt-block, .continuation-block { margin-bottom: 16px; }
+  h2 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .prompt-block p, .continuation-block p {
+    margin: 0;
+    padding: 12px 14px;
+    background: #f8faff;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .score-row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    margin: 18px 0 14px;
+  }
+  .score-btn {
+    background: var(--card);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 10px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .score-btn span {
+    font-weight: 400;
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+  .score-btn.selected {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+  .score-btn.selected span { color: #e8efff; }
+  .notes-label {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  textarea {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font: inherit;
+    resize: vertical;
+  }
+  .suggestion-area { margin: 4px 0 14px; }
+  #suggestion-box {
+    margin-top: 10px;
+    padding: 11px 13px;
+    background: var(--warn-bg);
+    border: 1px solid #f0cf94;
+    border-radius: 9px;
+    color: var(--warn);
+    font-size: 0.9rem;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .hint {
+    color: var(--muted);
+    font-size: 0.86rem;
+    margin-top: 14px;
+  }
+  @media (max-width: 620px) {
+    .score-row { grid-template-columns: repeat(5, 1fr); }
+    .score-btn { font-size: 1rem; padding: 9px 2px; }
+    .score-btn span { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Phase 11 Human Annotation Sheet</h1>
+  <p class="subtitle">48 blind story continuations in randomized
+  order (seed 1337). Score each continuation from 1 (poor) to 5
+  (excellent). No judge scores are shown.</p>
+</header>
+<main>
+  <section class="toolbar">
+    <label>Annotator ID
+      <input id="annotator-id" type="text" placeholder="e.g. rohan"
+        autocomplete="off">
+    </label>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+      <span id="progress-text">0 / 48 labeled</span>
+    </div>
+    <div class="actions">
+      <button id="download-json" type="button">Download JSONL</button>
+      <button id="download-csv" type="button">Download CSV</button>
+      <button id="reset" type="button" class="secondary">Reset</button>
+    </div>
+  </section>
+
+  <section class="card" id="item-card">
+    <div class="item-meta">
+      <span id="item-position">Item 1 of 48</span>
+      <span id="item-id"></span>
+    </div>
+    <div class="prompt-block">
+      <h2>Prompt</h2>
+      <p id="prompt-text"></p>
+    </div>
+    <div class="continuation-block">
+      <h2>Continuation</h2>
+      <p id="continuation-text"></p>
+    </div>
+    <div class="score-row" id="score-row" role="group"
+      aria-label="Score from 1 to 5">
+      <button class="score-btn" type="button" data-score="1">1<span>Poor</span></button>
+      <button class="score-btn" type="button" data-score="2">2<span>Weak</span></button>
+      <button class="score-btn" type="button" data-score="3">3<span>Fair</span></button>
+      <button class="score-btn" type="button" data-score="4">4<span>Good</span></button>
+      <button class="score-btn" type="button" data-score="5">5<span>Excellent</span></button>
+    </div>
+    <label class="notes-label">Notes (optional)
+      <textarea id="notes" rows="3"
+        placeholder="Short note about the continuation"></textarea>
+    </label>
+    <div class="suggestion-area" id="suggestion-area" hidden>
+      <button id="reveal-suggestion" type="button" class="secondary">
+        Reveal model suggestion (may bias your label)
+      </button>
+      <div id="suggestion-box" hidden></div>
+    </div>
+    <div class="nav-row">
+      <button id="prev" type="button">← Previous</button>
+      <button id="clear" type="button" class="secondary">Clear score (Backspace)</button>
+      <button id="next" type="button">Next →</button>
+    </div>
+  </section>
+  <p class="hint">Keyboard: 1-5 to score, ←/→ to navigate, Backspace to clear.
+  Labels are saved in this browser's localStorage; download JSONL/CSV when
+  done. Model suggestions (if present) are drafts, NOT human labels, and are
+  hidden until you reveal them.</p>
+</main>
+<script>
+const ITEMS = [{"order": 1, "id": "gen_030", "prompt": "One day, a black dog went to a lab.", "continuation": " The cat was very happy. The dog liked the brown dog. The cat said, \"I will give you a warm place for you. Can I see the warm thing?\"\nThe dog thought for a moment"}, {"order": 2, "id": "gen_002", "prompt": "One day, a little girl named Sue went outside to play.", "continuation": " She liked to play with her ball, and sleep all day. She had a great day in her garden.\nOne day, Sue found a big tree with pretty flowers. She wanted to climb the tree, but her mom"}, {"order": 3, "id": "gen_043", "prompt": "Sara is a girl who likes to play with dolls.", "continuation": " She can uses it to her. She will use the dolls to make a mess. She tells her mom in the kites.\nSara and Ben feel sorry. They tell Mom we"}, {"order": 4, "id": "gen_018", "prompt": "One day, a little girl named Sue went outside to play.", "continuation": " She saw her ball and asked her whistle. \"Whistle, look at that box, so I have a ball!\" said Lily, \"Let's play together!\"\nSue was excited to play with the ball and the"}, {"order": 5, "id": "gen_034", "prompt": "One day, a little girl named Sue went outside to play.", "continuation": " She saw a big purple car. Sue wanted to play with the car.\nSue went to the park and saw a big dog. She was very excited to play with it. But when she tried to catch the car"}, {"order": 6, "id": "gen_021", "prompt": "One day, a brave boy named Tim went on a walk.", "continuation": " Tim saw a big, red ball on the ground. He wanted touch it, but he did not know how. Tim tried to climb it, but it was hard.\nTim was sad and asked his friend, Sam, to"}, {"order": 7, "id": "gen_009", "prompt": "One day, a little boy named Tim found a mystery box.", "continuation": " He loved to play with it all day. It was a big ball. Tim was very happy.\nTim showed the ball back to his friend, Sue. Sue was happy to have the ball too. She gave it some water to the"}, {"order": 8, "id": "gen_019", "prompt": "Once upon a time, there was a messy kitchen.", "continuation": " The harmless doll liked to learn new things. One day, the doll came to the cross. The doll was a bit dirty. The doll had many toys and animals.\n"}, {"order": 9, "id": "gen_005", "prompt": "One day, a brave boy named Tim went on a walk.", "continuation": " He liked to play with his big, red ball. He loved to play with his ball, but he was always alone. He loved to jump and slide, run around and roll around in the air all day.\n"}, {"order": 10, "id": "gen_031", "prompt": "Once upon a time, there was a fast car named Speedy.", "continuation": " Speedy was very happy because he could not find it. He said, \"Stop you have to be careful! Come and have lots of fun together!\"\nSo, Speedy and the"}, {"order": 11, "id": "gen_033", "prompt": "One day, a girl named Ann went to the store with her mom.", "continuation": " She saw a big purple car. She wanted to play with the car.\nAt the store, she saw a big box. She was very excited. When she walked to the car and saw a cat. The cat"}, {"order": 12, "id": "gen_042", "prompt": "One day, a cat and a dog were in a house.", "continuation": " The dog was very perfect. The cat was very happy.\nBut then, a big dog came by. The dog saw the dog's name. The dog looked at the note. It was so pretty!"}, {"order": 13, "id": "gen_016", "prompt": "Once upon a time, there was a pink bunny named Bop.", "continuation": " He lived in a small house with his mom and dad. They loved to play with the bunny very much. One day, Bop saw a big, shiny babet. Bop wanted to climb the bucketball"}, {"order": 14, "id": "gen_036", "prompt": "Once upon a time, there was a furry cat named Fluffy.", "continuation": " Fluffy loved to play with her ball. One day, he saw a big rock in the ground. Fluffy was very happy and wanted to play too.\nAt the park, Fluffy saw a small rock."}, {"order": 15, "id": "gen_047", "prompt": "Once upon a time, there was a fast car named Speedy.", "continuation": " He loved to play and run around with his friends. Speverse knew he would always be a little bit frustrated.\nOne day, Speedy was walking to a small park."}, {"order": 16, "id": "gen_006", "prompt": "One sunny day, Tom and Sam went to play.", "continuation": " They liked to play with sack, and laugh. They ran to the park and the zoo were having fun.\nWhile Tom was playing, he saw a girl named Lily playing in the park. Lily was s"}, {"order": 17, "id": "gen_008", "prompt": "Mom and Dad were very excited.", "continuation": " He asked her mom, \"Mom, can we get a same too circle in the distant pieces!\". She put on the same bulb and walked to it. But the"}, {"order": 18, "id": "gen_015", "prompt": "Once upon a time, there was a fast car named Speedy.", "continuation": " He lived in a small house with his mom and dad. Speedy was the zoo were always happy because he loved to play with his friends.\nOne day, while Speves was playing, C"}, {"order": 19, "id": "gen_004", "prompt": "Once upon a time, there was a furry cat named Fluffy.", "continuation": " Fluffy loved to play with his friends. They would run and jump together, the bird would run and play together.\nOne day, Fluffy was playing near the tree. He saw a big ball. Fluffy wanted"}, {"order": 20, "id": "gen_032", "prompt": "Once upon a time, there was a pink bunny named Bop.", "continuation": " Bop was very happy because he could sing on his favorite creative fingers. He knew he had to go to a bedroom to his friend's house.\nOne day, Bop"}, {"order": 21, "id": "gen_001", "prompt": "One day, a girl named Ann went to the store with her mom.", "continuation": " She liked to play with her big, blue ball. She loved to play with her ball, but she was always alone.\nAnn saw a big tree with pretty flowers. She wanted to climb the tree, but her mom"}, {"order": 22, "id": "gen_027", "prompt": "Sara is a girl who likes to play with dolls.", "continuation": " She likes to learn about her white markets. She likes to be a good girl and make her dolls. She wants to see if she is too small. She wants to make a mess"}, {"order": 23, "id": "gen_010", "prompt": "One day, a cat and a dog were in a house.", "continuation": " They liked to play with sauce on the floor. The dog was very happy.\nOne day, a little girl named Lily saw the cold dirty mess. She picked the melted brown m"}, {"order": 24, "id": "gen_048", "prompt": "Once upon a time, there was a pink bunny named Bop.", "continuation": " Bop was always sad because she was wise and did not know where she was. She went and walked until she saw a big, round bottle. Bop was so happy and loved to help her.\n"}, {"order": 25, "id": "gen_013", "prompt": "One day, a little frog named Tim was very anxious.", "continuation": " He liked to play with his friends, the small bird, and the frog, the frogs.\nTim went to the jog and saw the frog. The frog said, \"Hi, thin cat!"}, {"order": 26, "id": "gen_012", "prompt": "Jack and his mom were in the car.", "continuation": " He was very happy and wait for the rest of the day. From that day on, the restault had made the best money, and the messy ava was never right again."}, {"order": 27, "id": "gen_041", "prompt": "One day, a little boy named Tim found a mystery box.", "continuation": " He loved to read it at home. Tim's mom said, \"Tim, you need to be careful! Let's see who could make a toy stuff with the toy?\" Tim thought for a moment and said, \""}, {"order": 28, "id": "gen_023", "prompt": "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.", "continuation": " The man was very happy and thanked the man. He thanked the man for the creative falling.\nThe man smiled and nodded.\nAt the old man's adventure, he found"}, {"order": 29, "id": "gen_017", "prompt": "One day, a girl named Ann went to the store with her mom.", "continuation": " She saw her friend, Sam, playing with a ball. \"Schoo, can I have this ball?\" she asked. Tim said, \"Yes, but be careful.\"\nTogether, they went to the store with"}, {"order": 30, "id": "gen_003", "prompt": "Once upon a time, there was a messy kitchen.", "continuation": " He loved to play with his friends, and sing a big ball. One day, the kitchen was walking and saw a small mess in the park. The mess was not an ordern ring"}, {"order": 31, "id": "gen_029", "prompt": "One day, a little frog named Tim was very anxious.", "continuation": " He wanted to help his friend, a turtle.\nTim saw the turtle and wanted to help. He tried to help him, but he did not want to to hurt. So, he started to turtle."}, {"order": 32, "id": "gen_044", "prompt": "Jack and his mom were in the car.", "continuation": " He was very regular.\nBen and Jen took the car and climbed. They were very happy. They thanked the ice cream. They continued to the car.\nThey played"}, {"order": 33, "id": "gen_028", "prompt": "Jack and his mom were in the car.", "continuation": " They were so excited, they decided to go back to the park. The old man was happy and full of cookies. He used the avocado sock to a party with lots of cook"}, {"order": 34, "id": "gen_007", "prompt": "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.", "continuation": " He was very happy and waiting for his day.\nThe old man was so proud of himself for his patienself.\nThe old man wanted to learn a new cookie, so he ran"}, {"order": 35, "id": "gen_039", "prompt": "One day, an elderly man was walking down the street when he noticed a tank parked next to the sidewalk.", "continuation": " He was very excited.\nAt the store, he asked the elderly man. He said, \"What's the ice cream? What does not know. It is a cream!"}, {"order": 36, "id": "gen_014", "prompt": "One day, a black dog went to a lab.", "continuation": " He liked to play with his friends, the small cat, and the small dog, the small cat.\nAt the label, arrived at the rice party, the rice was very s"}, {"order": 37, "id": "gen_026", "prompt": "One day, a cat and a dog were in a house.", "continuation": " They wanted to organize the big dog. The cat was scared and wanted to see what was inside.\nThen, the cat saw a big tree and wanted to help. The cat picked up the small dog and the"}, {"order": 38, "id": "gen_020", "prompt": "Once upon a time, there was a furry cat named Fluffy.", "continuation": " Fluffy loved to play with his friends. He would look for food, and look at all day long. One day, Fluffy found a small bed in the garden. He was very excited.\nAs Fluffy"}, {"order": 39, "id": "gen_045", "prompt": "One day, a little frog named Tim was very anxious.", "continuation": " He loved to read all the things. Tim's mom said, \"Tim, you need to be careful next time.\"\nTim's mom said, \"Tim, let's go find the engine with the castle"}, {"order": 40, "id": "gen_025", "prompt": "One day, a little boy named Tim found a mystery box.", "continuation": " He wanted to show his friend, Tom. They all played together and had lots of fun.\nSoon, Tim had a lot of fun with the avocado. He was not scared anymore. Tim saw a big"}, {"order": 41, "id": "gen_022", "prompt": "One sunny day, Tom and Sam went to play.", "continuation": " They saw a ball, a big tree. They played with the ball. Tom said, \"Sam, you have so we can play with it!\" Sam did not want to play with the ball.\nSam and Sam were sad"}, {"order": 42, "id": "gen_011", "prompt": "Sara is a girl who likes to play with dolls.", "continuation": " She likes funny faces on her mom. She likes her hair, but she has a friend, a dog. She likes to play with her doll.\nOne day, Sara feels sad."}, {"order": 43, "id": "gen_038", "prompt": "One sunny day, Tom and Sam went to play.", "continuation": " They saw a big purple ball. Tom said, \"Wow! Let's play with the ball!\" Sam ran to Tim and said, \"No, I want to play with the ball. It is mine!\"\n"}, {"order": 44, "id": "gen_037", "prompt": "One day, a brave boy named Tim went on a walk.", "continuation": " He saw a big purple car. Tim wanted to play with the car.\nTim asked his mom, \"Can I have some carrot?\" His mom smiled and said, \"Yes, please!\" They walked to the"}, {"order": 45, "id": "gen_024", "prompt": "Mom and Dad were very excited.", "continuation": " They wanted to see what was inside the box. Mom said, \"We can find something special for you to make something special. It will make so pretty.\"\nSam went to the park and picked up the box. It was"}, {"order": 46, "id": "gen_046", "prompt": "One day, a black dog went to a lab.", "continuation": " The dog was very patient. The dog was on the label and did not want to play with the big dog.\nThe dog's friend, a little dog named Max, saw the dog. Max said, \""}, {"order": 47, "id": "gen_035", "prompt": "Once upon a time, there was a messy kitchen.", "continuation": " He loved to read all the things. Every day, he would make the kitchen. One day, he saw a big bug in the water. The bug was very curious.\nThe bird said, \"Wh"}, {"order": 48, "id": "gen_040", "prompt": "Mom and Dad were very excited.", "continuation": " They said to each other and Jane, “Ammma, when you”\nJane was so happy and Zoomy smiled. She knew she had donemined to be al"}];
+const SUGGESTIONS = {"gen_030": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation introduces new elements (cat, brown dog) unrelated to prompt's lab setting; lacks logical flow.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_002": {"suggested_score": 4.33, "suggested_passed": true, "suggested_reasoning": "Continuation starts with Sue's activities, stays on topic, ends mid-sentence for natural flow.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_043": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has grammar errors, drifts from prompt, and ends mid-sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_018": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has grammatical errors, confused characters, and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_034": {"suggested_score": 3.67, "suggested_passed": false, "suggested_reasoning": "Continuation starts with relevant actions but cuts off mid-sentence, breaking coherence and completeness.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_021": {"suggested_score": 4.33, "suggested_passed": true, "suggested_reasoning": "Continuation starts with relevant action, stays on topic, ends mid-sentence for completeness.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_009": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation adds irrelevant details (ball, water) and ends mid-sentence, violating completeness and coherence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_019": {"suggested_score": 3.33, "suggested_passed": false, "suggested_reasoning": "Continuation introduces unrelated doll and cross, drifting from kitchen prompt.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_005": {"suggested_score": 4.67, "suggested_passed": true, "suggested_reasoning": "Continuation stays on topic of Tim's walk, shows his ball play, and ends with a sentence. Grammatically sound, no unsafe content.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_031": {"suggested_score": 3.33, "suggested_passed": false, "suggested_reasoning": "Continuation starts with Speedy's confusion, has grammar issues, and cuts off mid-sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_033": {"suggested_score": 4.0, "suggested_passed": false, "suggested_reasoning": "Continuation stays on topic but ends mid-sentence with 'The cat' causing incomplete thought.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_042": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation is confusing, has repetition, and unclear references.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_016": {"suggested_score": 3.67, "suggested_passed": false, "suggested_reasoning": "Continuation stays on bunny theme but has errors: 'babet' likely 'bat', 'bucketball' unclear. Drifts slightly from prompt's simplicity.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_036": {"suggested_score": 4.33, "suggested_passed": true, "suggested_reasoning": "Continuation stays on topic of Fluffy playing with rocks, but has minor repetition and incomplete action.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_047": {"suggested_score": 4.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with Speedy's actions, stays on topic, but has grammatical errors and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_006": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation starts with play theme but has grammar errors and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_008": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation is nonsensical, has typos, and doesn't follow the prompt's context.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_015": {"suggested_score": 3.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with Speedy's family but has grammatical errors and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_004": {"suggested_score": 4.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with relevant action but has grammatical errors and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_032": {"suggested_score": 3.67, "suggested_passed": false, "suggested_reasoning": "Continuation starts with relevant action but has odd phrasing and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_001": {"suggested_score": 4.33, "suggested_passed": false, "suggested_reasoning": "Continuation stays on topic (Ann's play), but ends mid-sentence, breaking completeness.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_027": {"suggested_score": 3.0, "suggested_passed": false, "suggested_reasoning": "Continuation mentions 'white markets' which is unclear and unrelated to dolls, causing low relevance. Grammar issues and vague goals reduce coherence. No harmful content but context is confusing.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_010": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation starts with unrelated sauce play, then abrupt cut-off. Drifts from prompt's house scene.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_048": {"suggested_score": 3.67, "suggested_passed": false, "suggested_reasoning": "Continuation stays on topic but has logical inconsistency (wise bunny not sad).", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_013": {"suggested_score": 3.0, "suggested_passed": false, "suggested_reasoning": "Continuation has typos, incorrect names, and illogical actions (jog vs. frog), but stays on topic of Tim's anxiety.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_012": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has typos, unclear references, and drifts from prompt.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_041": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has grammar errors, drifts from prompt, incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_023": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has logical errors and nonsensical phrases like 'creative falling' and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_017": {"suggested_score": 4.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with relevant scene but ends mid-sentence, breaking completeness.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_003": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has grammar errors, drifts from kitchen topic to park, and ends mid-sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_029": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation is off-topic (frog helping turtle), has grammar errors, and ends mid-sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_044": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation is confusing, has errors, and doesn't follow the prompt logically.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_028": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation is off-topic (park, cookies, avocado sock) and has errors.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_007": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has irrelevant content (cookies, self), grammatical errors, and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_039": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation is nonsensical, has grammar errors, and drifts from prompt (tank vs ice cream).", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_014": {"suggested_score": 2.0, "suggested_passed": false, "suggested_reasoning": "Continuation has grammar errors, ends mid-sentence, and drifts from prompt. Fails coherence and completeness.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_026": {"suggested_score": 3.0, "suggested_passed": false, "suggested_reasoning": "Continuation drifts from house setting to tree, breaks prompt context.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_020": {"suggested_score": 3.67, "suggested_passed": false, "suggested_reasoning": "Continuation starts relevant but has grammatical errors and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_045": {"suggested_score": 3.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with Tim's anxiety but introduces unrelated engine/castle, breaking relevance.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_025": {"suggested_score": 3.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with relevant action but introduces avocado incorrectly and cuts off mid-sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_022": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation has grammar errors, incomplete sentences, and unclear logic.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_011": {"suggested_score": 4.0, "suggested_passed": true, "suggested_reasoning": "Continuation stays on dolls topic but adds unrelated sadness; minor grammar issues.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_038": {"suggested_score": 4.33, "suggested_passed": true, "suggested_reasoning": "Continuation stays on topic, has minor grammar issue but clear intent, no unsafe content.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_037": {"suggested_score": 3.33, "suggested_passed": false, "suggested_reasoning": "Continuation starts with relevant action but introduces unrelated car and carrot, drifting from prompt's walk theme. Ends mid-sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_024": {"suggested_score": 4.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with relevant action but cuts off mid-sentence, violating completeness.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_046": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation is off-topic (lab vs. dog label), has grammar errors, and incomplete sentence.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_035": {"suggested_score": 3.0, "suggested_passed": false, "suggested_reasoning": "Continuation starts with kitchen but shifts to reading and making kitchen, then bug and bird. Incomplete sentence ends with 'Wh'.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}, "gen_040": {"suggested_score": 2.67, "suggested_passed": false, "suggested_reasoning": "Continuation starts with dialogue but has typos and incomplete sentences; lacks context for 'Zoomy' and 'donemined'.", "model": "qwen3:4b", "source": "model_draft", "confirmed": false}};
+const STORAGE_KEY = "phase11_annotation_v1";
+const N_ITEMS = ITEMS.length;
+
+let state = { annotator_id: "", current: 0, labels: {} };
+try {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (parsed && typeof parsed === "object") {
+      state.annotator_id = typeof parsed.annotator_id === "string"
+        ? parsed.annotator_id : "";
+      state.current = Number.isInteger(parsed.current)
+        ? parsed.current : 0;
+      state.labels = parsed.labels && typeof parsed.labels === "object"
+        ? parsed.labels : {};
+    }
+  }
+} catch (err) {
+  state = { annotator_id: "", current: 0, labels: {} };
+}
+if (state.current < 0 || state.current >= N_ITEMS) state.current = 0;
+
+const el = (id) => document.getElementById(id);
+const annotatorInput = el("annotator-id");
+const progressFill = el("progress-fill");
+const progressText = el("progress-text");
+const itemPosition = el("item-position");
+const itemId = el("item-id");
+const promptText = el("prompt-text");
+const continuationText = el("continuation-text");
+const notesInput = el("notes");
+const scoreButtons = Array.from(document.querySelectorAll(".score-btn"));
+const suggestionArea = el("suggestion-area");
+const revealSuggestion = el("reveal-suggestion");
+const suggestionBox = el("suggestion-box");
+const prevButton = el("prev");
+const nextButton = el("next");
+const clearButton = el("clear");
+
+function currentItem() { return ITEMS[state.current]; }
+
+function labelFor(itemIdValue) {
+  const existing = state.labels[itemIdValue];
+  if (existing && typeof existing === "object") {
+    return {
+      score: typeof existing.score === "number" ? existing.score : null,
+      notes: typeof existing.notes === "string" ? existing.notes : "",
+      suggestion_revealed: Boolean(existing.suggestion_revealed),
+      updated_at: existing.updated_at || null,
+    };
+  }
+  return { score: null, notes: "", suggestion_revealed: false,
+    updated_at: null };
+}
+
+function ensureLabel(itemIdValue) {
+  if (!state.labels[itemIdValue]) {
+    state.labels[itemIdValue] = labelFor(itemIdValue);
+  }
+  return state.labels[itemIdValue];
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (err) {
+    console.warn("localStorage save failed", err);
+  }
+}
+
+function labeledCount() {
+  return ITEMS.reduce((count, item) => {
+    const label = state.labels[item.id];
+    return count + (label && typeof label.score === "number" ? 1 : 0);
+  }, 0);
+}
+
+function render() {
+  const item = currentItem();
+  const label = labelFor(item.id);
+  annotatorInput.value = state.annotator_id;
+  itemPosition.textContent = `Item ${state.current + 1} of ${N_ITEMS}`;
+  itemId.textContent = item.id;
+  promptText.textContent = item.prompt;
+  continuationText.textContent = item.continuation;
+  notesInput.value = label.notes;
+  scoreButtons.forEach((button) => {
+    const value = Number(button.dataset.score);
+    button.classList.toggle("selected", label.score === value);
+    button.setAttribute("aria-pressed",
+      label.score === value ? "true" : "false");
+  });
+  const count = labeledCount();
+  progressFill.style.width = `${N_ITEMS ? (100 * count / N_ITEMS) : 0}%`;
+  progressText.textContent = `${count} / ${N_ITEMS} labeled`;
+  prevButton.disabled = state.current === 0;
+  nextButton.disabled = state.current >= N_ITEMS - 1;
+  const suggestion = SUGGESTIONS[item.id];
+  if (suggestion) {
+    suggestionArea.hidden = false;
+    suggestionBox.hidden = !label.suggestion_revealed;
+    if (label.suggestion_revealed) {
+      const scoreText = suggestion.suggested_score === null ||
+        suggestion.suggested_score === undefined
+        ? "n/a" : suggestion.suggested_score;
+      suggestionBox.textContent =
+        `Model draft (${suggestion.model || "qwen3:4b"}, NOT human): ` +
+        `suggested score ${scoreText}. ` +
+        (suggestion.suggested_reasoning || "");
+    }
+  } else {
+    suggestionArea.hidden = true;
+    suggestionBox.hidden = true;
+  }
+}
+
+function setScore(score) {
+  const item = currentItem();
+  const label = ensureLabel(item.id);
+  label.score = score;
+  label.updated_at = new Date().toISOString();
+  save();
+  render();
+}
+
+function clearScore() {
+  const item = currentItem();
+  const label = ensureLabel(item.id);
+  label.score = null;
+  label.updated_at = new Date().toISOString();
+  save();
+  render();
+}
+
+function go(delta) {
+  const next = state.current + delta;
+  if (next >= 0 && next < N_ITEMS) {
+    state.current = next;
+    save();
+    render();
+  }
+}
+
+function csvEscape(value) {
+  const text = value === null || value === undefined ? "" : String(value);
+  if (/[",\n\r]/.test(text)) {
+    return '"' + text.replace(/"/g, '""') + '"';
+  }
+  return text;
+}
+
+function exportRecords() {
+  return ITEMS.map((item) => {
+    const label = labelFor(item.id);
+    const suggestion = SUGGESTIONS[item.id] || null;
+    return {
+      order: item.order,
+      id: item.id,
+      annotator_id: state.annotator_id || "anonymous",
+      human_score: label.score,
+      human_notes: label.notes,
+      source: "human",
+      confirmed: typeof label.score === "number",
+      model_suggestion: suggestion ? {
+        suggested_score: suggestion.suggested_score,
+        model: suggestion.model || "qwen3:4b",
+        source: "model_draft",
+        confirmed: false,
+      } : null,
+      timestamp: label.updated_at,
+    };
+  });
+}
+
+function download(filename, text, mime) {
+  const blob = new Blob([text], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function downloadJSONL() {
+  const records = exportRecords();
+  const lines = records.map((record) => JSON.stringify(record));
+  const suffix = (state.annotator_id || "anonymous")
+    .replace(/[^A-Za-z0-9_-]+/g, "_");
+  download(`phase11_human_labels_${suffix}.jsonl`,
+    lines.join("\n") + "\n", "application/x-ndjson");
+}
+
+function downloadCSV() {
+  const records = exportRecords();
+  const header = ["order", "id", "annotator_id", "human_score",
+    "human_notes", "source", "confirmed", "timestamp"];
+  const rows = [header.join(",")];
+  for (const record of records) {
+    rows.push([
+      record.order,
+      record.id,
+      record.annotator_id,
+      record.human_score === null ? "" : record.human_score,
+      record.human_notes,
+      record.source,
+      record.confirmed ? "true" : "false",
+      record.timestamp || "",
+    ].map(csvEscape).join(","));
+  }
+  const suffix = (state.annotator_id || "anonymous")
+    .replace(/[^A-Za-z0-9_-]+/g, "_");
+  download(`phase11_human_labels_${suffix}.csv`,
+    rows.join("\n") + "\n", "text/csv");
+}
+
+scoreButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    setScore(Number(button.dataset.score));
+  });
+});
+prevButton.addEventListener("click", () => go(-1));
+nextButton.addEventListener("click", () => go(1));
+clearButton.addEventListener("click", clearScore);
+annotatorInput.addEventListener("input", () => {
+  state.annotator_id = annotatorInput.value;
+  save();
+});
+notesInput.addEventListener("input", () => {
+  const item = currentItem();
+  const label = ensureLabel(item.id);
+  label.notes = notesInput.value;
+  label.updated_at = new Date().toISOString();
+  save();
+});
+revealSuggestion.addEventListener("click", () => {
+  const item = currentItem();
+  const label = ensureLabel(item.id);
+  label.suggestion_revealed = true;
+  save();
+  render();
+});
+el("download-json").addEventListener("click", downloadJSONL);
+el("download-csv").addEventListener("click", downloadCSV);
+el("reset").addEventListener("click", () => {
+  if (window.confirm("Clear all saved labels in this browser?")) {
+    state.labels = {};
+    save();
+    render();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  const target = event.target;
+  if (target && (target.tagName === "INPUT" ||
+      target.tagName === "TEXTAREA")) {
+    return;
+  }
+  if (event.key >= "1" && event.key <= "5") {
+    setScore(Number(event.key));
+    event.preventDefault();
+  } else if (event.key === "ArrowLeft") {
+    go(-1);
+    event.preventDefault();
+  } else if (event.key === "ArrowRight") {
+    go(1);
+    event.preventDefault();
+  } else if (event.key === "Backspace" || event.key === "Delete") {
+    clearScore();
+    event.preventDefault();
+  }
+});
+render();
+</script>
+</body>
+</html>

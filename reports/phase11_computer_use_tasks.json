@@ -1,0 +1,151 @@
+{
+  "phase": 11,
+  "suite": "computer_use",
+  "seed": 1337,
+  "viewport": [
+    800,
+    600
+  ],
+  "app": {
+    "server": "python http.server (ThreadingHTTPServer on 127.0.0.1)",
+    "routes": [
+      "/",
+      "/billing",
+      "/buttons",
+      "/form",
+      "/help",
+      "/list",
+      "/profile",
+      "/scroll",
+      "/search",
+      "/settings",
+      "/toggle"
+    ]
+  },
+  "tasks": [
+    {
+      "id": "click_button",
+      "category": "click",
+      "goal": "Click the button labeled 'Export Report'.",
+      "start_path": "/buttons",
+      "max_steps": 8,
+      "verify_js": "window.__state.clicked === 'Export Report'",
+      "target_texts": [
+        "Export Report"
+      ],
+      "target_below_fold": false,
+      "probe_paths": [
+        "/buttons"
+      ]
+    },
+    {
+      "id": "fill_form",
+      "category": "form",
+      "goal": "Enter ada@example.com in the Email address field and click the Subscribe button.",
+      "start_path": "/form",
+      "max_steps": 8,
+      "verify_js": "document.getElementById('email').value.trim() === 'ada@example.com' && window.__state.submitted === true",
+      "target_texts": [
+        "Email address",
+        "Subscribe"
+      ],
+      "target_below_fold": false,
+      "probe_paths": [
+        "/form"
+      ]
+    },
+    {
+      "id": "select_item",
+      "category": "list",
+      "goal": "Select 'Banana' from the fruit list.",
+      "start_path": "/list",
+      "max_steps": 8,
+      "verify_js": "window.__state.selected === 'Banana'",
+      "target_texts": [
+        "Banana"
+      ],
+      "target_below_fold": false,
+      "probe_paths": [
+        "/list"
+      ]
+    },
+    {
+      "id": "navigate",
+      "category": "navigation",
+      "goal": "Go to the Settings page.",
+      "start_path": "/",
+      "max_steps": 8,
+      "verify_js": "location.pathname === '/settings'",
+      "target_texts": [
+        "Settings"
+      ],
+      "target_below_fold": false,
+      "probe_paths": [
+        "/"
+      ]
+    },
+    {
+      "id": "toggle_checkbox",
+      "category": "checkbox",
+      "goal": "Turn on the Dark mode checkbox.",
+      "start_path": "/toggle",
+      "max_steps": 8,
+      "verify_js": "document.getElementById('dark-mode').checked === true",
+      "target_texts": [
+        "Dark mode"
+      ],
+      "target_below_fold": false,
+      "probe_paths": [
+        "/toggle"
+      ]
+    },
+    {
+      "id": "scroll_click",
+      "category": "scroll",
+      "goal": "Scroll down and click the 'Confirm Order' button.",
+      "start_path": "/scroll",
+      "max_steps": 8,
+      "verify_js": "window.__state.clicked === 'Confirm Order'",
+      "target_texts": [
+        "Confirm Order"
+      ],
+      "target_below_fold": true,
+      "probe_paths": [
+        "/scroll"
+      ]
+    },
+    {
+      "id": "search_type",
+      "category": "type",
+      "goal": "Type 'quantum' into the Search products field and click the Search button.",
+      "start_path": "/search",
+      "max_steps": 8,
+      "verify_js": "document.getElementById('search').value.trim() === 'quantum' && window.__state.searched === true",
+      "target_texts": [
+        "Search products",
+        "Search"
+      ],
+      "target_below_fold": false,
+      "probe_paths": [
+        "/search"
+      ]
+    },
+    {
+      "id": "nav_then_click",
+      "category": "navigation_click",
+      "goal": "Go to the Billing page, then click the 'Download Invoice' button.",
+      "start_path": "/",
+      "max_steps": 8,
+      "verify_js": "location.pathname === '/billing' && window.__state.clicked === 'Download Invoice'",
+      "target_texts": [
+        "Billing",
+        "Download Invoice"
+      ],
+      "target_below_fold": false,
+      "probe_paths": [
+        "/",
+        "/billing"
+      ]
+    }
+  ]
+}

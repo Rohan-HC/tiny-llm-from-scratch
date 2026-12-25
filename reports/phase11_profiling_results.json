@@ -1,0 +1,988 @@
+{
+  "verdict": "prefill seq 64: 59.090 ms eager, 1083.1 tok/s, 0.002 TFLOPS fp32 (0.0% of 9 TFLOPS peak); 1.859 ms CUDA-graph GPU time (0.068 TFLOPS); cached generate 8 tokens: 112.458 ms, 71.1 tok/s (1.801 ms CUDA kernel time, 4441.3 tok/s GPU-only); top CUDA kernel _ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_ (0.244 ms, 13.5%); attention kernel B=1 H=8 T=512 D=64: Triton 0.548 ms (0.49 TFLOPS fp16, 0.7% of 72 TFLOPS peak) vs SDPA mem_efficient 8.926 ms (16.29x); nsys unavailable; ncu unavailable; nvidia-smi GPU utilization 13%",
+  "blocked": false,
+  "blocker": null,
+  "summary": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "torch_version": "2.14.1+cu130",
+    "checkpoint_used": "checkpoints\\phase2\\clean\\best.pt",
+    "model": {
+      "config": {
+        "vocab_size": 1024,
+        "block_size": 128,
+        "n_layer": 4,
+        "n_head": 4,
+        "n_embd": 128,
+        "dropout": 0.0,
+        "tie_weights": true,
+        "pos_encoding": "learned",
+        "rope_theta": 10000.0,
+        "sliding_window": null
+      },
+      "params": 940800
+    },
+    "tools": {
+      "nsys": {
+        "available": false,
+        "path": null,
+        "error": "nsys executable not found on PATH or in standard NVIDIA install directories; NVIDIA Nsight Systems is not installed"
+      },
+      "ncu": {
+        "available": false,
+        "path": null,
+        "error": "ncu executable not found on PATH or in standard NVIDIA install directories; NVIDIA Nsight Compute is not installed"
+      },
+      "nvidia_smi": {
+        "available": true,
+        "path": "C:\\Windows\\system32\\nvidia-smi.EXE",
+        "error": null
+      },
+      "torch_profiler": {
+        "available": true,
+        "torch_version": "2.14.1+cu130",
+        "activities": [
+          "cpu",
+          "cuda",
+          "memory"
+        ],
+        "error": null
+      }
+    },
+    "flashinfer": {
+      "available": false,
+      "version": null,
+      "error": "ModuleNotFoundError: No module named 'flashinfer'"
+    },
+    "prefill": {
+      "available": true,
+      "seq_len": 64,
+      "latency_ms": 59.09033203125,
+      "tokens_per_s": 1083.0875001032914,
+      "flops": 126418944,
+      "achieved_tflops": 0.002139418406604031,
+      "peak_tflops_estimate": 9.0,
+      "peak_utilization_pct": 0.023771315628933677,
+      "gpu_ms": 1.8592767715454102,
+      "gpu_tokens_per_s": 34421.98653770299,
+      "gpu_achieved_tflops": 0.06799361231997858,
+      "gpu_peak_utilization_pct": 0.7554845813330953,
+      "cuda_kernel_time_ms": 6.698931000000488,
+      "gpu_only_tokens_per_s": 9553.76313026591,
+      "gpu_only_achieved_tflops": 0.018871510096161732,
+      "gpu_only_peak_utilization_pct": 0.20968344551290813
+    },
+    "generate": {
+      "available": true,
+      "prompt_len": 32,
+      "new_tokens": 8,
+      "decode_steps": 7,
+      "latency_ms": 112.457568359375,
+      "ms_per_token": 14.057196044921875,
+      "tokens_per_s": 71.13794221865798,
+      "flops": 74523648,
+      "flops_breakdown": {
+        "prefill_flops": 61112320,
+        "decode_flops": 13411328,
+        "decode_steps": 7,
+        "total_flops": 74523648
+      },
+      "achieved_tflops": 0.0006626823706684508,
+      "peak_tflops_estimate": 9.0,
+      "peak_utilization_pct": 0.007363137451871677,
+      "cuda_kernel_time_ms": 1.8012729999992299,
+      "gpu_only_tokens_per_s": 4441.303455946667,
+      "gpu_only_achieved_tflops": 0.04137276692651911,
+      "gpu_only_peak_utilization_pct": 0.4596974102946568
+    },
+    "attention_kernel": {
+      "available": true,
+      "shape": {
+        "batch": 1,
+        "heads": 8,
+        "seq_len": 512,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "float16"
+      },
+      "flops_effective": 268959744,
+      "flops_dense": 536870912,
+      "peak_tflops_estimate": 72.0,
+      "backends": {
+        "triton": {
+          "available": true,
+          "latency_ms": 0.5479968070983887,
+          "cuda_kernel_time_ms": 0.34076733333333203,
+          "achieved_tflops": 0.49080531221363544,
+          "gpu_achieved_tflops": 0.7892767812251205,
+          "peak_utilization_pct": 0.6816740447411603,
+          "gpu_peak_utilization_pct": 1.0962177517015563,
+          "memory": {
+            "baseline_allocated_mb": 13.27734375,
+            "baseline_reserved_mb": 46.0,
+            "peak_allocated_mb": 13.77734375,
+            "peak_reserved_mb": 46.0,
+            "peak_delta_mb": 0.5
+          },
+          "top_cuda_kernels": [
+            {
+              "name": "_flash_attn_fwd_kernel",
+              "calls": 3,
+              "cuda_time_ms": 1.022301999999996,
+              "cpu_time_ms": 0.0,
+              "pct_cuda_time": 100.0
+            }
+          ]
+        },
+        "sdpa_mem_efficient": {
+          "available": true,
+          "latency_ms": 8.925644683837891,
+          "cuda_kernel_time_ms": 1.0020023333333083,
+          "achieved_tflops": 0.030133368908020597,
+          "gpu_achieved_tflops": 0.2684222731350992,
+          "peak_utilization_pct": 0.04185190126113972,
+          "gpu_peak_utilization_pct": 0.37280871268763777,
+          "memory": {
+            "baseline_allocated_mb": 13.27734375,
+            "baseline_reserved_mb": 46.0,
+            "peak_allocated_mb": 13.7783203125,
+            "peak_reserved_mb": 46.0,
+            "peak_delta_mb": 0.5009765625
+          },
+          "top_cuda_kernels": [
+            {
+              "name": "_Z39fmha_cutlassF_f16_aligned_64x64_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi64ELi64ELb1ELb1EE6ParamsE",
+              "calls": 3,
+              "cuda_time_ms": 2.9541019999999842,
+              "cpu_time_ms": 0.0,
+              "pct_cuda_time": 98.27329078076193
+            },
+            {
+              "name": "_ZN2at6native29vectorized_elementwise_kernelILi2ENS0_11FillFunctorIxEESt5arrayIPcLy1EELb0EEEviT0_T1_",
+              "calls": 6,
+              "cuda_time_ms": 0.05190499999994063,
+              "cpu_time_ms": 0.0,
+              "pct_cuda_time": 1.7267092192380766
+            }
+          ],
+          "speedup_vs_triton": 16.287767680798474
+        }
+      },
+      "speedup_triton_vs_mem_efficient": 16.287767680798474,
+      "gpu_speedup_triton_vs_mem_efficient": 2.9404295403901552
+    },
+    "memory": {
+      "allocator": {
+        "allocated_mb": 11.77734375,
+        "reserved_mb": 24.0,
+        "max_allocated_mb": 13.7783203125,
+        "max_reserved_mb": 46.0,
+        "device_total_mb": 4095.5
+      },
+      "model_params": 940800,
+      "model_param_bytes": 3763200,
+      "model_param_mb": 3.5888671875,
+      "generate_kv_cache_bytes": 163840,
+      "generate_kv_cache_kb": 160.0
+    },
+    "top_cuda_kernels": [
+      {
+        "name": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+        "calls": 84,
+        "cuda_time_ms": 0.24394000000003144,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 13.542644563047118
+      },
+      {
+        "name": "ampere_sgemm_128x32_tn",
+        "calls": 28,
+        "cuda_time_ms": 0.24071200000002863,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 13.363437968599518
+      },
+      {
+        "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIffLb0EEEviT0_PKT_S6_S6_PS3_S7_PS4_",
+        "calls": 72,
+        "cuda_time_ms": 0.2115859999996901,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 11.74647041285694
+      },
+      {
+        "name": "_ZN2at6native34_scatter_gather_elementwise_kernelILi128ELi8EZNS0_36_cuda_scatter_gather_internal_kernelILb1ENS0_10OpaqueTypeILi4EEExEclINS0_12TensorAssignEEEvRNS_14TensorIteratorExxxRKT_EUliE_EEviT1_",
+        "calls": 64,
+        "cuda_time_ms": 0.1352650000001304,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 7.509411399615063
+      },
+      {
+        "name": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+        "calls": 28,
+        "cuda_time_ms": 0.12483599999983562,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 6.930431977822852
+      },
+      {
+        "name": "ampere_sgemm_32x32_sliced1x4_tn",
+        "calls": 17,
+        "cuda_time_ms": 0.11504599999997299,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 6.386927467409004
+      },
+      {
+        "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+        "calls": 72,
+        "cuda_time_ms": 0.09610299999944982,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 5.335282325304988
+      },
+      {
+        "name": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb0ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+        "calls": 28,
+        "cuda_time_ms": 0.06636999999993713,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 3.684616379636264
+      },
+      {
+        "name": "_ZN43_GLOBAL__N__bcfaaeff_10_SoftMax_cu_0af7be2120softmax_warp_forwardIfffLi6ELb0ELb0ELi32EEEvPT0_PKT_iiiPKbib",
+        "calls": 32,
+        "cuda_time_ms": 0.0626590000000724,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 3.4785954155810477
+      },
+      {
+        "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e18masked_fill_kernelERNS_14TensorIteratorERKN3c106ScalarEENKUlvE_clEvENKUlvE5_clEvEUlfbE_EEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+        "calls": 32,
+        "cuda_time_ms": 0.05865699999977369,
+        "cpu_time_ms": 0.0,
+        "pct_cuda_time": 3.2564192101807317
+      }
+    ],
+    "trace": {
+      "path": "reports\\phase11_profile_trace.json",
+      "size_bytes": 2740250,
+      "max_size_bytes": 5242880
+    },
+    "nvidia_smi": {
+      "before": {
+        "available": true,
+        "path": "C:\\Windows\\system32\\nvidia-smi.EXE",
+        "gpus": [
+          {
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "utilization_gpu_pct": 0.0,
+            "utilization_memory_pct": 0.0,
+            "memory_used_mb": 1996.0,
+            "memory_total_mb": 4096.0,
+            "temperature_c": 76.0,
+            "power_draw_w": 14.58
+          }
+        ],
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 0, 0, 1996, 4096, 76, 14.58",
+        "error": null
+      },
+      "during": {
+        "available": true,
+        "path": "C:\\Windows\\system32\\nvidia-smi.EXE",
+        "gpus": [
+          {
+            "name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+            "utilization_gpu_pct": 13.0,
+            "utilization_memory_pct": 2.0,
+            "memory_used_mb": 3817.0,
+            "memory_total_mb": 4096.0,
+            "temperature_c": 71.0,
+            "power_draw_w": 10.49
+          }
+        ],
+        "raw": "NVIDIA GeForce RTX 3050 Laptop GPU, 13, 2, 3817, 4096, 71, 10.49",
+        "error": null
+      }
+    },
+    "nsight_wrappers": {
+      "nsys": {
+        "available": false,
+        "tool": "nsys",
+        "command": [
+          "C:\\Users\\rohan\\scoop\\apps\\python\\current\\python.exe",
+          "-c",
+          "print('tiny-llm nsys probe')"
+        ],
+        "output_path": "reports\\phase11_profile.nsys-rep",
+        "error": "nsys executable not found on PATH or in standard NVIDIA install directories; NVIDIA Nsight Systems is not installed"
+      },
+      "ncu": {
+        "available": false,
+        "tool": "ncu",
+        "command": [
+          "C:\\Users\\rohan\\scoop\\apps\\python\\current\\python.exe",
+          "-c",
+          "print('tiny-llm ncu probe')"
+        ],
+        "output_path": "reports\\phase11_profile.ncu-rep",
+        "error": "ncu executable not found on PATH or in standard NVIDIA install directories; NVIDIA Nsight Compute is not installed"
+      }
+    }
+  },
+  "profiles": {
+    "model_prefill": {
+      "total_cuda_time_ms": 20.096793000001462,
+      "total_cpu_time_ms": 704.7961999999978,
+      "top_cuda_kernels": [
+        {
+          "name": "ampere_sgemm_64x32_sliced1x4_tn",
+          "calls": 39,
+          "cuda_time_ms": 12.245157000000356,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 60.930900766104656
+        },
+        {
+          "name": "ampere_sgemm_128x128_tn",
+          "calls": 12,
+          "cuda_time_ms": 3.485189000000013,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 17.342015713650234
+        },
+        {
+          "name": "ampere_sgemm_128x128_nn",
+          "calls": 12,
+          "cuda_time_ms": 1.1417920000004815,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 5.6814637041860285
+        },
+        {
+          "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIffLb0EEEviT0_PKT_S6_S6_PS3_S7_PS4_",
+          "calls": 27,
+          "cuda_time_ms": 0.6622239999998129,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 3.2951725183205336
+        },
+        {
+          "name": "ampere_sgemm_32x32_sliced1x4_tn",
+          "calls": 12,
+          "cuda_time_ms": 0.6466100000001025,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 3.2174785300324062
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+          "calls": 27,
+          "cuda_time_ms": 0.30445599999953993,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 1.5149481810332515
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi4EZNS0_22gpu_kernel_impl_nocastIZNS0_23bitwise_not_kernel_cudaERNS_18TensorIteratorBaseEEUlbE_EEvS4_RKT_EUliE_EEviT1_",
+          "calls": 12,
+          "cuda_time_ms": 0.28790999999979977,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 1.4326166368921591
+        },
+        {
+          "name": "_ZN43_GLOBAL__N__bcfaaeff_10_SoftMax_cu_0af7be2120softmax_warp_forwardIfffLi6ELb0ELb0ELi32EEEvPT0_PKT_iiiPKbib",
+          "calls": 12,
+          "cuda_time_ms": 0.23033799999998883,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 1.1461430686974388
+        },
+        {
+          "name": "_ZN8cublasLt19splitKreduce_kernelILi32ELi16EiffffLb0EfffLb1ELb1ELb0ELb0EEEvNS_18cublasSplitKParamsIT4_EEPKT2_PKT8_PT7_PT3_PKS2_SF_PKT9_S6_PSG_PvxPS2_PiSL_SL_SF_SF_SF_SF_SF_",
+          "calls": 12,
+          "cuda_time_ms": 0.20787799999979326,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 1.0343839437455427
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_18GeluCUDAKernelImplERNS_18TensorIteratorBaseENS0_8GeluTypeEENKUlvE0_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "calls": 12,
+          "cuda_time_ms": 0.18982800000032876,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 0.9445686184871136
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e18masked_fill_kernelERNS_14TensorIteratorERKN3c106ScalarEENKUlvE_clEvENKUlvE5_clEvEUlfbE_EEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "calls": 12,
+          "cuda_time_ms": 0.17242100000043864,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 0.8579528086915466
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_23direct_copy_kernel_cudaERNS_18TensorIteratorBaseEENKUlvE1_clEvENKUlvE5_clEvEUlfE_EEvS4_RKT_EUliE_EEviT1_",
+          "calls": 12,
+          "cuda_time_ms": 0.15363799999991898,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 0.7644901353161563
+        }
+      ],
+      "top_cpu_ops": [
+        {
+          "name": "cudaLaunchKernel",
+          "calls": 222,
+          "cpu_time_ms": 181.1853000000015,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "cudaMemcpyAsync",
+          "calls": 12,
+          "cpu_time_ms": 54.24159999999986,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::arange",
+          "calls": 6,
+          "cpu_time_ms": 49.673699999999954,
+          "cuda_time_ms": 0.023522000000113622
+        },
+        {
+          "name": "aten::gelu",
+          "calls": 12,
+          "cpu_time_ms": 49.5420000000007,
+          "cuda_time_ms": 0.18982800000032876
+        },
+        {
+          "name": "cudaOccupancyMaxActiveBlocksPerMultiprocessor",
+          "calls": 48,
+          "cpu_time_ms": 36.46830000000063,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::masked_fill_",
+          "calls": 12,
+          "cpu_time_ms": 35.19709999999928,
+          "cuda_time_ms": 0.17242100000043864
+        },
+        {
+          "name": "aten::_softmax",
+          "calls": 12,
+          "cpu_time_ms": 32.78619999999984,
+          "cuda_time_ms": 0.23033799999998883
+        },
+        {
+          "name": "aten::index_select",
+          "calls": 6,
+          "cpu_time_ms": 28.726200000000418,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::masked_fill",
+          "calls": 12,
+          "cpu_time_ms": 25.88250000000105,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::_reshape_alias",
+          "calls": 36,
+          "cpu_time_ms": 24.176500000000814,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "cudaDeviceSynchronize",
+          "calls": 2,
+          "cpu_time_ms": 20.304300000000048,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::gather",
+          "calls": 6,
+          "cpu_time_ms": 16.891899999999616,
+          "cuda_time_ms": 0.09593799999996554
+        }
+      ],
+      "top_memory_ops": [
+        {
+          "name": "[memory]",
+          "calls": 234,
+          "net_device_memory_bytes": -11847168,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::addmm",
+          "calls": 48,
+          "net_device_memory_bytes": 3538944,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::empty",
+          "calls": 114,
+          "net_device_memory_bytes": 2092032,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::gelu",
+          "calls": 12,
+          "net_device_memory_bytes": 1572864,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::bmm",
+          "calls": 24,
+          "net_device_memory_bytes": 1179648,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::add",
+          "calls": 27,
+          "net_device_memory_bytes": 884736,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::mul",
+          "calls": 12,
+          "net_device_memory_bytes": 786432,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::_softmax",
+          "calls": 12,
+          "net_device_memory_bytes": 786432,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::mm",
+          "calls": 3,
+          "net_device_memory_bytes": 786432,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::resize_",
+          "calls": 9,
+          "net_device_memory_bytes": 198144,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::bitwise_not",
+          "calls": 12,
+          "net_device_memory_bytes": 49152,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::layer_norm",
+          "calls": 27,
+          "net_device_memory_bytes": -27648,
+          "net_cpu_memory_bytes": 0
+        }
+      ],
+      "iters": 3,
+      "wall_ms_per_call": 60190.23880001623,
+      "memory": {
+        "baseline_allocated_mb": 11.77685546875,
+        "baseline_reserved_mb": 26.0,
+        "peak_allocated_mb": 12.18359375,
+        "peak_reserved_mb": 26.0,
+        "peak_delta_mb": 0.40673828125
+      },
+      "trace": null
+    },
+    "model_generate": {
+      "total_cuda_time_ms": 1.8012729999992299,
+      "total_cpu_time_ms": 349.11140000000034,
+      "top_cuda_kernels": [
+        {
+          "name": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+          "calls": 84,
+          "cuda_time_ms": 0.24394000000003144,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 13.542644563047118
+        },
+        {
+          "name": "ampere_sgemm_128x32_tn",
+          "calls": 28,
+          "cuda_time_ms": 0.24071200000002863,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 13.363437968599518
+        },
+        {
+          "name": "_ZN2at6native53_GLOBAL__N__e58679f9_20_layer_norm_kernel_cu_3ff0b71f28vectorized_layer_norm_kernelIffLb0EEEviT0_PKT_S6_S6_PS3_S7_PS4_",
+          "calls": 72,
+          "cuda_time_ms": 0.2115859999996901,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 11.74647041285694
+        },
+        {
+          "name": "_ZN2at6native34_scatter_gather_elementwise_kernelILi128ELi8EZNS0_36_cuda_scatter_gather_internal_kernelILb1ENS0_10OpaqueTypeILi4EEExEclINS0_12TensorAssignEEEvRNS_14TensorIteratorExxxRKT_EUliE_EEviT1_",
+          "calls": 64,
+          "cuda_time_ms": 0.1352650000001304,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 7.509411399615063
+        },
+        {
+          "name": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb1ELb0ELi7ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+          "calls": 28,
+          "cuda_time_ms": 0.12483599999983562,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 6.930431977822852
+        },
+        {
+          "name": "ampere_sgemm_32x32_sliced1x4_tn",
+          "calls": 17,
+          "cuda_time_ms": 0.11504599999997299,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 6.386927467409004
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_15CUDAFunctor_addIfEESt5arrayIPcLy3EELb0EEEviT0_T1_",
+          "calls": 72,
+          "cuda_time_ms": 0.09610299999944982,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 5.335282325304988
+        },
+        {
+          "name": "_ZN8internal5gemvx6kernelIiiffffLb0ELb1ELb0ELb0ELi6ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES5_S3_IfEfEEENSt9enable_ifIXntT5_EvE4typeET11_",
+          "calls": 28,
+          "cuda_time_ms": 0.06636999999993713,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 3.684616379636264
+        },
+        {
+          "name": "_ZN43_GLOBAL__N__bcfaaeff_10_SoftMax_cu_0af7be2120softmax_warp_forwardIfffLi6ELb0ELb0ELi32EEEvPT0_PKT_iiiPKbib",
+          "calls": 32,
+          "cuda_time_ms": 0.0626590000000724,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 3.4785954155810477
+        },
+        {
+          "name": "_ZN2at6native18elementwise_kernelILi128ELi2EZNS0_22gpu_kernel_impl_nocastIZZZNS0_44_GLOBAL__N__99c14716_11_Indexing_cu_2a2c434e18masked_fill_kernelERNS_14TensorIteratorERKN3c106ScalarEENKUlvE_clEvENKUlvE5_clEvEUlfbE_EEvRNS_18TensorIteratorBaseERKT_EUliE_EEviT1_",
+          "calls": 32,
+          "cuda_time_ms": 0.05865699999977369,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 3.2564192101807317
+        },
+        {
+          "name": "Memcpy DtoD (Device -> Device)",
+          "calls": 49,
+          "cuda_time_ms": 0.05830300000027637,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 3.2367664424160747
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4EZZZNS0_18GeluCUDAKernelImplERNS_18TensorIteratorBaseENS0_8GeluTypeEENKUlvE0_clEvENKUlvE0_clEvEUlfE_St5arrayIPcLy2EELb0EEEviT0_T1_",
+          "calls": 32,
+          "cuda_time_ms": 0.055715999999869384,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 3.093145791886805
+        },
+        {
+          "name": "_ZN2at6native29vectorized_elementwise_kernelILi4ENS0_13AUnaryFunctorIfffNS0_15binary_internal10MulFunctorIfEEEESt5arrayIPcLy2EELb0EEEviT0_T1_",
+          "calls": 32,
+          "cuda_time_ms": 0.03990500000005704,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 2.2153776801225638
+        },
+        {
+          "name": "_Z17gemv2T_kernel_valIiiffffLi128ELi16ELi2ELi2ELb0ELb0E18cublasGemvParamsExIi30cublasGemvTensorStridedBatchedIKfES3_S1_IfEfEEvT11_T4_S7_",
+          "calls": 7,
+          "cuda_time_ms": 0.03792400000005727,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 2.105399903294697
+        },
+        {
+          "name": "ampere_sgemm_128x128_nn",
+          "calls": 4,
+          "cuda_time_ms": 0.03328100000001723,
+          "cpu_time_ms": 0.0,
+          "pct_cuda_time": 1.8476377539679691
+        }
+      ],
+      "top_cpu_ops": [
+        {
+          "name": "cudaLaunchKernel",
+          "calls": 622,
+          "cpu_time_ms": 58.742299999999744,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "cudaMemcpyAsync",
+          "calls": 49,
+          "cpu_time_ms": 40.7779000000002,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::as_strided",
+          "calls": 840,
+          "cpu_time_ms": 31.40919999999984,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::clone",
+          "calls": 44,
+          "cpu_time_ms": 29.34619999999969,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::addmm",
+          "calls": 128,
+          "cpu_time_ms": 19.16489999999988,
+          "cuda_time_ms": 0.6768579999993962
+        },
+        {
+          "name": "aten::matmul",
+          "calls": 72,
+          "cpu_time_ms": 15.831999999999592,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "cudaMemsetAsync",
+          "calls": 28,
+          "cpu_time_ms": 13.097000000000232,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "Activity Buffer Request",
+          "calls": 1,
+          "cpu_time_ms": 13.028900000000009,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::empty",
+          "calls": 281,
+          "cpu_time_ms": 10.289000000000087,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::zeros",
+          "calls": 9,
+          "cpu_time_ms": 9.325800000000031,
+          "cuda_time_ms": 0.0
+        },
+        {
+          "name": "aten::bmm",
+          "calls": 64,
+          "cpu_time_ms": 8.440700000000215,
+          "cuda_time_ms": 0.18829300000012153
+        },
+        {
+          "name": "aten::arange",
+          "calls": 4,
+          "cpu_time_ms": 8.417600000000006,
+          "cuda_time_ms": 0.0022400000000052387
+        },
+        {
+          "name": "aten::scatter_",
+          "calls": 64,
+          "cpu_time_ms": 7.769800000000163,
+          "cuda_time_ms": 0.1352650000001304
+        },
+        {
+          "name": "aten::native_layer_norm",
+          "calls": 72,
+          "cpu_time_ms": 7.585499999999796,
+          "cuda_time_ms": 0.2115859999996901
+        },
+        {
+          "name": "aten::add",
+          "calls": 80,
+          "cpu_time_ms": 7.303699999999925,
+          "cuda_time_ms": 0.10707699999955367
+        }
+      ],
+      "top_memory_ops": [
+        {
+          "name": "[memory]",
+          "calls": 642,
+          "net_device_memory_bytes": -2385920,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::addmm",
+          "calls": 128,
+          "net_device_memory_bytes": 718848,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::empty",
+          "calls": 281,
+          "net_device_memory_bytes": 596480,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::gelu",
+          "calls": 32,
+          "net_device_memory_bytes": 319488,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::bmm",
+          "calls": 64,
+          "net_device_memory_bytes": 190464,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::add",
+          "calls": 80,
+          "net_device_memory_bytes": 183808,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::mm",
+          "calls": 8,
+          "net_device_memory_bytes": 159744,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::mul",
+          "calls": 32,
+          "net_device_memory_bytes": 110592,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::_softmax",
+          "calls": 32,
+          "net_device_memory_bytes": 110592,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::layer_norm",
+          "calls": 72,
+          "net_device_memory_bytes": -73728,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::resize_",
+          "calls": 18,
+          "net_device_memory_bytes": 40960,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::max",
+          "calls": 8,
+          "net_device_memory_bytes": 8192,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::bitwise_not",
+          "calls": 8,
+          "net_device_memory_bytes": 5120,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::empty_strided",
+          "calls": 8,
+          "net_device_memory_bytes": 4096,
+          "net_cpu_memory_bytes": 0
+        },
+        {
+          "name": "aten::argmax",
+          "calls": 8,
+          "net_device_memory_bytes": 4096,
+          "net_cpu_memory_bytes": 0
+        }
+      ],
+      "iters": 1,
+      "wall_ms_per_call": 1466.3798999972641,
+      "memory": {
+        "baseline_allocated_mb": 11.77734375,
+        "baseline_reserved_mb": 46.0,
+        "peak_allocated_mb": 12.142578125,
+        "peak_reserved_mb": 46.0,
+        "peak_delta_mb": 0.365234375
+      },
+      "trace": {
+        "path": "reports\\phase11_profile_trace.json",
+        "size_bytes": 2740250
+      }
+    },
+    "attention_kernel": {
+      "available": true,
+      "shape": {
+        "batch": 1,
+        "heads": 8,
+        "seq_len": 512,
+        "head_dim": 64,
+        "causal": true,
+        "dtype": "float16"
+      },
+      "flops_effective": 268959744,
+      "flops_dense": 536870912,
+      "peak_tflops_estimate": 72.0,
+      "backends": {
+        "triton": {
+          "available": true,
+          "latency_ms": 0.5479968070983887,
+          "cuda_kernel_time_ms": 0.34076733333333203,
+          "achieved_tflops": 0.49080531221363544,
+          "gpu_achieved_tflops": 0.7892767812251205,
+          "peak_utilization_pct": 0.6816740447411603,
+          "gpu_peak_utilization_pct": 1.0962177517015563,
+          "memory": {
+            "baseline_allocated_mb": 13.27734375,
+            "baseline_reserved_mb": 46.0,
+            "peak_allocated_mb": 13.77734375,
+            "peak_reserved_mb": 46.0,
+            "peak_delta_mb": 0.5
+          },
+          "top_cuda_kernels": [
+            {
+              "name": "_flash_attn_fwd_kernel",
+              "calls": 3,
+              "cuda_time_ms": 1.022301999999996,
+              "cpu_time_ms": 0.0,
+              "pct_cuda_time": 100.0
+            }
+          ]
+        },
+        "sdpa_mem_efficient": {
+          "available": true,
+          "latency_ms": 8.925644683837891,
+          "cuda_kernel_time_ms": 1.0020023333333083,
+          "achieved_tflops": 0.030133368908020597,
+          "gpu_achieved_tflops": 0.2684222731350992,
+          "peak_utilization_pct": 0.04185190126113972,
+          "gpu_peak_utilization_pct": 0.37280871268763777,
+          "memory": {
+            "baseline_allocated_mb": 13.27734375,
+            "baseline_reserved_mb": 46.0,
+            "peak_allocated_mb": 13.7783203125,
+            "peak_reserved_mb": 46.0,
+            "peak_delta_mb": 0.5009765625
+          },
+          "top_cuda_kernels": [
+            {
+              "name": "_Z39fmha_cutlassF_f16_aligned_64x64_rf_sm80N22PyTorchMemEffAttention15AttentionKernelIN7cutlass6half_tENS1_4arch4Sm80ELb1ELi64ELi64ELi64ELb1ELb1EE6ParamsE",
+              "calls": 3,
+              "cuda_time_ms": 2.9541019999999842,
+              "cpu_time_ms": 0.0,
+              "pct_cuda_time": 98.27329078076193
+            },
+            {
+              "name": "_ZN2at6native29vectorized_elementwise_kernelILi2ENS0_11FillFunctorIxEESt5arrayIPcLy1EELb0EEEviT0_T1_",
+              "calls": 6,
+              "cuda_time_ms": 0.05190499999994063,
+              "cpu_time_ms": 0.0,
+              "pct_cuda_time": 1.7267092192380766
+            }
+          ],
+          "speedup_vs_triton": 16.287767680798474
+        }
+      },
+      "speedup_triton_vs_mem_efficient": 16.287767680798474,
+      "gpu_speedup_triton_vs_mem_efficient": 2.9404295403901552
+    }
+  },
+  "config": {
+    "checkpoint": "checkpoints/phase2/clean/best.pt",
+    "device": "cuda",
+    "prefill_len": 64,
+    "prompt_len": 32,
+    "new_tokens": 8,
+    "attn_batch": 1,
+    "attn_heads": 8,
+    "attn_seq_len": 512,
+    "attn_head_dim": 64,
+    "warmup": 3,
+    "iters": 10,
+    "seed": 1337,
+    "trace_path": "reports\\phase11_profile_trace.json"
+  },
+  "caveats": [
+    "torch.profiler adds CPU overhead; latency, tokens/s, and TFLOPS are measured separately with CUDA events (CUDA) or wall clock (CPU) without the profiler active.",
+    "The tiny 940k model issues many small kernels per forward, so eager latency on this shared machine is launch-bound: CUDA-graph prefill time and profiler CUDA kernel time are reported alongside eager tokens/s to separate GPU work from Python/kernel-launch gaps.",
+    "A 0.3 s fp16 matmul warmup runs before each CUDA timing block because the laptop GPU idles at ~210 MHz and boosts to ~1500-1900 MHz under load.",
+    "The GPU and CPU were shared with other workloads during the run (nvidia-smi before the run showed non-zero utilization and ~86 C); absolute latency and tokens/s vary with contention and thermal state.",
+    "Profiler-active attention kernel timings include CUPTI overhead and GPU contention; the dedicated clock-warmed CUDA-graph benchmark in reports/phase11_flash_attn_results.json is the authoritative Triton-vs-SDPA performance comparison.",
+    "FLOPs come from the analytical roofline model in roofline.py (dense attention, lm_head on every prefill token, biases/LayerNorm estimated); achieved TFLOPS and peak utilization are therefore estimates.",
+    "Peak estimates are 9 TFLOPS fp32 and 72 TFLOPS fp16 tensor for the RTX 3050 Laptop GPU (roofline.py assumptions); the tiny model runs in fp32 and the attention kernel in fp16.",
+    "nsys and ncu are not installed on this machine; the wrapper functions return available:false with the exact reason instead of fabricating traces.",
+    "nvidia-smi utilization is a point-in-time snapshot on a shared laptop GPU and can read 0% when sampled between kernels.",
+    "The Chrome trace captures one cached generate session (prompt + new tokens) with record_shapes and with_stack disabled to keep the file small; CUDA kernel timestamps are device-side and unaffected by profiler CPU overhead.",
+    "The 940k checkpoint has block_size 128, so prompt_len + new_tokens must be <= 128."
+  ]
+}

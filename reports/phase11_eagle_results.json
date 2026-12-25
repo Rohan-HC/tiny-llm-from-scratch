@@ -1,0 +1,787 @@
+{
+  "phase": 11,
+  "module": "eagle",
+  "available": true,
+  "verdict": "EAGLE draft head (247,808 params) trained on 5000x128 tokens for 30 epochs (best val CE 2.2755, val token acc 0.481) reaches 52.6% acceptance at K=3 (acceptance length 2.59 tokens/round) and 1.01x speedup vs target-only cached greedy (32.8 -> 33.2 tok/s) on cuda; greedy outputs match target-only: True. Draft-model speculative decoding (173,824 params) reaches 41.8% acceptance and 0.77x speedup.",
+  "summary": {
+    "method": "EAGLE-style draft head: concat(target hidden h_t, token embedding e_{t+1}) -> 1-layer causal transformer -> predicted h_{t+1} -> target lm_head -> draft logits; autoregressive drafting with a draft KV cache and single-pass target verification with greedy exactness.",
+    "device": "cuda",
+    "target_params": 940800,
+    "draft_head_params": 247808,
+    "draft_tokens": 3,
+    "acceptance_rate": 0.5255972696245734,
+    "acceptance_length": 2.585858585858586,
+    "speedup": 1.0122462998694775,
+    "outputs_match": true
+  },
+  "config": {
+    "target_checkpoint": "checkpoints/phase2/clean/best.pt",
+    "draft_checkpoint": "checkpoints/phase11/eagle_draft.pt",
+    "draft_model_checkpoint": "checkpoints/phase3/scaling/s1/best.pt",
+    "train_data": "data/phase2/clean/train.bin",
+    "val_data": "data/phase2/clean/val.bin",
+    "seed": 1337,
+    "draft_head": {
+      "n_embd": 128,
+      "n_head": 4,
+      "n_layer": 1,
+      "block_size": 128,
+      "dropout": 0.0,
+      "use_position_embedding": true
+    },
+    "target_config": {
+      "vocab_size": 1024,
+      "block_size": 128,
+      "n_layer": 4,
+      "n_head": 4,
+      "n_embd": 128,
+      "dropout": 0.0,
+      "tie_weights": true,
+      "pos_encoding": "learned",
+      "rope_theta": 10000.0,
+      "sliding_window": null
+    }
+  },
+  "training": {
+    "epochs": 30,
+    "batch_size": 32,
+    "lr": 0.001,
+    "min_lr": 0.0001,
+    "weight_decay": 0.01,
+    "reg_weight": 1.0,
+    "kl_weight": 1.0,
+    "grad_clip": 1.0,
+    "seed": 1337,
+    "num_train_sequences": 5000,
+    "num_val_sequences": 64,
+    "seq_len": 128,
+    "hidden_collection_time_s": 9.953033900004812,
+    "train_time_s": 511.35469710000325,
+    "total_time_s": 521.3077310000081,
+    "best_epoch": 30,
+    "best_val_loss": 38.23057174682617,
+    "best_val": {
+      "loss": 38.23057174682617,
+      "ce_loss": 2.2754552364349365,
+      "reg_loss": 0.5390899181365967,
+      "kl_loss": 35.4160270690918,
+      "token_accuracy": 0.4809028059244156,
+      "hidden_mse": 1.4118940830230713
+    },
+    "final_val": {
+      "loss": 38.23057174682617,
+      "ce_loss": 2.2754552364349365,
+      "reg_loss": 0.5390899181365967,
+      "kl_loss": 35.4160270690918,
+      "token_accuracy": 0.4809028059244156,
+      "hidden_mse": 1.4118940830230713
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "lr": 0.0009975348529157229,
+        "train": {
+          "loss": 257.2525790269208,
+          "ce_loss": 4.045748754671425,
+          "reg_loss": 0.9416637337131865,
+          "kl_loss": 252.2651674307076,
+          "token_accuracy": 0.22791238208108575,
+          "hidden_mse": 3.025167721851616
+        },
+        "val": {
+          "loss": 167.46866607666016,
+          "ce_loss": 3.37979519367218,
+          "reg_loss": 0.8171705603599548,
+          "kl_loss": 163.2717056274414,
+          "token_accuracy": 0.3027033805847168,
+          "hidden_mse": 2.4510200023651123
+        }
+      },
+      {
+        "epoch": 2,
+        "lr": 0.0009901664203302123,
+        "train": {
+          "loss": 130.33710538050173,
+          "ce_loss": 3.0331695869470097,
+          "reg_loss": 0.7544382058890762,
+          "kl_loss": 126.54949785949319,
+          "token_accuracy": 0.35663420835118387,
+          "hidden_mse": 2.19294435507173
+        },
+        "val": {
+          "loss": 112.22661972045898,
+          "ce_loss": 2.936119794845581,
+          "reg_loss": 0.7186572253704071,
+          "kl_loss": 108.57184219360352,
+          "token_accuracy": 0.368923619389534,
+          "hidden_mse": 2.050471305847168
+        }
+      },
+      {
+        "epoch": 3,
+        "lr": 0.000977975432332819,
+        "train": {
+          "loss": 93.80342320727695,
+          "ce_loss": 2.7311144421814353,
+          "reg_loss": 0.6918500536566328,
+          "kl_loss": 90.38045871029993,
+          "token_accuracy": 0.40601938393465276,
+          "hidden_mse": 1.946350509953347
+        },
+        "val": {
+          "loss": 87.0433120727539,
+          "ce_loss": 2.719619870185852,
+          "reg_loss": 0.6743853986263275,
+          "kl_loss": 83.6493034362793,
+          "token_accuracy": 0.409598246216774,
+          "hidden_mse": 1.8801456093788147
+        }
+      },
+      {
+        "epoch": 4,
+        "lr": 0.0009610954559391701,
+        "train": {
+          "loss": 74.5438483657351,
+          "ce_loss": 2.558473454918831,
+          "reg_loss": 0.6549891518179778,
+          "kl_loss": 71.33038570622729,
+          "token_accuracy": 0.43770223020747967,
+          "hidden_mse": 1.807251529329142
+        },
+        "val": {
+          "loss": 74.23439407348633,
+          "ce_loss": 2.6054142713546753,
+          "reg_loss": 0.6470724642276764,
+          "kl_loss": 70.98190689086914,
+          "token_accuracy": 0.4269593507051468,
+          "hidden_mse": 1.7762861251831055
+        }
+      },
+      {
+        "epoch": 5,
+        "lr": 0.0009397114317029973,
+        "train": {
+          "loss": 64.09662373050763,
+          "ce_loss": 2.463471874309953,
+          "reg_loss": 0.628665856495025,
+          "kl_loss": 61.004485816712595,
+          "token_accuracy": 0.4540444225262684,
+          "hidden_mse": 1.7107357637138123
+        },
+        "val": {
+          "loss": 66.01980400085449,
+          "ce_loss": 2.532929301261902,
+          "reg_loss": 0.6255131959915161,
+          "kl_loss": 62.86136245727539,
+          "token_accuracy": 0.437872052192688,
+          "hidden_mse": 1.6990273594856262
+        }
+      },
+      {
+        "epoch": 6,
+        "lr": 0.0009140576474687262,
+        "train": {
+          "loss": 57.59749309272523,
+          "ce_loss": 2.4033217885691647,
+          "reg_loss": 0.6095069046992405,
+          "kl_loss": 54.58466429011837,
+          "token_accuracy": 0.46347218713942606,
+          "hidden_mse": 1.6423460586815124
+        },
+        "val": {
+          "loss": 60.28850173950195,
+          "ce_loss": 2.484927177429199,
+          "reg_loss": 0.6025120615959167,
+          "kl_loss": 57.20106315612793,
+          "token_accuracy": 0.446304589509964,
+          "hidden_mse": 1.6177645325660706
+        }
+      },
+      {
+        "epoch": 7,
+        "lr": 0.0008844151714648272,
+        "train": {
+          "loss": 53.1601343337138,
+          "ce_loss": 2.36284430771117,
+          "reg_loss": 0.5946705493198079,
+          "kl_loss": 50.20261946757128,
+          "token_accuracy": 0.4703123685280988,
+          "hidden_mse": 1.5904513870834545
+        },
+        "val": {
+          "loss": 56.272647857666016,
+          "ce_loss": 2.4417636394500732,
+          "reg_loss": 0.5928164422512054,
+          "kl_loss": 53.238067626953125,
+          "token_accuracy": 0.4528769999742508,
+          "hidden_mse": 1.5855079293251038
+        }
+      },
+      {
+        "epoch": 8,
+        "lr": 0.000851108772861486,
+        "train": {
+          "loss": 49.69328035974199,
+          "ce_loss": 2.3297559896092506,
+          "reg_loss": 0.582863766296654,
+          "kl_loss": 46.78066047133913,
+          "token_accuracy": 0.4758003131978831,
+          "hidden_mse": 1.5499012918229316
+        },
+        "val": {
+          "loss": 53.8273868560791,
+          "ce_loss": 2.419839859008789,
+          "reg_loss": 0.5831176936626434,
+          "kl_loss": 50.82443046569824,
+          "token_accuracy": 0.4568452686071396,
+          "hidden_mse": 1.553289771080017
+        }
+      },
+      {
+        "epoch": 9,
+        "lr": 0.0008145033635316127,
+        "train": {
+          "loss": 47.40085667409715,
+          "ce_loss": 2.308851328625041,
+          "reg_loss": 0.5748309155178678,
+          "kl_loss": 44.51717439882315,
+          "token_accuracy": 0.47919197086316007,
+          "hidden_mse": 1.522879081926528
+        },
+        "val": {
+          "loss": 51.60138702392578,
+          "ce_loss": 2.397525906562805,
+          "reg_loss": 0.5749962329864502,
+          "kl_loss": 48.62886428833008,
+          "token_accuracy": 0.4569692760705948,
+          "hidden_mse": 1.525108277797699
+        }
+      },
+      {
+        "epoch": 10,
+        "lr": 0.0007749999999999999,
+        "train": {
+          "loss": 45.277235990876605,
+          "ce_loss": 2.2887205895344924,
+          "reg_loss": 0.5673576012538497,
+          "kl_loss": 42.42115781261663,
+          "token_accuracy": 0.4822724226174081,
+          "hidden_mse": 1.4978051215979704
+        },
+        "val": {
+          "loss": 49.62870216369629,
+          "ce_loss": 2.377997040748596,
+          "reg_loss": 0.5691516101360321,
+          "kl_loss": 46.68155288696289,
+          "token_accuracy": 0.461309552192688,
+          "hidden_mse": 1.507533311843872
+        }
+      },
+      {
+        "epoch": 11,
+        "lr": 0.00073303148938411,
+        "train": {
+          "loss": 43.549958733236714,
+          "ce_loss": 2.273469221819738,
+          "reg_loss": 0.5617123823257009,
+          "kl_loss": 40.7147769563517,
+          "token_accuracy": 0.4846830757180597,
+          "hidden_mse": 1.4792936751796941
+        },
+        "val": {
+          "loss": 48.0141487121582,
+          "ce_loss": 2.3654398918151855,
+          "reg_loss": 0.5658064484596252,
+          "kl_loss": 45.082902908325195,
+          "token_accuracy": 0.4623016268014908,
+          "hidden_mse": 1.4944977760314941
+        }
+      },
+      {
+        "epoch": 12,
+        "lr": 0.0006890576474687263,
+        "train": {
+          "loss": 42.09457829955277,
+          "ce_loss": 2.258598326118129,
+          "reg_loss": 0.5573963093909489,
+          "kl_loss": 39.27858376958567,
+          "token_accuracy": 0.487615032180859,
+          "hidden_mse": 1.4653139721815753
+        },
+        "val": {
+          "loss": 47.37260627746582,
+          "ce_loss": 2.356836676597595,
+          "reg_loss": 0.5616470277309418,
+          "kl_loss": 44.45412254333496,
+          "token_accuracy": 0.4656498283147812,
+          "hidden_mse": 1.48195081949234
+        }
+      },
+      {
+        "epoch": 13,
+        "lr": 0.0006435602608679915,
+        "train": {
+          "loss": 40.83519518906903,
+          "ce_loss": 2.247423846250886,
+          "reg_loss": 0.5535263092654525,
+          "kl_loss": 38.03424514478939,
+          "token_accuracy": 0.4889246194985262,
+          "hidden_mse": 1.4527822079931854
+        },
+        "val": {
+          "loss": 46.103458404541016,
+          "ce_loss": 2.3434075117111206,
+          "reg_loss": 0.5566623508930206,
+          "kl_loss": 43.20338821411133,
+          "token_accuracy": 0.4667659103870392,
+          "hidden_mse": 1.466309666633606
+        }
+      },
+      {
+        "epoch": 14,
+        "lr": 0.000597037808470444,
+        "train": {
+          "loss": 39.74609914403053,
+          "ce_loss": 2.23773844530628,
+          "reg_loss": 0.5503510851768931,
+          "kl_loss": 36.958009610510175,
+          "token_accuracy": 0.49084082131932494,
+          "hidden_mse": 1.4426381041289895
+        },
+        "val": {
+          "loss": 45.03993225097656,
+          "ce_loss": 2.335176467895508,
+          "reg_loss": 0.5540623068809509,
+          "kl_loss": 42.150691986083984,
+          "token_accuracy": 0.4713541865348816,
+          "hidden_mse": 1.4582414031028748
+        }
+      },
+      {
+        "epoch": 15,
+        "lr": 0.00055,
+        "train": {
+          "loss": 38.782339254002665,
+          "ce_loss": 2.229821162618649,
+          "reg_loss": 0.5479457507467573,
+          "kl_loss": 36.004572169795914,
+          "token_accuracy": 0.4918992314369056,
+          "hidden_mse": 1.4349300998031713
+        },
+        "val": {
+          "loss": 44.14737319946289,
+          "ce_loss": 2.328067898750305,
+          "reg_loss": 0.5522704422473907,
+          "kl_loss": 41.26703643798828,
+          "token_accuracy": 0.4708581566810608,
+          "hidden_mse": 1.4520775079727173
+        }
+      },
+      {
+        "epoch": 16,
+        "lr": 0.000502962191529556,
+        "train": {
+          "loss": 37.9437863052271,
+          "ce_loss": 2.221155748245822,
+          "reg_loss": 0.5459949594394417,
+          "kl_loss": 35.17663552351058,
+          "token_accuracy": 0.49348685031483885,
+          "hidden_mse": 1.4288018668533131
+        },
+        "val": {
+          "loss": 43.30566596984863,
+          "ce_loss": 2.321090340614319,
+          "reg_loss": 0.550177127122879,
+          "kl_loss": 40.434396743774414,
+          "token_accuracy": 0.4738343507051468,
+          "hidden_mse": 1.4455255270004272
+        }
+      },
+      {
+        "epoch": 17,
+        "lr": 0.00045643973913200826,
+        "train": {
+          "loss": 37.14979701437009,
+          "ce_loss": 2.2147425830743876,
+          "reg_loss": 0.5439712538081369,
+          "kl_loss": 34.391083128133396,
+          "token_accuracy": 0.4949575689188234,
+          "hidden_mse": 1.4226635610981353
+        },
+        "val": {
+          "loss": 42.421077728271484,
+          "ce_loss": 2.311117649078369,
+          "reg_loss": 0.5483956933021545,
+          "kl_loss": 39.56156539916992,
+          "token_accuracy": 0.4725942760705948,
+          "hidden_mse": 1.4400190114974976
+        }
+      },
+      {
+        "epoch": 18,
+        "lr": 0.0004109423525312737,
+        "train": {
+          "loss": 36.44615156331639,
+          "ce_loss": 2.206934793739562,
+          "reg_loss": 0.542397521104023,
+          "kl_loss": 33.69681914748659,
+          "token_accuracy": 0.49614077882402263,
+          "hidden_mse": 1.4178679718333445
+        },
+        "val": {
+          "loss": 42.132137298583984,
+          "ce_loss": 2.308219790458679,
+          "reg_loss": 0.5472240447998047,
+          "kl_loss": 39.27669334411621,
+          "token_accuracy": 0.4743303805589676,
+          "hidden_mse": 1.436950445175171
+        }
+      },
+      {
+        "epoch": 19,
+        "lr": 0.0003669685106158899,
+        "train": {
+          "loss": 35.76572989202609,
+          "ce_loss": 2.2020637108262178,
+          "reg_loss": 0.5408489707928554,
+          "kl_loss": 33.02281725938153,
+          "token_accuracy": 0.4966905192964396,
+          "hidden_mse": 1.4129891722065628
+        },
+        "val": {
+          "loss": 41.57336616516113,
+          "ce_loss": 2.3063241243362427,
+          "reg_loss": 0.5454512238502502,
+          "kl_loss": 38.72159194946289,
+          "token_accuracy": 0.474578395485878,
+          "hidden_mse": 1.43135005235672
+        }
+      },
+      {
+        "epoch": 20,
+        "lr": 0.0003250000000000001,
+        "train": {
+          "loss": 35.19267603394332,
+          "ce_loss": 2.1973822511685124,
+          "reg_loss": 0.5395351735649595,
+          "kl_loss": 32.45575853821578,
+          "token_accuracy": 0.4980759345422125,
+          "hidden_mse": 1.4088469766507483
+        },
+        "val": {
+          "loss": 40.92193412780762,
+          "ce_loss": 2.298986077308655,
+          "reg_loss": 0.5451322495937347,
+          "kl_loss": 38.077816009521484,
+          "token_accuracy": 0.47581847012043,
+          "hidden_mse": 1.4303163886070251
+        }
+      },
+      {
+        "epoch": 21,
+        "lr": 0.00028549663646838715,
+        "train": {
+          "loss": 34.68930139966831,
+          "ce_loss": 2.1925269570320274,
+          "reg_loss": 0.5385855011119964,
+          "kl_loss": 31.95818890128166,
+          "token_accuracy": 0.4987552116630943,
+          "hidden_mse": 1.4060888404299499
+        },
+        "val": {
+          "loss": 40.508344650268555,
+          "ce_loss": 2.2954227924346924,
+          "reg_loss": 0.5440295934677124,
+          "kl_loss": 37.66889190673828,
+          "token_accuracy": 0.4773065745830536,
+          "hidden_mse": 1.4269185066223145
+        }
+      },
+      {
+        "epoch": 22,
+        "lr": 0.000248891227138514,
+        "train": {
+          "loss": 34.174708919160686,
+          "ce_loss": 2.188521825583877,
+          "reg_loss": 0.5377524255946943,
+          "kl_loss": 31.448434611035,
+          "token_accuracy": 0.4995340144937965,
+          "hidden_mse": 1.4035184223940418
+        },
+        "val": {
+          "loss": 40.07368278503418,
+          "ce_loss": 2.291611671447754,
+          "reg_loss": 0.5430306792259216,
+          "kl_loss": 37.23904037475586,
+          "token_accuracy": 0.4765625298023224,
+          "hidden_mse": 1.4232606887817383
+        }
+      },
+      {
+        "epoch": 23,
+        "lr": 0.0002155848285351727,
+        "train": {
+          "loss": 33.75474298076265,
+          "ce_loss": 2.1839806274243982,
+          "reg_loss": 0.5368121585268883,
+          "kl_loss": 31.033950186079476,
+          "token_accuracy": 0.500055323930303,
+          "hidden_mse": 1.4006684661670854
+        },
+        "val": {
+          "loss": 39.802833557128906,
+          "ce_loss": 2.288662314414978,
+          "reg_loss": 0.5411940217018127,
+          "kl_loss": 36.972978591918945,
+          "token_accuracy": 0.4765625298023224,
+          "hidden_mse": 1.4178987741470337
+        }
+      },
+      {
+        "epoch": 24,
+        "lr": 0.00018594235253127373,
+        "train": {
+          "loss": 33.37879771335869,
+          "ce_loss": 2.1802262227246714,
+          "reg_loss": 0.5361186827823614,
+          "kl_loss": 30.66245281924108,
+          "token_accuracy": 0.5009099499435182,
+          "hidden_mse": 1.3986830802480126
+        },
+        "val": {
+          "loss": 39.15418815612793,
+          "ce_loss": 2.282405376434326,
+          "reg_loss": 0.5402885675430298,
+          "kl_loss": 36.33149337768555,
+          "token_accuracy": 0.479290708899498,
+          "hidden_mse": 1.4151034951210022
+        }
+      },
+      {
+        "epoch": 25,
+        "lr": 0.0001602885682970026,
+        "train": {
+          "loss": 33.025325823741355,
+          "ce_loss": 2.1782448291778564,
+          "reg_loss": 0.5355421103489627,
+          "kl_loss": 30.311538866371105,
+          "token_accuracy": 0.5013554295536818,
+          "hidden_mse": 1.396997487469084
+        },
+        "val": {
+          "loss": 39.05039024353027,
+          "ce_loss": 2.2839275598526,
+          "reg_loss": 0.5413951277732849,
+          "kl_loss": 36.225067138671875,
+          "token_accuracy": 0.4778026044368744,
+          "hidden_mse": 1.4185256361961365
+        }
+      },
+      {
+        "epoch": 26,
+        "lr": 0.00013890454406082956,
+        "train": {
+          "loss": 32.75066277327811,
+          "ce_loss": 2.175209218529379,
+          "reg_loss": 0.5351689678088875,
+          "kl_loss": 30.040284490889047,
+          "token_accuracy": 0.5019430857934769,
+          "hidden_mse": 1.3959231999269717
+        },
+        "val": {
+          "loss": 38.68088912963867,
+          "ce_loss": 2.277984142303467,
+          "reg_loss": 0.5405792891979218,
+          "kl_loss": 35.86232566833496,
+          "token_accuracy": 0.4800347536802292,
+          "hidden_mse": 1.4161982536315918
+        }
+      },
+      {
+        "epoch": 27,
+        "lr": 0.0001220245676671809,
+        "train": {
+          "loss": 32.499810735131526,
+          "ce_loss": 2.1734371170116837,
+          "reg_loss": 0.5347224568865102,
+          "kl_loss": 29.791651197299835,
+          "token_accuracy": 0.502074203483618,
+          "hidden_mse": 1.3946641577277215
+        },
+        "val": {
+          "loss": 38.75215721130371,
+          "ce_loss": 2.281271815299988,
+          "reg_loss": 0.539943128824234,
+          "kl_loss": 35.93094253540039,
+          "token_accuracy": 0.4820188730955124,
+          "hidden_mse": 1.4142112731933594
+        }
+      },
+      {
+        "epoch": 28,
+        "lr": 0.00010983357966978743,
+        "train": {
+          "loss": 32.266708847823416,
+          "ce_loss": 2.171196382516509,
+          "reg_loss": 0.5344381047661897,
+          "kl_loss": 29.561074348012355,
+          "token_accuracy": 0.5025354806025317,
+          "hidden_mse": 1.3938529984966206
+        },
+        "val": {
+          "loss": 38.423851013183594,
+          "ce_loss": 2.2775535583496094,
+          "reg_loss": 0.5397221148014069,
+          "kl_loss": 35.60657501220703,
+          "token_accuracy": 0.48053078353405,
+          "hidden_mse": 1.4136751890182495
+        }
+      },
+      {
+        "epoch": 29,
+        "lr": 0.00010246514708427697,
+        "train": {
+          "loss": 32.090537393169036,
+          "ce_loss": 2.1696449981373584,
+          "reg_loss": 0.5342126769624698,
+          "kl_loss": 29.386679789063276,
+          "token_accuracy": 0.5026571183067978,
+          "hidden_mse": 1.3932362339299196
+        },
+        "val": {
+          "loss": 38.362619400024414,
+          "ce_loss": 2.2748591899871826,
+          "reg_loss": 0.5391310751438141,
+          "kl_loss": 35.548627853393555,
+          "token_accuracy": 0.4815228432416916,
+          "hidden_mse": 1.411852240562439
+        }
+      },
+      {
+        "epoch": 30,
+        "lr": 0.0001,
+        "train": {
+          "loss": 31.97046615211827,
+          "ce_loss": 2.168649280147188,
+          "reg_loss": 0.5341285102686305,
+          "kl_loss": 29.267688423205332,
+          "token_accuracy": 0.5030852222138908,
+          "hidden_mse": 1.3930784486661292
+        },
+        "val": {
+          "loss": 38.23057174682617,
+          "ce_loss": 2.2754552364349365,
+          "reg_loss": 0.5390899181365967,
+          "kl_loss": 35.4160270690918,
+          "token_accuracy": 0.4809028059244156,
+          "hidden_mse": 1.4118940830230713
+        }
+      }
+    ]
+  },
+  "acceptance": {
+    "draft_tokens": 3,
+    "proposed": 293,
+    "accepted": 154,
+    "acceptance_rate": 0.5255972696245734,
+    "rounds": 99,
+    "tokens": 256,
+    "acceptance_length": 2.585858585858586,
+    "mean_accepted_draft_tokens": 1.5555555555555556,
+    "outputs_match": true
+  },
+  "benchmark": {
+    "prompt_tokens": 16,
+    "new_tokens": 64,
+    "num_prompts": 4,
+    "iters": 5,
+    "warmup": 1,
+    "target_only": {
+      "tokens_per_sec": 32.82719568022869,
+      "latency_ms_per_token": 30.462547265415196,
+      "total_time_s": 7.79841209994629
+    },
+    "eagle": {
+      "draft_tokens": 3,
+      "tokens_per_sec": 33.22920736240279,
+      "latency_ms_per_token": 30.094007031038927,
+      "speedup": 1.0122462998694775,
+      "outputs_match": true,
+      "proposed": 293,
+      "accepted": 154,
+      "acceptance_rate": 0.5255972696245734,
+      "rounds": 99,
+      "tokens": 256,
+      "acceptance_length": 2.585858585858586,
+      "mean_accepted_draft_tokens": 1.5555555555555556
+    },
+    "eagle_k_sweep": [
+      {
+        "draft_tokens": 3,
+        "tokens_per_sec": 33.22920736240279,
+        "latency_ms_per_token": 30.094007031038927,
+        "speedup": 1.0122462998694775,
+        "outputs_match": true,
+        "proposed": 293,
+        "accepted": 154,
+        "acceptance_rate": 0.5255972696245734,
+        "rounds": 99,
+        "tokens": 256,
+        "acceptance_length": 2.585858585858586,
+        "mean_accepted_draft_tokens": 1.5555555555555556
+      },
+      {
+        "draft_tokens": 4,
+        "tokens_per_sec": 29.028342457150497,
+        "latency_ms_per_token": 34.44909062500301,
+        "speedup": 0.8842772541376057,
+        "outputs_match": true,
+        "proposed": 349,
+        "accepted": 165,
+        "acceptance_rate": 0.47277936962750716,
+        "rounds": 90,
+        "tokens": 256,
+        "acceptance_length": 2.8444444444444446,
+        "mean_accepted_draft_tokens": 1.8333333333333333
+      },
+      {
+        "draft_tokens": 5,
+        "tokens_per_sec": 28.360438305000837,
+        "latency_ms_per_token": 35.26038593781777,
+        "speedup": 0.8639311923339796,
+        "outputs_match": true,
+        "proposed": 413,
+        "accepted": 169,
+        "acceptance_rate": 0.4092009685230024,
+        "rounds": 84,
+        "tokens": 256,
+        "acceptance_length": 3.0476190476190474,
+        "mean_accepted_draft_tokens": 2.011904761904762
+      }
+    ],
+    "draft_model_speculative": {
+      "available": true,
+      "checkpoint": "checkpoints/phase3/scaling/s1/best.pt",
+      "draft_params": 173824,
+      "draft_tokens": 3,
+      "tokens_per_sec": 25.200213729432033,
+      "latency_ms_per_token": 39.68220312481208,
+      "speedup": 0.7676627018313882,
+      "outputs_match": true,
+      "proposed": 335,
+      "accepted": 140,
+      "acceptance_rate": 0.417910447761194,
+      "rounds": 114,
+      "tokens": 256,
+      "acceptance_length": 2.245614035087719,
+      "mean_accepted_draft_tokens": 1.2280701754385965
+    }
+  },
+  "caveats": [
+    "The target is a tiny 4-layer/128-dim GPT (940,800 params) whose cached decode is dominated by Python/kernel-launch overhead on GPU; speculative speedup is therefore bounded by host dispatch rather than memory bandwidth.",
+    "The EAGLE draft head is a simplified 1-layer causal transformer that shares the target token embedding and lm_head; it is trained with teacher forcing on target hidden states using cross-entropy, smooth-L1 hidden-state regression, and KL distillation from the target's next-token distribution, with a single linear draft path (no tree attention or multi-layer draft).",
+    "Training used 5000 sequences of length 128 from data/phase2/clean/train.bin and validation used 64 sequences from data/phase2/clean/val.bin; this is above the suggested 200-500 sequence example because 500 sequences plateaued at ~31% one-step draft token accuracy, while more data improved it to ~48%. Benchmark prompts are held-out windows from data/phase2/clean/val.bin.",
+    "Acceptance and speedup are measured with greedy decoding (temperature 0) on 4 prompts x 64 new tokens, median of 5 iterations after 1 warmup iteration(s); GPU timings may vary under shared load.",
+    "The draft head checkpoint is gitignored; the results JSON is the committed artifact and can be regenerated with `PYTHONPATH=src python -m tiny_llm.eagle`."
+  ]
+}

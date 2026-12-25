@@ -1,0 +1,3134 @@
+{
+  "verdict": "Real computer-use loop (Playwright + RapidOCR + qwen3:1.7b): 6/8 tasks solved (75.0%), mean 3.12 steps, 6.86s LLM/step, 1.61s OCR/step; DOM-oracle baseline 6/8 (75.0%); no-op 0/8 (0.0%); random-click 2/8 (25.0%); OCR text exact match 96.2%, CER 0.038, target detection 100.0%.",
+  "summary": {
+    "num_tasks": 8,
+    "llm_model": "qwen3:1.7b",
+    "llm_warmup_s": 0.0,
+    "llm_ocr_successes": 6,
+    "llm_ocr_success_rate": 0.75,
+    "llm_ocr_mean_steps": 3.125,
+    "llm_ocr_total_steps": 25,
+    "llm_ocr_mean_step_latency_s": 8.7668525639968,
+    "llm_ocr_median_step_latency_s": 8.188447399996221,
+    "llm_ocr_p95_step_latency_s": 12.022182359965516,
+    "llm_ocr_mean_ocr_latency_s": 1.6078388199955225,
+    "llm_ocr_mean_llm_latency_s": 6.859080760008656,
+    "llm_ocr_median_llm_latency_s": 6.402493799920194,
+    "llm_ocr_p95_llm_latency_s": 8.966520260018296,
+    "llm_ocr_parse_failure_rate": 0.0,
+    "llm_ocr_mean_total_latency_s": 27.396439799995278,
+    "llm_ocr_max_load_duration_s": 0.040558723,
+    "llm_ocr_total_eval_count": 379,
+    "dom_oracle_successes": 6,
+    "dom_oracle_success_rate": 0.75,
+    "dom_oracle_mean_steps": 3.875,
+    "dom_oracle_mean_llm_latency_s": 7.313722025790822,
+    "dom_oracle_parse_failure_rate": 0.0,
+    "noop_successes": 0,
+    "noop_success_rate": 0.0,
+    "random_successes": 2,
+    "random_success_rate": 0.25,
+    "random_mean_steps": 1.875,
+    "ocr_text_exact_match_rate": 0.9615384615384616,
+    "ocr_text_mean_cer": 0.038461538461538464,
+    "ocr_mean_latency_s": 7.36252537999535,
+    "ocr_median_latency_s": 6.674884750042111,
+    "ocr_p95_latency_s": 12.712872294976838,
+    "ocr_mean_boxes_per_screen": 13.7,
+    "ocr_num_screens": 10,
+    "ocr_num_text_elements": 104,
+    "ocr_target_detection_rate": 1.0,
+    "ocr_target_detection_hits": 11,
+    "ocr_target_detection_total": 11,
+    "total_runtime_s": 706.2337206000229,
+    "pass_runtimes_s": {
+      "ocr_accuracy_noop_random_pass": 240.43145549995825,
+      "llm_ocr_dom_oracle_pass": 465.8022651000647
+    }
+  },
+  "config": {
+    "seed": 1337,
+    "llm_model": "qwen3:1.7b",
+    "llm_seed": 42,
+    "num_predict": 96,
+    "ollama_url": "http://127.0.0.1:11434",
+    "chrome_path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "headless": true,
+    "viewport": [
+      800,
+      600
+    ],
+    "max_steps": 8,
+    "random_max_steps": 2,
+    "task_ids": [
+      "click_button",
+      "fill_form",
+      "select_item",
+      "navigate",
+      "toggle_checkbox",
+      "scroll_click",
+      "search_type",
+      "nav_then_click"
+    ],
+    "skip_llm": true,
+    "skip_dom_oracle": true,
+    "skip_random": false,
+    "skip_noop": false,
+    "skip_ocr_accuracy": false,
+    "screenshot_dir": null,
+    "reuse_results_path": null,
+    "merged_from": [
+      "reports/phase11_computer_use_results.json",
+      "C:/Users/rohan/.capy/work/phase11_cu_scratch/llm_only.json"
+    ]
+  },
+  "browser": {
+    "available": true,
+    "blocked": false,
+    "error": null,
+    "engine": "playwright_system_chrome",
+    "chrome_path": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "headless": true,
+    "viewport": [
+      800,
+      600
+    ]
+  },
+  "tasks": [
+    {
+      "id": "click_button",
+      "category": "click",
+      "goal": "Click the button labeled 'Export Report'.",
+      "start_path": "/buttons",
+      "max_steps": 8,
+      "verify_js": "window.__state.clicked === 'Export Report'",
+      "target_texts": [
+        "Export Report"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 11.567053300095722,
+          "actions": [
+            {
+              "action": "click",
+              "x": 240,
+              "y": 242
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 5.805930300033651,
+          "actions": [
+            {
+              "action": "click",
+              "x": 239,
+              "y": 242
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.0966625000583008,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": true,
+          "steps_used": 2,
+          "stopped_reason": "verified",
+          "total_latency_s": 9.75741449999623,
+          "actions": [
+            {
+              "action": "click",
+              "x": 88,
+              "y": 242
+            },
+            {
+              "action": "click",
+              "x": 240,
+              "y": 242
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fill_form",
+      "category": "form",
+      "goal": "Enter ada@example.com in the Email address field and click the Subscribe button.",
+      "start_path": "/form",
+      "max_steps": 8,
+      "verify_js": "document.getElementById('email').value.trim() === 'ada@example.com' && window.__state.submitted === true",
+      "target_texts": [
+        "Email address",
+        "Subscribe"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": false,
+          "steps_used": 8,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 66.80860180000309,
+          "actions": [
+            {
+              "action": "click",
+              "x": 94,
+              "y": 190
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            },
+            {
+              "action": "click",
+              "x": 134,
+              "y": 190
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            },
+            {
+              "action": "click",
+              "x": 94,
+              "y": 240
+            },
+            {
+              "action": "click",
+              "x": 134,
+              "y": 190
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            },
+            {
+              "action": "click",
+              "x": 94,
+              "y": 310
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": false,
+          "steps_used": 8,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 54.95144059997983,
+          "actions": [
+            {
+              "action": "click",
+              "x": 400,
+              "y": 190
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            },
+            {
+              "action": "click",
+              "x": 400,
+              "y": 190
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            },
+            {
+              "action": "click",
+              "x": 400,
+              "y": 310
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            },
+            {
+              "action": "type",
+              "text": "ada@example.com"
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.09138509992044419,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": false,
+          "steps_used": 2,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 9.445132300024852,
+          "actions": [
+            {
+              "action": "click",
+              "x": 203,
+              "y": 310
+            },
+            {
+              "action": "click",
+              "x": 84,
+              "y": 310
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "select_item",
+      "category": "list",
+      "goal": "Select 'Banana' from the fruit list.",
+      "start_path": "/list",
+      "max_steps": 8,
+      "verify_js": "window.__state.selected === 'Banana'",
+      "target_texts": [
+        "Banana"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 8.401029699947685,
+          "actions": [
+            {
+              "action": "click",
+              "x": 75,
+              "y": 284
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": true,
+          "steps_used": 2,
+          "stopped_reason": "verified",
+          "total_latency_s": 15.121895499993116,
+          "actions": [
+            {
+              "action": "click",
+              "x": 184,
+              "y": 232
+            },
+            {
+              "action": "click",
+              "x": 184,
+              "y": 284
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.0385362000670284,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": false,
+          "steps_used": 2,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 10.268195500015281,
+          "actions": [
+            {
+              "action": "click",
+              "x": 364,
+              "y": 82
+            },
+            {
+              "action": "done"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "navigate",
+      "category": "navigation",
+      "goal": "Go to the Settings page.",
+      "start_path": "/",
+      "max_steps": 8,
+      "verify_js": "location.pathname === '/settings'",
+      "target_texts": [
+        "Settings"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 8.447428199928254,
+          "actions": [
+            {
+              "action": "click",
+              "x": 264,
+              "y": 84
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 4.811106099979952,
+          "actions": [
+            {
+              "action": "click",
+              "x": 265,
+              "y": 82
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.07463200006168336,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": false,
+          "steps_used": 2,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 12.224552299943753,
+          "actions": [
+            {
+              "action": "click",
+              "x": 178,
+              "y": 220
+            },
+            {
+              "action": "click",
+              "x": 108,
+              "y": 28
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "toggle_checkbox",
+      "category": "checkbox",
+      "goal": "Turn on the Dark mode checkbox.",
+      "start_path": "/toggle",
+      "max_steps": 8,
+      "verify_js": "document.getElementById('dark-mode').checked === true",
+      "target_texts": [
+        "Dark mode"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 7.05008179997094,
+          "actions": [
+            {
+              "action": "click",
+              "x": 306,
+              "y": 238
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 5.463903099996969,
+          "actions": [
+            {
+              "action": "click",
+              "x": 290,
+              "y": 240
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.03386550000868738,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": true,
+          "steps_used": 1,
+          "stopped_reason": "verified",
+          "total_latency_s": 5.971925700083375,
+          "actions": [
+            {
+              "action": "click",
+              "x": 306,
+              "y": 238
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "scroll_click",
+      "category": "scroll",
+      "goal": "Scroll down and click the 'Confirm Order' button.",
+      "start_path": "/scroll",
+      "max_steps": 8,
+      "verify_js": "window.__state.clicked === 'Confirm Order'",
+      "target_texts": [
+        "Confirm Order"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": true,
+          "steps_used": 3,
+          "stopped_reason": "verified",
+          "total_latency_s": 39.241072200005874,
+          "actions": [
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "click",
+              "x": 102,
+              "y": 511
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": true,
+          "steps_used": 8,
+          "stopped_reason": "verified",
+          "total_latency_s": 75.42835099995136,
+          "actions": [
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "scroll",
+              "dy": 500
+            },
+            {
+              "action": "click",
+              "x": 101,
+              "y": 510
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.04133809998165816,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": false,
+          "steps_used": 2,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 15.987808299949393,
+          "actions": [
+            {
+              "action": "click",
+              "x": 134,
+              "y": 308
+            },
+            {
+              "action": "click",
+              "x": 116,
+              "y": 364
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "search_type",
+      "category": "type",
+      "goal": "Type 'quantum' into the Search products field and click the Search button.",
+      "start_path": "/search",
+      "max_steps": 8,
+      "verify_js": "document.getElementById('search').value.trim() === 'quantum' && window.__state.searched === true",
+      "target_texts": [
+        "Search products",
+        "Search"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": false,
+          "steps_used": 8,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 62.18081930000335,
+          "actions": [
+            {
+              "action": "click",
+              "x": 102,
+              "y": 242
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "click",
+              "x": 154,
+              "y": 242
+            },
+            {
+              "action": "click",
+              "x": 154,
+              "y": 242
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": false,
+          "steps_used": 8,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 56.1834834999172,
+          "actions": [
+            {
+              "action": "click",
+              "x": 154,
+              "y": 242
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            },
+            {
+              "action": "click",
+              "x": 154,
+              "y": 242
+            },
+            {
+              "action": "click",
+              "x": 154,
+              "y": 242
+            },
+            {
+              "action": "type",
+              "text": "quantum"
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.057904799934476614,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": false,
+          "steps_used": 2,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 11.120895000058226,
+          "actions": [
+            {
+              "action": "click",
+              "x": 264,
+              "y": 83
+            },
+            {
+              "action": "click",
+              "x": 140,
+              "y": 191
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nav_then_click",
+      "category": "navigation_click",
+      "goal": "Go to the Billing page, then click the 'Download Invoice' button.",
+      "start_path": "/",
+      "max_steps": 8,
+      "verify_js": "location.pathname === '/billing' && window.__state.clicked === 'Download Invoice'",
+      "target_texts": [
+        "Billing",
+        "Download Invoice"
+      ],
+      "results": {
+        "llm_ocr": {
+          "success": true,
+          "steps_used": 2,
+          "stopped_reason": "verified",
+          "total_latency_s": 15.47543210000731,
+          "actions": [
+            {
+              "action": "click",
+              "x": 454,
+              "y": 83
+            },
+            {
+              "action": "click",
+              "x": 115,
+              "y": 240
+            }
+          ]
+        },
+        "dom_oracle": {
+          "success": true,
+          "steps_used": 2,
+          "stopped_reason": "verified",
+          "total_latency_s": 17.449495800072327,
+          "actions": [
+            {
+              "action": "click",
+              "x": 454,
+              "y": 82
+            },
+            {
+              "action": "click",
+              "x": 115,
+              "y": 242
+            }
+          ]
+        },
+        "noop": {
+          "success": false,
+          "steps_used": 1,
+          "stopped_reason": "done_unverified",
+          "total_latency_s": 0.028095500078052282,
+          "actions": [
+            {
+              "action": "done"
+            }
+          ]
+        },
+        "random": {
+          "success": false,
+          "steps_used": 2,
+          "stopped_reason": "max_steps",
+          "total_latency_s": 13.703610599972308,
+          "actions": [
+            {
+              "action": "click",
+              "x": 57,
+              "y": 154
+            },
+            {
+              "action": "click",
+              "x": 50,
+              "y": 260
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "baselines": {
+    "llm_ocr": {
+      "available": true,
+      "blocked": false,
+      "error": null,
+      "summary": {
+        "num_tasks": 8,
+        "successes": 6,
+        "success_rate": 0.75,
+        "mean_steps": 3.125,
+        "total_steps": 25,
+        "mean_step_latency_s": 8.7668525639968,
+        "median_step_latency_s": 8.188447399996221,
+        "p95_step_latency_s": 12.022182359965516,
+        "mean_ocr_latency_s": 1.6078388199955225,
+        "mean_llm_latency_s": 6.859080760008656,
+        "median_llm_latency_s": 6.402493799920194,
+        "p95_llm_latency_s": 8.966520260018296,
+        "parse_failure_rate": 0.0,
+        "mean_total_latency_s": 27.396439799995278,
+        "total_latency_s": 219.17151839996222,
+        "available": true,
+        "blocked": false,
+        "error": null,
+        "model": "qwen3:1.7b",
+        "max_load_duration_s": 0.040558723,
+        "total_eval_count": 379,
+        "llm_calls": 25,
+        "llm_errors": 0
+      },
+      "episodes": [
+        {
+          "task_id": "click_button",
+          "goal": "Click the button labeled 'Export Report'.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 11.567053300095722,
+          "final_url": "http://127.0.0.1:59590/buttons",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 240,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":240,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 14,
+              "ocr_latency_s": 2.1995112999575213,
+              "llm_latency_s": 8.869225300033577,
+              "action_latency_s": 0.19814550003502518,
+              "step_latency_s": 11.567030200036243,
+              "verified": true,
+              "result": "clicked at (240, 242)"
+            }
+          ]
+        },
+        {
+          "task_id": "fill_form",
+          "goal": "Enter ada@example.com in the Email address field and click the Subscribe button.",
+          "success": false,
+          "steps_used": 8,
+          "max_steps": 8,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 66.80860180000309,
+          "final_url": "http://127.0.0.1:59590/form",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 94,
+                "y": 190
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":94\",\"y\":190}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 1.9498645999701694,
+              "llm_latency_s": 6.781688500079326,
+              "action_latency_s": 0.1874591000378132,
+              "step_latency_s": 8.980041800066829,
+              "verified": false,
+              "result": "clicked at (94, 190)"
+            },
+            {
+              "step": 2,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 1.369257599930279,
+              "llm_latency_s": 6.402493799920194,
+              "action_latency_s": 0.37385099998209625,
+              "step_latency_s": 8.188447399996221,
+              "verified": false,
+              "result": "typed 15 characters"
+            },
+            {
+              "step": 3,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 134,
+                "y": 190
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":134,\"y\":190}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 1.3873572999145836,
+              "llm_latency_s": 5.830692799994722,
+              "action_latency_s": 0.19978799996897578,
+              "step_latency_s": 7.454680599970743,
+              "verified": false,
+              "result": "clicked at (134, 190)"
+            },
+            {
+              "step": 4,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 1.2970081000821665,
+              "llm_latency_s": 5.802795899915509,
+              "action_latency_s": 0.367532099946402,
+              "step_latency_s": 7.510682899970561,
+              "verified": false,
+              "result": "typed 15 characters"
+            },
+            {
+              "step": 5,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 94,
+                "y": 240
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":94\",\"y\":240}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 1.2149996999651194,
+              "llm_latency_s": 6.215665000025183,
+              "action_latency_s": 0.1937661999836564,
+              "step_latency_s": 7.676723700016737,
+              "verified": false,
+              "result": "clicked at (94, 240)"
+            },
+            {
+              "step": 6,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 134,
+                "y": 190
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":134,\"y\":190}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 0.978586700046435,
+              "llm_latency_s": 6.406149000045843,
+              "action_latency_s": 0.19034050009213388,
+              "step_latency_s": 7.622937400010414,
+              "verified": false,
+              "result": "clicked at (134, 190)"
+            },
+            {
+              "step": 7,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 1.025780800031498,
+              "llm_latency_s": 8.071320499991998,
+              "action_latency_s": 0.3602594000985846,
+              "step_latency_s": 9.499884100048803,
+              "verified": false,
+              "result": "typed 15 characters"
+            },
+            {
+              "step": 8,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 94,
+                "y": 310
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":94,\"y\":310}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 1.257372200023383,
+              "llm_latency_s": 8.367820200044662,
+              "action_latency_s": 0.20049570000264794,
+              "step_latency_s": 9.875149399973452,
+              "verified": false,
+              "result": "clicked at (94, 310)"
+            }
+          ]
+        },
+        {
+          "task_id": "select_item",
+          "goal": "Select 'Banana' from the fruit list.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 8.401029699947685,
+          "final_url": "http://127.0.0.1:59590/list",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 75,
+                "y": 284
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":75,\"y\":284}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 15,
+              "ocr_latency_s": 1.7852764999261126,
+              "llm_latency_s": 6.375576700083911,
+              "action_latency_s": 0.19085550005547702,
+              "step_latency_s": 8.401024199905805,
+              "verified": true,
+              "result": "clicked at (75, 284)"
+            }
+          ]
+        },
+        {
+          "task_id": "navigate",
+          "goal": "Go to the Settings page.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 8.447428199928254,
+          "final_url": "http://127.0.0.1:59590/settings",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 264,
+                "y": 84
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":264,\"y\":84}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 10,
+              "ocr_latency_s": 1.7446801000041887,
+              "llm_latency_s": 6.45636149996426,
+              "action_latency_s": 0.20002590003423393,
+              "step_latency_s": 8.447422699886374,
+              "verified": true,
+              "result": "clicked at (264, 84)"
+            }
+          ]
+        },
+        {
+          "task_id": "toggle_checkbox",
+          "goal": "Turn on the Dark mode checkbox.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 7.05008179997094,
+          "final_url": "http://127.0.0.1:59590/toggle",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 306,
+                "y": 238
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":306,\"y\":238}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.5873149000108242,
+              "llm_latency_s": 5.226822800002992,
+              "action_latency_s": 0.1921481000026688,
+              "step_latency_s": 7.050074900034815,
+              "verified": true,
+              "result": "clicked at (306, 238)"
+            }
+          ]
+        },
+        {
+          "task_id": "scroll_click",
+          "goal": "Scroll down and click the 'Confirm Order' button.",
+          "success": true,
+          "steps_used": 3,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 39.241072200005874,
+          "final_url": "http://127.0.0.1:59590/scroll",
+          "steps": [
+            {
+              "step": 1,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 21,
+              "ocr_latency_s": 2.728596600005403,
+              "llm_latency_s": 8.990844000014476,
+              "action_latency_s": 0.35797939996700734,
+              "step_latency_s": 12.135970399947837,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 2,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 2.785302500007674,
+              "llm_latency_s": 13.604740099981427,
+              "action_latency_s": 0.3687566000735387,
+              "step_latency_s": 16.814483299967833,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 3,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 102,
+                "y": 511
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":102,\"y\":511}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 1.8100400000112131,
+              "llm_latency_s": 8.206379700102843,
+              "action_latency_s": 0.2029209000756964,
+              "step_latency_s": 10.290597799932584,
+              "verified": true,
+              "result": "clicked at (102, 511)"
+            }
+          ]
+        },
+        {
+          "task_id": "search_type",
+          "goal": "Type 'quantum' into the Search products field and click the Search button.",
+          "success": false,
+          "steps_used": 8,
+          "max_steps": 8,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 62.18081930000335,
+          "final_url": "http://127.0.0.1:59590/search",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 102,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":102,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.3806479999329895,
+              "llm_latency_s": 5.6028614999959245,
+              "action_latency_s": 0.1888664000434801,
+              "step_latency_s": 7.2184782000258565,
+              "verified": false,
+              "result": "clicked at (102, 242)"
+            },
+            {
+              "step": 2,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.5929147000424564,
+              "llm_latency_s": 5.1068477999651805,
+              "action_latency_s": 0.24562719999812543,
+              "step_latency_s": 6.993236200069077,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 3,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.1815789999673143,
+              "llm_latency_s": 5.90870329993777,
+              "action_latency_s": 0.24390839994885027,
+              "step_latency_s": 7.3868852000450715,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 4,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.4278204999864101,
+              "llm_latency_s": 6.85693100001663,
+              "action_latency_s": 0.24548740009777248,
+              "step_latency_s": 8.584106299909763,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 5,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.6771985000232235,
+              "llm_latency_s": 5.8407449999358505,
+              "action_latency_s": 0.24638399994000793,
+              "step_latency_s": 7.812275300035253,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 6,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 154,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":154,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.5800823000026867,
+              "llm_latency_s": 5.395146399969235,
+              "action_latency_s": 0.19752809999044985,
+              "step_latency_s": 7.227320600068197,
+              "verified": false,
+              "result": "clicked at (154, 242)"
+            },
+            {
+              "step": 7,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 154,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":154,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.6779939000261948,
+              "llm_latency_s": 6.650434700073674,
+              "action_latency_s": 0.19163499993737787,
+              "step_latency_s": 8.570206500007771,
+              "verified": false,
+              "result": "clicked at (154, 242)"
+            },
+            {
+              "step": 8,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.2233246000250801,
+              "llm_latency_s": 6.875331100076437,
+              "action_latency_s": 0.24614030006341636,
+              "step_latency_s": 8.388234399957582,
+              "verified": false,
+              "result": "typed 7 characters"
+            }
+          ]
+        },
+        {
+          "task_id": "nav_then_click",
+          "goal": "Go to the Billing page, then click the 'Download Invoice' button.",
+          "success": true,
+          "steps_used": 2,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 15.47543210000731,
+          "final_url": "http://127.0.0.1:59590/billing",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 454,
+                "y": 83
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":454,\"y\":83}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 10,
+              "ocr_latency_s": 1.4020551999565214,
+              "llm_latency_s": 5.802419300074689,
+              "action_latency_s": 0.2026135999476537,
+              "step_latency_s": 7.465326500008814,
+              "verified": false,
+              "result": "clicked at (454, 83)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 115,
+                "y": 240
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":115,\"y\":240}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 1.9314049000386149,
+              "llm_latency_s": 5.8290230999700725,
+              "action_latency_s": 0.198359000030905,
+              "step_latency_s": 8.010094100027345,
+              "verified": true,
+              "result": "clicked at (115, 240)"
+            }
+          ]
+        }
+      ]
+    },
+    "dom_oracle": {
+      "available": true,
+      "blocked": false,
+      "error": null,
+      "summary": {
+        "num_tasks": 8,
+        "successes": 6,
+        "success_rate": 0.75,
+        "mean_steps": 3.875,
+        "total_steps": 31,
+        "mean_step_latency_s": 7.587593287094346,
+        "median_step_latency_s": 7.783366299932823,
+        "p95_step_latency_s": 10.629893250006717,
+        "mean_ocr_latency_s": 0.0,
+        "mean_llm_latency_s": 7.313722025790822,
+        "median_llm_latency_s": 7.415302400011569,
+        "p95_llm_latency_s": 10.347850649966858,
+        "parse_failure_rate": 0.0,
+        "mean_total_latency_s": 29.40195073749055,
+        "total_latency_s": 235.2156058999244,
+        "available": true,
+        "blocked": false,
+        "error": null
+      },
+      "episodes": [
+        {
+          "task_id": "click_button",
+          "goal": "Click the button labeled 'Export Report'.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 5.805930300033651,
+          "final_url": "http://127.0.0.1:59590/buttons",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 239,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":239,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.61233859998174,
+              "action_latency_s": 0.18555049994029105,
+              "step_latency_s": 5.805922799976543,
+              "verified": true,
+              "result": "clicked at (239, 242)"
+            }
+          ]
+        },
+        {
+          "task_id": "fill_form",
+          "goal": "Enter ada@example.com in the Email address field and click the Subscribe button.",
+          "success": false,
+          "steps_used": 8,
+          "max_steps": 8,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 54.95144059997983,
+          "final_url": "http://127.0.0.1:59590/form",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 400,
+                "y": 190
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":400,\"y\":190}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 6.028300500009209,
+              "action_latency_s": 0.1979738000081852,
+              "step_latency_s": 6.235027099959552,
+              "verified": false,
+              "result": "clicked at (400, 190)"
+            },
+            {
+              "step": 2,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.775598699925467,
+              "action_latency_s": 0.3668591999448836,
+              "step_latency_s": 6.149489999981597,
+              "verified": false,
+              "result": "typed 15 characters"
+            },
+            {
+              "step": 3,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 400,
+                "y": 190
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":400,\"y\":190}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 6.673610799945891,
+              "action_latency_s": 0.18484060000628233,
+              "step_latency_s": 6.864152300055139,
+              "verified": false,
+              "result": "clicked at (400, 190)"
+            },
+            {
+              "step": 4,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.5305661000311375,
+              "action_latency_s": 0.36535100010223687,
+              "step_latency_s": 5.901408800040372,
+              "verified": false,
+              "result": "typed 15 characters"
+            },
+            {
+              "step": 5,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 7.439144099946134,
+              "action_latency_s": 0.35838840005453676,
+              "step_latency_s": 7.807657600031234,
+              "verified": false,
+              "result": "typed 15 characters"
+            },
+            {
+              "step": 6,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 400,
+                "y": 310
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":400,\"y\":310}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 7.697548700030893,
+              "action_latency_s": 0.19948219996877015,
+              "step_latency_s": 7.905839500017464,
+              "verified": false,
+              "result": "clicked at (400, 310)"
+            },
+            {
+              "step": 7,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.924833199940622,
+              "action_latency_s": 0.37032330001238734,
+              "step_latency_s": 6.304437099955976,
+              "verified": false,
+              "result": "typed 15 characters"
+            },
+            {
+              "step": 8,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "ada@example.com"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"ada@example.com\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 7.415302400011569,
+              "action_latency_s": 0.3612392999930307,
+              "step_latency_s": 7.783366299932823,
+              "verified": false,
+              "result": "typed 15 characters"
+            }
+          ]
+        },
+        {
+          "task_id": "select_item",
+          "goal": "Select 'Banana' from the fruit list.",
+          "success": true,
+          "steps_used": 2,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 15.121895499993116,
+          "final_url": "http://127.0.0.1:59590/list",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 184,
+                "y": 232
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":184,\"y\":232}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 14,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 6.123509300057776,
+              "action_latency_s": 0.19449619995430112,
+              "step_latency_s": 6.331124700023793,
+              "verified": false,
+              "result": "clicked at (184, 232)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 184,
+                "y": 284
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":184,\"y\":284}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 14,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 8.592871999950148,
+              "action_latency_s": 0.1917397000361234,
+              "step_latency_s": 8.790758899995126,
+              "verified": true,
+              "result": "clicked at (184, 284)"
+            }
+          ]
+        },
+        {
+          "task_id": "navigate",
+          "goal": "Go to the Settings page.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 4.811106099979952,
+          "final_url": "http://127.0.0.1:59590/settings",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 265,
+                "y": 82
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":265,\"y\":82}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 9,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 4.609991199919023,
+              "action_latency_s": 0.19214599998667836,
+              "step_latency_s": 4.811100200051442,
+              "verified": true,
+              "result": "clicked at (265, 82)"
+            }
+          ]
+        },
+        {
+          "task_id": "toggle_checkbox",
+          "goal": "Turn on the Dark mode checkbox.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 5.463903099996969,
+          "final_url": "http://127.0.0.1:59590/toggle",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 290,
+                "y": 240
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":290,\"y\":240}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 14,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.258350599906407,
+              "action_latency_s": 0.1972617000574246,
+              "step_latency_s": 5.463893500040285,
+              "verified": true,
+              "result": "clicked at (290, 240)"
+            }
+          ]
+        },
+        {
+          "task_id": "scroll_click",
+          "goal": "Scroll down and click the 'Confirm Order' button.",
+          "success": true,
+          "steps_used": 8,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 75.42835099995136,
+          "final_url": "http://127.0.0.1:59590/scroll",
+          "steps": [
+            {
+              "step": 1,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 22,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 9.17830619995948,
+              "action_latency_s": 0.36934229999314994,
+              "step_latency_s": 9.56017209996935,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 2,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 8.220009900047444,
+              "action_latency_s": 0.36332470003981143,
+              "step_latency_s": 8.589183599920943,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 3,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 8.231378099997528,
+              "action_latency_s": 0.35781519999727607,
+              "step_latency_s": 8.595233000000007,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 4,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 8.223096999921836,
+              "action_latency_s": 0.3626295999856666,
+              "step_latency_s": 8.59162939991802,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 5,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 10.394887899979949,
+              "action_latency_s": 0.36602990003302693,
+              "step_latency_s": 10.76796019996982,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 6,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 8.261309099965729,
+              "action_latency_s": 0.3569747000001371,
+              "step_latency_s": 8.628432199941017,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 7,
+              "action": "scroll",
+              "executed": {
+                "action": "scroll",
+                "dy": 500
+              },
+              "raw_response": "{\"action\":\"scroll\",\"dy\":500}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 9.830951999989338,
+              "action_latency_s": 0.36764439998660237,
+              "step_latency_s": 10.203867399948649,
+              "verified": false,
+              "result": "scrolled 500"
+            },
+            {
+              "step": 8,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 101,
+                "y": 510
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":101,\"y\":510}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 18,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 10.300813399953768,
+              "action_latency_s": 0.18502810003701597,
+              "step_latency_s": 10.491826300043613,
+              "verified": true,
+              "result": "clicked at (101, 510)"
+            }
+          ]
+        },
+        {
+          "task_id": "search_type",
+          "goal": "Type 'quantum' into the Search products field and click the Search button.",
+          "success": false,
+          "steps_used": 8,
+          "max_steps": 8,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 56.1834834999172,
+          "final_url": "http://127.0.0.1:59590/search",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 154,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":154,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.211037199944258,
+              "action_latency_s": 0.19352249999064952,
+              "step_latency_s": 5.41531660000328,
+              "verified": false,
+              "result": "clicked at (154, 242)"
+            },
+            {
+              "step": 2,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.119846599991433,
+              "action_latency_s": 0.2435701999347657,
+              "step_latency_s": 5.370048200013116,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 3,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 6.351800000062212,
+              "action_latency_s": 0.2315894999774173,
+              "step_latency_s": 6.587507199961692,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 4,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 6.568743700045161,
+              "action_latency_s": 0.23368539998773485,
+              "step_latency_s": 6.807758999988437,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 5,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 7.763936899951659,
+              "action_latency_s": 0.24114749999716878,
+              "step_latency_s": 8.01224920002278,
+              "verified": false,
+              "result": "typed 7 characters"
+            },
+            {
+              "step": 6,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 154,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":154,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 5.379680200014263,
+              "action_latency_s": 0.19153690000530332,
+              "step_latency_s": 5.577334200032055,
+              "verified": false,
+              "result": "clicked at (154, 242)"
+            },
+            {
+              "step": 7,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 154,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":154,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 6.6376318000257015,
+              "action_latency_s": 0.18979790003504604,
+              "step_latency_s": 6.831952800042927,
+              "verified": false,
+              "result": "clicked at (154, 242)"
+            },
+            {
+              "step": 8,
+              "action": "type",
+              "executed": {
+                "action": "type",
+                "text": "quantum"
+              },
+              "raw_response": "{\"action\":\"type\",\"text\":\"quantum\"}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 11.331323400023393,
+              "action_latency_s": 0.243440099991858,
+              "step_latency_s": 11.581262600026093,
+              "verified": false,
+              "result": "typed 7 characters"
+            }
+          ]
+        },
+        {
+          "task_id": "nav_then_click",
+          "goal": "Go to the Billing page, then click the 'Download Invoice' button.",
+          "success": true,
+          "steps_used": 2,
+          "max_steps": 8,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 17.449495800072327,
+          "final_url": "http://127.0.0.1:59590/billing",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 454,
+                "y": 82
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":454,\"y\":82}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 9,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 9.038083099992946,
+              "action_latency_s": 0.2042854999890551,
+              "step_latency_s": 9.253416000050493,
+              "verified": false,
+              "result": "clicked at (454, 82)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 115,
+                "y": 242
+              },
+              "raw_response": "{\"action\":\"click\",\"x\":115,\"y\":242}",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 11,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 8.000580099993385,
+              "action_latency_s": 0.18791560002136976,
+              "step_latency_s": 8.196063100011088,
+              "verified": true,
+              "result": "clicked at (115, 242)"
+            }
+          ]
+        }
+      ]
+    },
+    "noop": {
+      "available": true,
+      "blocked": false,
+      "error": null,
+      "summary": {
+        "num_tasks": 8,
+        "successes": 0,
+        "success_rate": 0.0,
+        "mean_steps": 1.0,
+        "total_steps": 8,
+        "mean_step_latency_s": 0.05778611250570975,
+        "median_step_latency_s": 0.049612300063017756,
+        "p95_step_latency_s": 0.09477125498233363,
+        "mean_ocr_latency_s": 0.0,
+        "mean_llm_latency_s": 0.0,
+        "median_llm_latency_s": 0.0,
+        "p95_llm_latency_s": 0.0,
+        "parse_failure_rate": 0.0,
+        "mean_total_latency_s": 0.0578024625137914,
+        "total_latency_s": 0.4624197001103312,
+        "available": true,
+        "blocked": false,
+        "error": null
+      },
+      "episodes": [
+        {
+          "task_id": "click_button",
+          "goal": "Click the button labeled 'Export Report'.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.0966625000583008,
+          "final_url": "http://127.0.0.1:63814/buttons",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 2.500019036233425e-06,
+              "step_latency_s": 0.0966033999575302,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "fill_form",
+          "goal": "Enter ada@example.com in the Email address field and click the Subscribe button.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.09138509992044419,
+          "final_url": "http://127.0.0.1:63814/form",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 2.200016751885414e-06,
+              "step_latency_s": 0.09136870002839714,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "select_item",
+          "goal": "Select 'Banana' from the fruit list.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.0385362000670284,
+          "final_url": "http://127.0.0.1:63814/list",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 1.400010660290718e-06,
+              "step_latency_s": 0.03852760000154376,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "navigate",
+          "goal": "Go to the Settings page.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.07463200006168336,
+          "final_url": "http://127.0.0.1:63814/",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 1.300009898841381e-06,
+              "step_latency_s": 0.07462279999163002,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "toggle_checkbox",
+          "goal": "Turn on the Dark mode checkbox.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.03386550000868738,
+          "final_url": "http://127.0.0.1:63814/toggle",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 1.00000761449337e-06,
+              "step_latency_s": 0.03385559993330389,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "scroll_click",
+          "goal": "Scroll down and click the 'Confirm Order' button.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.04133809998165816,
+          "final_url": "http://127.0.0.1:63814/scroll",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 9.00006853044033e-07,
+              "step_latency_s": 0.041328800027258694,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "search_type",
+          "goal": "Type 'quantum' into the Search products field and click the Search button.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.057904799934476614,
+          "final_url": "http://127.0.0.1:63814/search",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 9.00006853044033e-07,
+              "step_latency_s": 0.05789580009877682,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "nav_then_click",
+          "goal": "Go to the Billing page, then click the 'Download Invoice' button.",
+          "success": false,
+          "steps_used": 1,
+          "max_steps": 8,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 0.028095500078052282,
+          "final_url": "http://127.0.0.1:63814/",
+          "steps": [
+            {
+              "step": 1,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 0,
+              "ocr_latency_s": 0.0,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 9.00006853044033e-07,
+              "step_latency_s": 0.028086200007237494,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        }
+      ]
+    },
+    "random": {
+      "available": true,
+      "blocked": false,
+      "error": null,
+      "summary": {
+        "num_tasks": 8,
+        "successes": 2,
+        "success_rate": 0.25,
+        "mean_steps": 1.875,
+        "total_steps": 15,
+        "mean_step_latency_s": 5.898622906665938,
+        "median_step_latency_s": 5.751813500071876,
+        "p95_step_latency_s": 7.98572461004369,
+        "mean_ocr_latency_s": 5.133568380012488,
+        "mean_llm_latency_s": 0.0,
+        "median_llm_latency_s": 0.0,
+        "p95_llm_latency_s": 0.0,
+        "parse_failure_rate": 0.0,
+        "mean_total_latency_s": 11.059941775005427,
+        "total_latency_s": 88.47953420004342,
+        "available": true,
+        "blocked": false,
+        "error": null
+      },
+      "episodes": [
+        {
+          "task_id": "click_button",
+          "goal": "Click the button labeled 'Export Report'.",
+          "success": true,
+          "steps_used": 2,
+          "max_steps": 2,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 9.75741449999623,
+          "final_url": "http://127.0.0.1:63814/buttons",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 88,
+                "y": 242
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 14,
+              "ocr_latency_s": 3.072115599992685,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.6089159999974072,
+              "step_latency_s": 4.006991899921559,
+              "verified": false,
+              "result": "clicked at (88, 242)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 240,
+                "y": 242
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 14,
+              "ocr_latency_s": 5.2722353000426665,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.23561490001156926,
+              "step_latency_s": 5.750402500038035,
+              "verified": true,
+              "result": "clicked at (240, 242)"
+            }
+          ]
+        },
+        {
+          "task_id": "fill_form",
+          "goal": "Enter ada@example.com in the Email address field and click the Subscribe button.",
+          "success": false,
+          "steps_used": 2,
+          "max_steps": 2,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 9.445132300024852,
+          "final_url": "http://127.0.0.1:63814/form",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 203,
+                "y": 310
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 3.638437299989164,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.21007729996927083,
+              "step_latency_s": 4.327792400028557,
+              "verified": false,
+              "result": "clicked at (203, 310)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 84,
+                "y": 310
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 13,
+              "ocr_latency_s": 4.383959500002675,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.42618619999848306,
+              "step_latency_s": 5.117316100047901,
+              "verified": false,
+              "result": "clicked at (84, 310)"
+            }
+          ]
+        },
+        {
+          "task_id": "select_item",
+          "goal": "Select 'Banana' from the fruit list.",
+          "success": false,
+          "steps_used": 2,
+          "max_steps": 2,
+          "stopped_reason": "done_unverified",
+          "policy_error": null,
+          "total_latency_s": 10.268195500015281,
+          "final_url": "http://127.0.0.1:63814/help",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 364,
+                "y": 82
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 15,
+              "ocr_latency_s": 4.398870600038208,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.574214700027369,
+              "step_latency_s": 5.377092399983667,
+              "verified": false,
+              "result": "clicked at (364, 82)"
+            },
+            {
+              "step": 2,
+              "action": "done",
+              "executed": {
+                "action": "done"
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 9,
+              "ocr_latency_s": 4.610314199933782,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 1.300009898841381e-06,
+              "step_latency_s": 4.8910879999166355,
+              "verified": false,
+              "result": "done"
+            }
+          ]
+        },
+        {
+          "task_id": "navigate",
+          "goal": "Go to the Settings page.",
+          "success": false,
+          "steps_used": 2,
+          "max_steps": 2,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 12.224552299943753,
+          "final_url": "http://127.0.0.1:63814/",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 178,
+                "y": 220
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 10,
+              "ocr_latency_s": 5.641500899917446,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.4106602999381721,
+              "step_latency_s": 6.472720599966124,
+              "verified": false,
+              "result": "clicked at (178, 220)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 108,
+                "y": 28
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 10,
+              "ocr_latency_s": 5.208726900047623,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.2771468000719324,
+              "step_latency_s": 5.751813500071876,
+              "verified": false,
+              "result": "clicked at (108, 28)"
+            }
+          ]
+        },
+        {
+          "task_id": "toggle_checkbox",
+          "goal": "Turn on the Dark mode checkbox.",
+          "success": true,
+          "steps_used": 1,
+          "max_steps": 2,
+          "stopped_reason": "verified",
+          "policy_error": null,
+          "total_latency_s": 5.971925700083375,
+          "final_url": "http://127.0.0.1:63814/toggle",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 306,
+                "y": 238
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 4.985323300003074,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.35168600000906736,
+              "step_latency_s": 5.971913399989717,
+              "verified": true,
+              "result": "clicked at (306, 238)"
+            }
+          ]
+        },
+        {
+          "task_id": "scroll_click",
+          "goal": "Scroll down and click the 'Confirm Order' button.",
+          "success": false,
+          "steps_used": 2,
+          "max_steps": 2,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 15.987808299949393,
+          "final_url": "http://127.0.0.1:63814/scroll",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 134,
+                "y": 308
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 21,
+              "ocr_latency_s": 7.544649300049059,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.22306950006168336,
+              "step_latency_s": 8.01432009995915,
+              "verified": false,
+              "result": "clicked at (134, 308)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 116,
+                "y": 364
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 21,
+              "ocr_latency_s": 7.4660023000324145,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.27884759998414665,
+              "step_latency_s": 7.973469400079921,
+              "verified": false,
+              "result": "clicked at (116, 364)"
+            }
+          ]
+        },
+        {
+          "task_id": "search_type",
+          "goal": "Type 'quantum' into the Search products field and click the Search button.",
+          "success": false,
+          "steps_used": 2,
+          "max_steps": 2,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 11.120895000058226,
+          "final_url": "http://127.0.0.1:63814/settings",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 264,
+                "y": 83
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 12,
+              "ocr_latency_s": 4.611614200053737,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.2558614999288693,
+              "step_latency_s": 5.335551399970427,
+              "verified": false,
+              "result": "clicked at (264, 83)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 140,
+                "y": 191
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 9,
+              "ocr_latency_s": 4.3072075000964105,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.26000639994163066,
+              "step_latency_s": 5.785279299947433,
+              "verified": false,
+              "result": "clicked at (140, 191)"
+            }
+          ]
+        },
+        {
+          "task_id": "nav_then_click",
+          "goal": "Go to the Billing page, then click the 'Download Invoice' button.",
+          "success": false,
+          "steps_used": 2,
+          "max_steps": 2,
+          "stopped_reason": "max_steps",
+          "policy_error": null,
+          "total_latency_s": 13.703610599972308,
+          "final_url": "http://127.0.0.1:63814/",
+          "steps": [
+            {
+              "step": 1,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 57,
+                "y": 154
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 10,
+              "ocr_latency_s": 5.181308600003831,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.26315080001950264,
+              "step_latency_s": 5.9146262999856845,
+              "verified": false,
+              "result": "clicked at (57, 154)"
+            },
+            {
+              "step": 2,
+              "action": "click",
+              "executed": {
+                "action": "click",
+                "x": 50,
+                "y": 260
+              },
+              "raw_response": "",
+              "parse_ok": true,
+              "error": null,
+              "num_elements": 10,
+              "ocr_latency_s": 6.681260199984536,
+              "llm_latency_s": 0.0,
+              "action_latency_s": 0.5414314999943599,
+              "step_latency_s": 7.788966300082393,
+              "verified": false,
+              "result": "clicked at (50, 260)"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ocr_accuracy": {
+    "available": true,
+    "blocked": false,
+    "error": null,
+    "engine": "rapidocr_onnxruntime",
+    "num_tasks": 8,
+    "num_screens": 10,
+    "overall": {
+      "n": 104,
+      "exact_match_rate": 0.9615384615384616,
+      "mean_cer": 0.038461538461538464,
+      "mean_ocr_latency_s": 7.36252537999535,
+      "median_ocr_latency_s": 6.674884750042111,
+      "p95_ocr_latency_s": 12.712872294976838,
+      "mean_boxes_per_screen": 13.7
+    },
+    "target_detection": {
+      "total": 11,
+      "hits": 11,
+      "rate": 1.0
+    },
+    "per_task": [
+      {
+        "task_id": "click_button",
+        "screens": [
+          {
+            "path": "/buttons",
+            "num_boxes": 14,
+            "ocr_latency_s": 8.789971299935132,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Actions",
+              "Choose an action below.",
+              "Save Draft",
+              "Export Report",
+              "Delete All",
+              "Print",
+              "Share",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 1.0,
+        "text_mean_cer": 0.0,
+        "num_dom_elements": 13,
+        "target_detected": {
+          "Export Report": true
+        }
+      },
+      {
+        "task_id": "fill_form",
+        "screens": [
+          {
+            "path": "/form",
+            "num_boxes": 13,
+            "ocr_latency_s": 6.1182754000183195,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Newsletter",
+              "Subscribe to the newsletter.",
+              "Email address",
+              "Full name",
+              "Subscribe",
+              "Reset",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 1.0,
+        "text_mean_cer": 0.0,
+        "num_dom_elements": 12,
+        "target_detected": {
+          "Email address": true,
+          "Subscribe": true
+        }
+      },
+      {
+        "task_id": "select_item",
+        "screens": [
+          {
+            "path": "/list",
+            "num_boxes": 15,
+            "ocr_latency_s": 3.5238628999795765,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Fruit List",
+              "Pick one item from the fruit list.",
+              "Apple",
+              "Banana",
+              "Cherry",
+              "Date",
+              "Elderberry",
+              "Fig",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 1.0,
+        "text_mean_cer": 0.0,
+        "num_dom_elements": 14,
+        "target_detected": {
+          "Banana": true
+        }
+      },
+      {
+        "task_id": "navigate",
+        "screens": [
+          {
+            "path": "/",
+            "num_boxes": 10,
+            "ocr_latency_s": 7.345957199926488,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Home",
+              "Welcome to the Task Console demo application.",
+              "Use the navigation bar to open a page.",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 1.0,
+        "text_mean_cer": 0.0,
+        "num_dom_elements": 9,
+        "target_detected": {
+          "Settings": true
+        }
+      },
+      {
+        "task_id": "toggle_checkbox",
+        "screens": [
+          {
+            "path": "/toggle",
+            "num_boxes": 12,
+            "ocr_latency_s": 6.149948900099844,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Preferences",
+              "Update your preferences.",
+              "Remember me",
+              "Dark mode",
+              "Newsletter",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 0.7857142857142857,
+        "text_mean_cer": 0.21428571428571427,
+        "num_dom_elements": 14,
+        "target_detected": {
+          "Dark mode": true
+        }
+      },
+      {
+        "task_id": "scroll_click",
+        "screens": [
+          {
+            "path": "/scroll",
+            "num_boxes": 21,
+            "ocr_latency_s": 11.06943220004905,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Checkout",
+              "Order summary: 2 items.",
+              "Shipping: standard delivery.",
+              "Payment: card ending 4242.",
+              "Estimated arrival: Friday.",
+              "Packing: gift wrap included.",
+              "Courier: local express.",
+              "Reference: order 1042.",
+              "Support: help@example.com.",
+              "Warehouse: north depot.",
+              "Tracking: available after dispatch.",
+              "Returns: 30 day window.",
+              "Warranty: 12 months.",
+              "Discount: none applied.",
+              "Tax: included in total."
+            ]
+          },
+          {
+            "path": "/scroll#scrolled",
+            "num_boxes": 18,
+            "ocr_latency_s": 14.057505099917762,
+            "texts": [
+              "Returns: 30 day window.",
+              "Warranty: 12 months.",
+              "Discount: none applied.",
+              "Tax: included in total.",
+              "Currency: US dollars.",
+              "Invoice: sent by email.",
+              "Delivery notes: leave at door.",
+              "Priority: standard.",
+              "Batch: 2026 spring.",
+              "Quality check: passed.",
+              "Items: notebook and pen set.",
+              "Weight: 0.8 kilograms.",
+              "Dimensions: 22 by 15 centimeters.",
+              "Insurance: included.",
+              "Signature: not required.",
+              "Review: five stars welcome.",
+              "Confirm Order",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 0.9545454545454546,
+        "text_mean_cer": 0.045454545454545456,
+        "num_dom_elements": 22,
+        "target_detected": {
+          "Confirm Order": true
+        }
+      },
+      {
+        "task_id": "search_type",
+        "screens": [
+          {
+            "path": "/search",
+            "num_boxes": 12,
+            "ocr_latency_s": 4.459089300013147,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Catalog Search",
+              "Search the product catalog.",
+              "Search products",
+              "Search",
+              "Clear",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 1.0,
+        "text_mean_cer": 0.0,
+        "num_dom_elements": 11,
+        "target_detected": {
+          "Search products": true,
+          "Search": true
+        }
+      },
+      {
+        "task_id": "nav_then_click",
+        "screens": [
+          {
+            "path": "/",
+            "num_boxes": 10,
+            "ocr_latency_s": 4.911390900029801,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Home",
+              "Welcome to the Task Console demo application.",
+              "Use the navigation bar to open a page.",
+              "Ready"
+            ]
+          },
+          {
+            "path": "/billing",
+            "num_boxes": 12,
+            "ocr_latency_s": 7.199820599984378,
+            "texts": [
+              "Task Console",
+              "Home",
+              "Profile",
+              "Settings",
+              "Help",
+              "Billing",
+              "Billing",
+              "Manage your invoices and payments.",
+              "Download Invoice",
+              "Pay Now",
+              "Cancel Plan",
+              "Ready"
+            ]
+          }
+        ],
+        "text_exact_match_rate": 1.0,
+        "text_mean_cer": 0.0,
+        "num_dom_elements": 9,
+        "target_detected": {
+          "Billing": true,
+          "Download Invoice": true
+        }
+      }
+    ]
+  },
+  "caveats": [
+    "Tasks run against a local self-contained HTML/JS app served by Python http.server on 127.0.0.1, not real websites; DOM state (clicked flag, input value, URL, checkbox) is the success oracle.",
+    "The OCR policy observes only screenshot pixels through RapidOCR text boxes (text + center coordinates); the DOM-oracle baseline uses the same LLM policy with DOM text + bounding boxes instead of OCR, so it measures the cost of OCR errors and is not a deployable policy.",
+    "RapidOCR (PP-OCRv3 ONNX) runs on CPU on a shared machine that was under heavy load from other agents during the run; OCR latency and step latency are noisy and should be read as upper bounds.",
+    "LLM policy is Ollama qwen3:1.7b with think=false, temperature 0, seed 42, num_predict 96; single deterministic run over 8 tasks without confidence intervals.",
+    "Random-click baseline picks a random OCR element center (10% chance to stop per step) and never types or scrolls; it runs with max_steps=2 to bound OCR cost. No-op baseline always replies done.",
+    "Screenshots are captured at device_scale_factor=1 (CSS pixels); map_screenshot_to_viewport scales screenshot pixels to viewport pixels and clamps to bounds, so non-1.0 scale factors are handled but not exercised by the default run.",
+    "OCR accuracy compares OCR boxes whose centers fall inside each visible DOM element's bounding box against that element's normalized text (exact match and character error rate); target detection checks whether each task's target label appears in OCR text on the initial screen (plus a scrolled or destination screen where the task defines one).",
+    "The LLM OCR policy and DOM-oracle baseline ran in a separate LLM-only pass (same tasks, seed, viewport, and code) and were merged with the OCR-accuracy/no-op/random pass; the two passes ran at different times under different shared-machine load, so OCR latency differs (1.61s/step in the LLM pass vs 7.36s/screen in the OCR-accuracy pass).",
+    "The LLM policy parser leniently repairs a stray quote after numeric x/y/dy values; 1 of 25 LLM OCR steps (raw '{\"action\":\"click\",\"x\":94\",\"y\":190}') was repaired this way, so the reported parse failure rate is 0.0% after repair.",
+    "Earlier full-run attempts were blocked by Ollama model-load timeouts and evictions under shared-machine contention (other agents loading qwen3:4b/qwen3:1.7b on the same Ollama instance); the final LLM pass ran with qwen3:1.7b loaded on GPU (max load duration 0.04s during the pass).",
+    "The LLM OCR policy and DOM-oracle baseline both fail fill_form and search_type: the model clicks the text field again after typing (or keeps typing) instead of clicking the submit/search button, appending text and exceeding max_steps=8; the DOM oracle fails fill_form by clicking the Full name field instead of Email address."
+  ]
+}

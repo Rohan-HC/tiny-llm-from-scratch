@@ -1,0 +1,423 @@
+Phase 11 Kubernetes deployment evidence
+captured_at_utc: 2026-12-24T18:03:15Z
+namespace: tiny-llm
+deployment: tiny-llm-gateway
+service: tiny-llm-gateway
+
+=== nodes ===
+$ kubectl get nodes -o wide
+NAME                    STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                     CONTAINER-RUNTIME
+desktop-control-plane   Ready    control-plane   185d   v1.34.3   172.20.0.4    <none>        Debian GNU/Linux 12 (bookworm)   6.6.87.2-microsoft-standard-WSL2   containerd://2.2.0
+
+=== all resources ===
+$ kubectl get all -n tiny-llm -o wide
+NAME                                    READY   STATUS    RESTARTS   AGE     IP            NODE                    NOMINATED NODE   READINESS GATES
+pod/tiny-llm-gateway-7c7cd56975-bhhkz   1/1     Running   0          3m13s   10.244.0.58   desktop-control-plane   <none>           <none>
+pod/tiny-llm-gateway-7c7cd56975-mkhv8   1/1     Running   0          3m1s    10.244.0.59   desktop-control-plane   <none>           <none>
+pod/tiny-llm-gateway-7c7cd56975-xp4ss   1/1     Running   0          2m49s   10.244.0.60   desktop-control-plane   <none>           <none>
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE    SELECTOR
+service/tiny-llm-gateway   ClusterIP   10.96.162.232   <none>        80/TCP    167m   app=tiny-llm-gateway
+
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES           SELECTOR
+deployment.apps/tiny-llm-gateway   3/3     3            3           167m   gateway      tiny-llm:1.0.0   app=tiny-llm-gateway
+
+NAME                                          DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES           SELECTOR
+replicaset.apps/tiny-llm-gateway-5bd698857b   0         0         0       61m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=5bd698857b
+replicaset.apps/tiny-llm-gateway-67c88c9979   0         0         0       14m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=67c88c9979
+replicaset.apps/tiny-llm-gateway-6987f7d9d7   0         0         0       4m9s    gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=6987f7d9d7
+replicaset.apps/tiny-llm-gateway-6c4d94b8ff   0         0         0       22m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=6c4d94b8ff
+replicaset.apps/tiny-llm-gateway-777bf7d57c   0         0         0       41m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=777bf7d57c
+replicaset.apps/tiny-llm-gateway-7c7cd56975   3         3         3       4m46s   gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=7c7cd56975
+
+NAME                                                   REFERENCE                     TARGETS                                     MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/tiny-llm-gateway   Deployment/tiny-llm-gateway   cpu: <unknown>/70%, memory: <unknown>/80%   2         10        3          167m
+
+=== pods ===
+$ kubectl get pods -n tiny-llm -o wide
+NAME                                READY   STATUS    RESTARTS   AGE     IP            NODE                    NOMINATED NODE   READINESS GATES
+tiny-llm-gateway-7c7cd56975-bhhkz   1/1     Running   0          3m17s   10.244.0.58   desktop-control-plane   <none>           <none>
+tiny-llm-gateway-7c7cd56975-mkhv8   1/1     Running   0          3m5s    10.244.0.59   desktop-control-plane   <none>           <none>
+tiny-llm-gateway-7c7cd56975-xp4ss   1/1     Running   0          2m53s   10.244.0.60   desktop-control-plane   <none>           <none>
+
+=== deployment, replicasets, service, hpa ===
+$ kubectl get deploy,rs,svc,hpa -n tiny-llm -o wide
+NAME                               READY   UP-TO-DATE   AVAILABLE   AGE    CONTAINERS   IMAGES           SELECTOR
+deployment.apps/tiny-llm-gateway   3/3     3            3           167m   gateway      tiny-llm:1.0.0   app=tiny-llm-gateway
+
+NAME                                          DESIRED   CURRENT   READY   AGE     CONTAINERS   IMAGES           SELECTOR
+replicaset.apps/tiny-llm-gateway-5bd698857b   0         0         0       61m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=5bd698857b
+replicaset.apps/tiny-llm-gateway-67c88c9979   0         0         0       14m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=67c88c9979
+replicaset.apps/tiny-llm-gateway-6987f7d9d7   0         0         0       4m17s   gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=6987f7d9d7
+replicaset.apps/tiny-llm-gateway-6c4d94b8ff   0         0         0       22m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=6c4d94b8ff
+replicaset.apps/tiny-llm-gateway-777bf7d57c   0         0         0       41m     gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=777bf7d57c
+replicaset.apps/tiny-llm-gateway-7c7cd56975   3         3         3       4m54s   gateway      tiny-llm:1.0.0   app=tiny-llm-gateway,pod-template-hash=7c7cd56975
+
+NAME                       TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE    SELECTOR
+service/tiny-llm-gateway   ClusterIP   10.96.162.232   <none>        80/TCP    167m   app=tiny-llm-gateway
+
+NAME                                                   REFERENCE                     TARGETS                                     MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/tiny-llm-gateway   Deployment/tiny-llm-gateway   cpu: <unknown>/70%, memory: <unknown>/80%   2         10        3          167m
+
+=== rollout history ===
+$ kubectl rollout history deployment/tiny-llm-gateway -n tiny-llm
+deployment.apps/tiny-llm-gateway 
+REVISION  CHANGE-CAUSE
+9         <none>
+11        <none>
+13        <none>
+14        <none>
+16        <none>
+17        <none>
+
+=== events ===
+$ kubectl get events -n tiny-llm --sort-by=.lastTimestamp
+LAST SEEN   TYPE      REASON                    OBJECT                                     MESSAGE
+60m         Warning   Unhealthy                 pod/tiny-llm-gateway-78654fbd99-dlq4t      Readiness probe failed: Get "http://10.244.0.20:8000/health": dial tcp 10.244.0.20:8000: connect: connection refused
+60m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-78654fbd99     Created pod: tiny-llm-gateway-78654fbd99-5pcgf
+60m         Normal    Scheduled                 pod/tiny-llm-gateway-78654fbd99-5pcgf      Successfully assigned tiny-llm/tiny-llm-gateway-78654fbd99-5pcgf to desktop-control-plane
+60m         Normal    Created                   pod/tiny-llm-gateway-78654fbd99-5pcgf      Created container: gateway
+60m         Normal    Pulled                    pod/tiny-llm-gateway-78654fbd99-5pcgf      Container image "tiny-llm:1.0.0" already present on machine
+60m         Normal    Started                   pod/tiny-llm-gateway-78654fbd99-5pcgf      Started container gateway
+59m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-kc4hg
+59m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-78654fbd99     Created pod: tiny-llm-gateway-78654fbd99-x29fq
+59m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-kc4hg      Stopping container gateway
+59m         Normal    Scheduled                 pod/tiny-llm-gateway-78654fbd99-x29fq      Successfully assigned tiny-llm/tiny-llm-gateway-78654fbd99-x29fq to desktop-control-plane
+59m         Normal    Pulled                    pod/tiny-llm-gateway-78654fbd99-x29fq      Container image "tiny-llm:1.0.0" already present on machine
+59m         Normal    Started                   pod/tiny-llm-gateway-78654fbd99-x29fq      Started container gateway
+59m         Normal    Created                   pod/tiny-llm-gateway-78654fbd99-x29fq      Created container: gateway
+59m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-zmbhd
+59m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-zmbhd      Stopping container gateway
+59m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-78654fbd99     Created pod: tiny-llm-gateway-78654fbd99-2ldw7
+59m         Normal    Scheduled                 pod/tiny-llm-gateway-78654fbd99-2ldw7      Successfully assigned tiny-llm/tiny-llm-gateway-78654fbd99-2ldw7 to desktop-control-plane
+59m         Normal    Created                   pod/tiny-llm-gateway-78654fbd99-2ldw7      Created container: gateway
+59m         Normal    Pulled                    pod/tiny-llm-gateway-78654fbd99-2ldw7      Container image "tiny-llm:1.0.0" already present on machine
+59m         Normal    Started                   pod/tiny-llm-gateway-78654fbd99-2ldw7      Started container gateway
+59m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-8hqdn
+59m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-8hqdn      Stopping container gateway
+43m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-lcxfc
+43m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-lcxfc      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-lcxfc to desktop-control-plane
+43m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-lcxfc      Created container: gateway
+43m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-lcxfc      Started container gateway
+43m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-lcxfc      Container image "tiny-llm:1.0.0" already present on machine
+42m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled down replica set tiny-llm-gateway-78654fbd99 from 3 to 2
+42m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-d6tvt
+42m         Normal    Killing                   pod/tiny-llm-gateway-78654fbd99-2ldw7      Stopping container gateway
+42m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-78654fbd99     Deleted pod: tiny-llm-gateway-78654fbd99-2ldw7
+42m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-d6tvt      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-d6tvt to desktop-control-plane
+42m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-d6tvt      Created container: gateway
+42m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-d6tvt      Started container gateway
+42m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-d6tvt      Container image "tiny-llm:1.0.0" already present on machine
+42m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-78654fbd99     Deleted pod: tiny-llm-gateway-78654fbd99-x29fq
+42m         Normal    Killing                   pod/tiny-llm-gateway-78654fbd99-x29fq      Stopping container gateway
+42m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-88r8h      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-88r8h to desktop-control-plane
+42m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-88r8h
+42m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled down replica set tiny-llm-gateway-78654fbd99 from 2 to 1
+42m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-88r8h      Started container gateway
+42m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-88r8h      Container image "tiny-llm:1.0.0" already present on machine
+42m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-88r8h      Created container: gateway
+42m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-78654fbd99     Deleted pod: tiny-llm-gateway-78654fbd99-5pcgf
+42m         Normal    Killing                   pod/tiny-llm-gateway-78654fbd99-5pcgf      Stopping container gateway
+42m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled down replica set tiny-llm-gateway-78654fbd99 from 1 to 0
+41m         Normal    Scheduled                 pod/tiny-llm-gateway-777bf7d57c-ldm2w      Successfully assigned tiny-llm/tiny-llm-gateway-777bf7d57c-ldm2w to desktop-control-plane
+41m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled up replica set tiny-llm-gateway-777bf7d57c from 0 to 1
+41m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-777bf7d57c     Created pod: tiny-llm-gateway-777bf7d57c-ldm2w
+41m         Normal    Started                   pod/tiny-llm-gateway-777bf7d57c-ldm2w      Started container gateway
+41m         Normal    Created                   pod/tiny-llm-gateway-777bf7d57c-ldm2w      Created container: gateway
+41m         Normal    Pulled                    pod/tiny-llm-gateway-777bf7d57c-ldm2w      Container image "tiny-llm:1.0.0" already present on machine
+41m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-d6tvt      Stopping container gateway
+41m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled up replica set tiny-llm-gateway-777bf7d57c from 1 to 2
+41m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-d6tvt
+41m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled down replica set tiny-llm-gateway-5bd698857b from 3 to 2
+41m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-777bf7d57c     Created pod: tiny-llm-gateway-777bf7d57c-gg4pd
+41m         Normal    Scheduled                 pod/tiny-llm-gateway-777bf7d57c-gg4pd      Successfully assigned tiny-llm/tiny-llm-gateway-777bf7d57c-gg4pd to desktop-control-plane
+41m         Normal    Started                   pod/tiny-llm-gateway-777bf7d57c-gg4pd      Started container gateway
+41m         Normal    Created                   pod/tiny-llm-gateway-777bf7d57c-gg4pd      Created container: gateway
+41m         Normal    Pulled                    pod/tiny-llm-gateway-777bf7d57c-gg4pd      Container image "tiny-llm:1.0.0" already present on machine
+40m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-lcxfc
+40m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-lcxfc      Stopping container gateway
+40m         Normal    Scheduled                 pod/tiny-llm-gateway-777bf7d57c-rlggz      Successfully assigned tiny-llm/tiny-llm-gateway-777bf7d57c-rlggz to desktop-control-plane
+40m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-777bf7d57c     Created pod: tiny-llm-gateway-777bf7d57c-rlggz
+40m         Normal    Created                   pod/tiny-llm-gateway-777bf7d57c-rlggz      Created container: gateway
+40m         Normal    Started                   pod/tiny-llm-gateway-777bf7d57c-rlggz      Started container gateway
+40m         Normal    Pulled                    pod/tiny-llm-gateway-777bf7d57c-rlggz      Container image "tiny-llm:1.0.0" already present on machine
+40m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-88r8h      Stopping container gateway
+40m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-88r8h
+26m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-4mlvw      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-4mlvw to desktop-control-plane
+26m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-4mlvw
+26m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-4mlvw      Created container: gateway
+26m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-4mlvw      Container image "tiny-llm:1.0.0" already present on machine
+26m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-4mlvw      Started container gateway
+25m         Warning   Unhealthy                 pod/tiny-llm-gateway-5bd698857b-4mlvw      Readiness probe failed: Get "http://10.244.0.37:8000/health": dial tcp 10.244.0.37:8000: connect: connection refused
+25m         Normal    Killing                   pod/tiny-llm-gateway-777bf7d57c-rlggz      Stopping container gateway
+25m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled down replica set tiny-llm-gateway-777bf7d57c from 3 to 2
+25m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-f9jgr      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-f9jgr to desktop-control-plane
+25m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-f9jgr
+25m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-777bf7d57c     Deleted pod: tiny-llm-gateway-777bf7d57c-rlggz
+25m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled up replica set tiny-llm-gateway-5bd698857b from 1 to 2
+25m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-f9jgr      Started container gateway
+25m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-f9jgr      Container image "tiny-llm:1.0.0" already present on machine
+25m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-f9jgr      Created container: gateway
+25m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-777bf7d57c     Deleted pod: tiny-llm-gateway-777bf7d57c-ldm2w
+25m         Normal    Killing                   pod/tiny-llm-gateway-777bf7d57c-ldm2w      Stopping container gateway
+25m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled down replica set tiny-llm-gateway-777bf7d57c from 2 to 1
+25m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-bx9w2      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-bx9w2 to desktop-control-plane
+25m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-bx9w2
+25m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled up replica set tiny-llm-gateway-5bd698857b from 2 to 3
+25m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-bx9w2      Created container: gateway
+25m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-bx9w2      Container image "tiny-llm:1.0.0" already present on machine
+25m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-bx9w2      Started container gateway
+25m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled down replica set tiny-llm-gateway-777bf7d57c from 1 to 0
+25m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-777bf7d57c     Deleted pod: tiny-llm-gateway-777bf7d57c-gg4pd
+25m         Normal    Killing                   pod/tiny-llm-gateway-777bf7d57c-gg4pd      Stopping container gateway
+22m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled up replica set tiny-llm-gateway-6c4d94b8ff from 0 to 1
+22m         Normal    Scheduled                 pod/tiny-llm-gateway-6c4d94b8ff-v26xj      Successfully assigned tiny-llm/tiny-llm-gateway-6c4d94b8ff-v26xj to desktop-control-plane
+22m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-6c4d94b8ff     Created pod: tiny-llm-gateway-6c4d94b8ff-v26xj
+22m         Normal    Pulled                    pod/tiny-llm-gateway-6c4d94b8ff-v26xj      Container image "tiny-llm:1.0.0" already present on machine
+22m         Normal    Created                   pod/tiny-llm-gateway-6c4d94b8ff-v26xj      Created container: gateway
+22m         Normal    Started                   pod/tiny-llm-gateway-6c4d94b8ff-v26xj      Started container gateway
+22m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-f9jgr      Stopping container gateway
+22m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-6c4d94b8ff     Created pod: tiny-llm-gateway-6c4d94b8ff-psdgp
+22m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-f9jgr
+22m         Normal    Scheduled                 pod/tiny-llm-gateway-6c4d94b8ff-psdgp      Successfully assigned tiny-llm/tiny-llm-gateway-6c4d94b8ff-psdgp to desktop-control-plane
+22m         Normal    Pulled                    pod/tiny-llm-gateway-6c4d94b8ff-psdgp      Container image "tiny-llm:1.0.0" already present on machine
+22m         Normal    Started                   pod/tiny-llm-gateway-6c4d94b8ff-psdgp      Started container gateway
+22m         Normal    Created                   pod/tiny-llm-gateway-6c4d94b8ff-psdgp      Created container: gateway
+22m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-6c4d94b8ff     Created pod: tiny-llm-gateway-6c4d94b8ff-lmkc6
+22m         Normal    Scheduled                 pod/tiny-llm-gateway-6c4d94b8ff-lmkc6      Successfully assigned tiny-llm/tiny-llm-gateway-6c4d94b8ff-lmkc6 to desktop-control-plane
+22m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-bx9w2      Stopping container gateway
+22m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-bx9w2
+22m         Normal    Pulled                    pod/tiny-llm-gateway-6c4d94b8ff-lmkc6      Container image "tiny-llm:1.0.0" already present on machine
+22m         Normal    Created                   pod/tiny-llm-gateway-6c4d94b8ff-lmkc6      Created container: gateway
+22m         Normal    Started                   pod/tiny-llm-gateway-6c4d94b8ff-lmkc6      Started container gateway
+22m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-4mlvw      Stopping container gateway
+22m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-4mlvw
+22m         Warning   Unhealthy                 pod/tiny-llm-gateway-5bd698857b-f9jgr      Readiness probe failed: Get "http://10.244.0.38:8000/health": dial tcp 10.244.0.38:8000: connect: connection refused
+15m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-jdsl2
+15m         Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                Scaled up replica set tiny-llm-gateway-5bd698857b from 0 to 1
+15m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-jdsl2      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-jdsl2 to desktop-control-plane
+15m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-jdsl2      Container image "tiny-llm:1.0.0" already present on machine
+15m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-jdsl2      Created container: gateway
+15m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-jdsl2      Started container gateway
+15m         Normal    Killing                   pod/tiny-llm-gateway-6c4d94b8ff-psdgp      Stopping container gateway
+15m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-f2t2k      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-f2t2k to desktop-control-plane
+15m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-f2t2k      Container image "tiny-llm:1.0.0" already present on machine
+15m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-f2t2k      Created container: gateway
+15m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-f2t2k      Started container gateway
+15m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-f2t2k
+15m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-6c4d94b8ff     Deleted pod: tiny-llm-gateway-6c4d94b8ff-psdgp
+14m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-brml5
+14m         Normal    Killing                   pod/tiny-llm-gateway-6c4d94b8ff-v26xj      Stopping container gateway
+14m         Normal    Started                   pod/tiny-llm-gateway-5bd698857b-brml5      Started container gateway
+14m         Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-brml5      Container image "tiny-llm:1.0.0" already present on machine
+14m         Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-brml5      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-brml5 to desktop-control-plane
+14m         Normal    Created                   pod/tiny-llm-gateway-5bd698857b-brml5      Created container: gateway
+14m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-6c4d94b8ff     Deleted pod: tiny-llm-gateway-6c4d94b8ff-v26xj
+14m         Normal    Killing                   pod/tiny-llm-gateway-6c4d94b8ff-lmkc6      Stopping container gateway
+14m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-6c4d94b8ff     Deleted pod: tiny-llm-gateway-6c4d94b8ff-lmkc6
+14m         Normal    Pulled                    pod/tiny-llm-gateway-67c88c9979-z4ck8      Container image "tiny-llm:1.0.0" already present on machine
+14m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-67c88c9979     Created pod: tiny-llm-gateway-67c88c9979-z4ck8
+14m         Normal    Created                   pod/tiny-llm-gateway-67c88c9979-z4ck8      Created container: gateway
+14m         Normal    Scheduled                 pod/tiny-llm-gateway-67c88c9979-z4ck8      Successfully assigned tiny-llm/tiny-llm-gateway-67c88c9979-z4ck8 to desktop-control-plane
+14m         Normal    Started                   pod/tiny-llm-gateway-67c88c9979-z4ck8      Started container gateway
+14m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-67c88c9979     Created pod: tiny-llm-gateway-67c88c9979-65msl
+14m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-jdsl2
+14m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-jdsl2      Stopping container gateway
+14m         Normal    Scheduled                 pod/tiny-llm-gateway-67c88c9979-65msl      Successfully assigned tiny-llm/tiny-llm-gateway-67c88c9979-65msl to desktop-control-plane
+14m         Normal    Started                   pod/tiny-llm-gateway-67c88c9979-65msl      Started container gateway
+14m         Normal    Created                   pod/tiny-llm-gateway-67c88c9979-65msl      Created container: gateway
+14m         Normal    Pulled                    pod/tiny-llm-gateway-67c88c9979-65msl      Container image "tiny-llm:1.0.0" already present on machine
+13m         Normal    Pulled                    pod/tiny-llm-gateway-67c88c9979-qs262      Container image "tiny-llm:1.0.0" already present on machine
+13m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-brml5      Stopping container gateway
+13m         Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-67c88c9979     Created pod: tiny-llm-gateway-67c88c9979-qs262
+13m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-brml5
+13m         Normal    Created                   pod/tiny-llm-gateway-67c88c9979-qs262      Created container: gateway
+13m         Normal    Scheduled                 pod/tiny-llm-gateway-67c88c9979-qs262      Successfully assigned tiny-llm/tiny-llm-gateway-67c88c9979-qs262 to desktop-control-plane
+13m         Normal    Started                   pod/tiny-llm-gateway-67c88c9979-qs262      Started container gateway
+13m         Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-f2t2k
+13m         Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-f2t2k      Stopping container gateway
+5m54s       Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-hl9nj      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-hl9nj to desktop-control-plane
+5m54s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-hl9nj
+5m53s       Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-hl9nj      Container image "tiny-llm:1.0.0" already present on machine
+5m53s       Normal    Started                   pod/tiny-llm-gateway-5bd698857b-hl9nj      Started container gateway
+5m53s       Normal    Created                   pod/tiny-llm-gateway-5bd698857b-hl9nj      Created container: gateway
+5m42s       Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-2p6vl      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-2p6vl to desktop-control-plane
+5m42s       Normal    Killing                   pod/tiny-llm-gateway-67c88c9979-qs262      Stopping container gateway
+5m42s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-67c88c9979     Deleted pod: tiny-llm-gateway-67c88c9979-qs262
+5m42s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-2p6vl
+5m41s       Normal    Created                   pod/tiny-llm-gateway-5bd698857b-2p6vl      Created container: gateway
+5m41s       Normal    Started                   pod/tiny-llm-gateway-5bd698857b-2p6vl      Started container gateway
+5m41s       Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-2p6vl      Container image "tiny-llm:1.0.0" already present on machine
+5m30s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-5bd698857b     Created pod: tiny-llm-gateway-5bd698857b-6lbws
+5m30s       Normal    Scheduled                 pod/tiny-llm-gateway-5bd698857b-6lbws      Successfully assigned tiny-llm/tiny-llm-gateway-5bd698857b-6lbws to desktop-control-plane
+5m30s       Normal    Killing                   pod/tiny-llm-gateway-67c88c9979-z4ck8      Stopping container gateway
+5m30s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-67c88c9979     Deleted pod: tiny-llm-gateway-67c88c9979-z4ck8
+5m29s       Normal    Pulled                    pod/tiny-llm-gateway-5bd698857b-6lbws      Container image "tiny-llm:1.0.0" already present on machine
+5m29s       Normal    Created                   pod/tiny-llm-gateway-5bd698857b-6lbws      Created container: gateway
+5m29s       Normal    Started                   pod/tiny-llm-gateway-5bd698857b-6lbws      Started container gateway
+5m18s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-67c88c9979     Deleted pod: tiny-llm-gateway-67c88c9979-65msl
+5m18s       Normal    Killing                   pod/tiny-llm-gateway-67c88c9979-65msl      Stopping container gateway
+5m1s        Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-7c7cd56975     Created pod: tiny-llm-gateway-7c7cd56975-xbmsq
+5m1s        Normal    Scheduled                 pod/tiny-llm-gateway-7c7cd56975-xbmsq      Successfully assigned tiny-llm/tiny-llm-gateway-7c7cd56975-xbmsq to desktop-control-plane
+5m          Normal    Pulled                    pod/tiny-llm-gateway-7c7cd56975-xbmsq      Container image "tiny-llm:1.0.0" already present on machine
+5m          Normal    Started                   pod/tiny-llm-gateway-7c7cd56975-xbmsq      Started container gateway
+5m          Normal    Created                   pod/tiny-llm-gateway-7c7cd56975-xbmsq      Created container: gateway
+4m49s       Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-6lbws      Stopping container gateway
+4m49s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-6lbws
+4m48s       Normal    Pulled                    pod/tiny-llm-gateway-7c7cd56975-z56zl      Container image "tiny-llm:1.0.0" already present on machine
+4m48s       Normal    Scheduled                 pod/tiny-llm-gateway-7c7cd56975-z56zl      Successfully assigned tiny-llm/tiny-llm-gateway-7c7cd56975-z56zl to desktop-control-plane
+4m48s       Normal    Created                   pod/tiny-llm-gateway-7c7cd56975-z56zl      Created container: gateway
+4m48s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-7c7cd56975     Created pod: tiny-llm-gateway-7c7cd56975-z56zl
+4m47s       Normal    Started                   pod/tiny-llm-gateway-7c7cd56975-z56zl      Started container gateway
+4m35s       Normal    Pulled                    pod/tiny-llm-gateway-7c7cd56975-lh9nf      Container image "tiny-llm:1.0.0" already present on machine
+4m35s       Normal    Scheduled                 pod/tiny-llm-gateway-7c7cd56975-lh9nf      Successfully assigned tiny-llm/tiny-llm-gateway-7c7cd56975-lh9nf to desktop-control-plane
+4m35s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-2p6vl
+4m35s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-7c7cd56975     Created pod: tiny-llm-gateway-7c7cd56975-lh9nf
+4m35s       Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-2p6vl      Stopping container gateway
+4m35s       Normal    Started                   pod/tiny-llm-gateway-7c7cd56975-lh9nf      Started container gateway
+4m35s       Normal    Created                   pod/tiny-llm-gateway-7c7cd56975-lh9nf      Created container: gateway
+4m24s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-6987f7d9d7     Created pod: tiny-llm-gateway-6987f7d9d7-s8cbt
+4m24s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-7c7cd56975     Deleted pod: tiny-llm-gateway-7c7cd56975-lh9nf
+4m24s       Normal    Killing                   pod/tiny-llm-gateway-7c7cd56975-lh9nf      Stopping container gateway
+4m24s       Normal    Scheduled                 pod/tiny-llm-gateway-6987f7d9d7-s8cbt      Successfully assigned tiny-llm/tiny-llm-gateway-6987f7d9d7-s8cbt to desktop-control-plane
+4m23s       Normal    Started                   pod/tiny-llm-gateway-6987f7d9d7-s8cbt      Started container gateway
+4m23s       Normal    Pulled                    pod/tiny-llm-gateway-6987f7d9d7-s8cbt      Container image "tiny-llm:1.0.0" already present on machine
+4m23s       Normal    Created                   pod/tiny-llm-gateway-6987f7d9d7-s8cbt      Created container: gateway
+4m18s       Warning   Unhealthy                 pod/tiny-llm-gateway-5bd698857b-6lbws      Readiness probe failed: Get "http://10.244.0.51:8000/health": dial tcp 10.244.0.51:8000: connect: connection refused
+4m11s       Normal    Killing                   pod/tiny-llm-gateway-5bd698857b-hl9nj      Stopping container gateway
+4m11s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-6987f7d9d7     Created pod: tiny-llm-gateway-6987f7d9d7-xf7c2
+4m11s       Normal    Scheduled                 pod/tiny-llm-gateway-6987f7d9d7-xf7c2      Successfully assigned tiny-llm/tiny-llm-gateway-6987f7d9d7-xf7c2 to desktop-control-plane
+4m11s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-5bd698857b     Deleted pod: tiny-llm-gateway-5bd698857b-hl9nj
+4m10s       Normal    Created                   pod/tiny-llm-gateway-6987f7d9d7-xf7c2      Created container: gateway
+4m10s       Normal    Pulled                    pod/tiny-llm-gateway-6987f7d9d7-xf7c2      Container image "tiny-llm:1.0.0" already present on machine
+4m9s        Normal    Started                   pod/tiny-llm-gateway-6987f7d9d7-xf7c2      Started container gateway
+3m57s       Normal    Killing                   pod/tiny-llm-gateway-7c7cd56975-xbmsq      Stopping container gateway
+3m57s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-7c7cd56975     Deleted pod: tiny-llm-gateway-7c7cd56975-xbmsq
+3m57s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-6987f7d9d7     Created pod: tiny-llm-gateway-6987f7d9d7-sc27d
+3m57s       Normal    Scheduled                 pod/tiny-llm-gateway-6987f7d9d7-sc27d      Successfully assigned tiny-llm/tiny-llm-gateway-6987f7d9d7-sc27d to desktop-control-plane
+3m56s       Normal    Created                   pod/tiny-llm-gateway-6987f7d9d7-sc27d      Created container: gateway
+3m56s       Normal    Started                   pod/tiny-llm-gateway-6987f7d9d7-sc27d      Started container gateway
+3m56s       Normal    Pulled                    pod/tiny-llm-gateway-6987f7d9d7-sc27d      Container image "tiny-llm:1.0.0" already present on machine
+3m45s       Normal    Killing                   pod/tiny-llm-gateway-7c7cd56975-z56zl      Stopping container gateway
+3m45s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-7c7cd56975     Deleted pod: tiny-llm-gateway-7c7cd56975-z56zl
+3m28s       Normal    Started                   pod/tiny-llm-gateway-7c7cd56975-bhhkz      Started container gateway
+3m28s       Normal    Scheduled                 pod/tiny-llm-gateway-7c7cd56975-bhhkz      Successfully assigned tiny-llm/tiny-llm-gateway-7c7cd56975-bhhkz to desktop-control-plane
+3m28s       Normal    Pulled                    pod/tiny-llm-gateway-7c7cd56975-bhhkz      Container image "tiny-llm:1.0.0" already present on machine
+3m28s       Normal    Created                   pod/tiny-llm-gateway-7c7cd56975-bhhkz      Created container: gateway
+3m28s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-7c7cd56975     Created pod: tiny-llm-gateway-7c7cd56975-bhhkz
+3m17s       Warning   FailedGetResourceMetric   horizontalpodautoscaler/tiny-llm-gateway   failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)
+3m16s       Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-7c7cd56975     Created pod: tiny-llm-gateway-7c7cd56975-mkhv8
+3m16s       Normal    Scheduled                 pod/tiny-llm-gateway-7c7cd56975-mkhv8      Successfully assigned tiny-llm/tiny-llm-gateway-7c7cd56975-mkhv8 to desktop-control-plane
+3m16s       Normal    Killing                   pod/tiny-llm-gateway-6987f7d9d7-sc27d      Stopping container gateway
+3m16s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-6987f7d9d7     Deleted pod: tiny-llm-gateway-6987f7d9d7-sc27d
+3m15s       Normal    Started                   pod/tiny-llm-gateway-7c7cd56975-mkhv8      Started container gateway
+3m15s       Normal    Pulled                    pod/tiny-llm-gateway-7c7cd56975-mkhv8      Container image "tiny-llm:1.0.0" already present on machine
+3m15s       Normal    Created                   pod/tiny-llm-gateway-7c7cd56975-mkhv8      Created container: gateway
+3m4s        Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-6987f7d9d7     Deleted pod: tiny-llm-gateway-6987f7d9d7-s8cbt
+3m4s        Normal    Scheduled                 pod/tiny-llm-gateway-7c7cd56975-xp4ss      Successfully assigned tiny-llm/tiny-llm-gateway-7c7cd56975-xp4ss to desktop-control-plane
+3m4s        Normal    ScalingReplicaSet         deployment/tiny-llm-gateway                (combined from similar events): Scaled down replica set tiny-llm-gateway-6987f7d9d7 from 2 to 1
+3m4s        Normal    Killing                   pod/tiny-llm-gateway-6987f7d9d7-s8cbt      Stopping container gateway
+3m4s        Normal    SuccessfulCreate          replicaset/tiny-llm-gateway-7c7cd56975     Created pod: tiny-llm-gateway-7c7cd56975-xp4ss
+3m3s        Normal    Created                   pod/tiny-llm-gateway-7c7cd56975-xp4ss      Created container: gateway
+3m3s        Normal    Started                   pod/tiny-llm-gateway-7c7cd56975-xp4ss      Started container gateway
+3m3s        Normal    Pulled                    pod/tiny-llm-gateway-7c7cd56975-xp4ss      Container image "tiny-llm:1.0.0" already present on machine
+2m52s       Normal    SuccessfulDelete          replicaset/tiny-llm-gateway-6987f7d9d7     Deleted pod: tiny-llm-gateway-6987f7d9d7-xf7c2
+2m52s       Normal    Killing                   pod/tiny-llm-gateway-6987f7d9d7-xf7c2      Stopping container gateway
+
+=== hpa ===
+$ kubectl get hpa -n tiny-llm
+NAME               REFERENCE                     TARGETS                                     MINPODS   MAXPODS   REPLICAS   AGE
+tiny-llm-gateway   Deployment/tiny-llm-gateway   cpu: <unknown>/70%, memory: <unknown>/80%   2         10        3          167m
+
+=== top pods ===
+$ kubectl top pods -n tiny-llm
+error: Metrics API not available
+[exit=1]
+
+=== pod logs ===
+$ kubectl logs -n tiny-llm -l app=tiny-llm-gateway --tail=100 --prefix=true
+[pod/tiny-llm-gateway-7c7cd56975-bhhkz/gateway] tiny-llm server listening on http://0.0.0.0:8000 (max_batch_size=8, block_size=128)
+[pod/tiny-llm-gateway-7c7cd56975-mkhv8/gateway] tiny-llm server listening on http://0.0.0.0:8000 (max_batch_size=8, block_size=128)
+[pod/tiny-llm-gateway-7c7cd56975-xp4ss/gateway] tiny-llm server listening on http://0.0.0.0:8000 (max_batch_size=8, block_size=128)
+
+=== describe deployment ===
+$ kubectl describe deployment tiny-llm-gateway -n tiny-llm
+Name:                   tiny-llm-gateway
+Namespace:              tiny-llm
+CreationTimestamp:      Thu, 24 Dec 2026 15:16:03 +0000
+Labels:                 app=tiny-llm-gateway
+                        app.kubernetes.io/component=gateway
+                        app.kubernetes.io/name=tiny-llm
+Annotations:            deployment.kubernetes.io/revision: 17
+Selector:               app=tiny-llm-gateway
+Replicas:               3 desired | 3 updated | 3 total | 3 available | 0 unavailable
+StrategyType:           RollingUpdate
+MinReadySeconds:        0
+RollingUpdateStrategy:  0 max unavailable, 1 max surge
+Pod Template:
+  Labels:       app=tiny-llm-gateway
+  Annotations:  kubectl.kubernetes.io/restartedAt: 2026-12-24T17:58:34Z
+  Containers:
+   gateway:
+    Image:      tiny-llm:1.0.0
+    Port:       8000/TCP (http)
+    Host Port:  0/TCP (http)
+    Args:
+      --host
+      0.0.0.0
+      --port
+      8000
+      --checkpoint
+      /app/checkpoints/phase2/clean/best.pt
+      --tokenizer
+      /app/data/phase2/tokenizer.json
+    Limits:
+      cpu:     1
+      memory:  1Gi
+    Requests:
+      cpu:      250m
+      memory:   512Mi
+    Liveness:   http-get http://:http/health delay=20s timeout=5s period=30s #success=1 #failure=6
+    Readiness:  http-get http://:http/health delay=10s timeout=5s period=10s #success=1 #failure=6
+    Environment:
+      TINY_LLM_CHECKPOINT:  /app/checkpoints/phase2/clean/best.pt
+      TINY_LLM_TOKENIZER:   /app/data/phase2/tokenizer.json
+      PYTHONUNBUFFERED:     1
+      HOME:                 /tmp
+      TMPDIR:               /tmp
+      OMP_NUM_THREADS:      1
+      MKL_NUM_THREADS:      1
+    Mounts:
+      /tmp from tmp (rw)
+  Volumes:
+   tmp:
+    Type:          EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:        
+    SizeLimit:     <unset>
+  Node-Selectors:  <none>
+  Tolerations:     <none>
+Conditions:
+  Type           Status  Reason
+  ----           ------  ------
+  Available      True    MinimumReplicasAvailable
+  Progressing    True    NewReplicaSetAvailable
+OldReplicaSets:  tiny-llm-gateway-5bd698857b (0/0 replicas created), tiny-llm-gateway-777bf7d57c (0/0 replicas created), tiny-llm-gateway-6c4d94b8ff (0/0 replicas created), tiny-llm-gateway-67c88c9979 (0/0 replicas created), tiny-llm-gateway-6987f7d9d7 (0/0 replicas created)
+NewReplicaSet:   tiny-llm-gateway-7c7cd56975 (3/3 replicas created)
+Events:
+  Type    Reason             Age                   From                   Message
+  ----    ------             ----                  ----                   -------
+  Normal  ScalingReplicaSet  43m (x2 over 61m)     deployment-controller  Scaled down replica set tiny-llm-gateway-78654fbd99 from 3 to 2
+  Normal  ScalingReplicaSet  42m (x2 over 61m)     deployment-controller  Scaled down replica set tiny-llm-gateway-78654fbd99 from 2 to 1
+  Normal  ScalingReplicaSet  42m (x2 over 61m)     deployment-controller  Scaled down replica set tiny-llm-gateway-78654fbd99 from 1 to 0
+  Normal  ScalingReplicaSet  41m                   deployment-controller  Scaled up replica set tiny-llm-gateway-777bf7d57c from 0 to 1
+  Normal  ScalingReplicaSet  41m                   deployment-controller  Scaled up replica set tiny-llm-gateway-777bf7d57c from 1 to 2
+  Normal  ScalingReplicaSet  41m                   deployment-controller  Scaled down replica set tiny-llm-gateway-5bd698857b from 3 to 2
+  Normal  ScalingReplicaSet  25m (x3 over 61m)     deployment-controller  Scaled up replica set tiny-llm-gateway-5bd698857b from 1 to 2
+  Normal  ScalingReplicaSet  25m                   deployment-controller  Scaled down replica set tiny-llm-gateway-777bf7d57c from 3 to 2
+  Normal  ScalingReplicaSet  25m (x3 over 61m)     deployment-controller  Scaled up replica set tiny-llm-gateway-5bd698857b from 2 to 3
+  Normal  ScalingReplicaSet  25m                   deployment-controller  Scaled down replica set tiny-llm-gateway-777bf7d57c from 2 to 1
+  Normal  ScalingReplicaSet  25m                   deployment-controller  Scaled down replica set tiny-llm-gateway-777bf7d57c from 1 to 0
+  Normal  ScalingReplicaSet  23m                   deployment-controller  Scaled up replica set tiny-llm-gateway-6c4d94b8ff from 0 to 1
+  Normal  ScalingReplicaSet  15m (x4 over 62m)     deployment-controller  Scaled up replica set tiny-llm-gateway-5bd698857b from 0 to 1
+  Normal  ScalingReplicaSet  3m18s (x38 over 60m)  deployment-controller  (combined from similar events): Scaled down replica set tiny-llm-gateway-6987f7d9d7 from 2 to 1
+

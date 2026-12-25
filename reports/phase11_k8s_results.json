@@ -1,0 +1,741 @@
+{
+  "phase": 11,
+  "verdict": "Deployed tiny-llm:1.0.0 to local Kubernetes (docker-desktop, namespace tiny-llm): 3/3 pods Ready, /health ok, /generate ok (5816.9 ms), load test 20/20 HTTP 200 (p50 280.5 ms, p95 357.5 ms), rolling restart (45.4 s) and rollback (40.4 s) succeeded; HPA applied but metrics-server unavailable; KEDA CRD unavailable; cloud blocked (no credentials).",
+  "summary": {
+    "deployment_ok": true,
+    "cluster_context": "docker-desktop",
+    "namespace": "tiny-llm",
+    "image": "tiny-llm:1.0.0",
+    "image_size_mb": 1327.94,
+    "image_build_seconds": 136.0,
+    "pods_ready": 3,
+    "pods_total": 3,
+    "health_ok": true,
+    "health_latency_ms": 848.656,
+    "generate_ok": true,
+    "generate_latency_ms": 5816.855,
+    "generate_completion_tokens": 16,
+    "load_test_requests": 20,
+    "load_test_ok": 20,
+    "load_test_p50_ms": 280.506,
+    "load_test_p95_ms": 357.46795,
+    "load_test_p99_ms": 369.64239,
+    "load_test_throughput_rps": 11.728,
+    "rollout_ok": true,
+    "rollout_seconds": 45.426,
+    "rollback_ok": true,
+    "rollback_seconds": 40.376,
+    "hpa_applied": true,
+    "metrics_server_available": false,
+    "keda_crd_installed": false,
+    "keda_client_dry_run_ok": false,
+    "cloud_available": false,
+    "total_seconds": 513.775,
+    "pods_after_rollback_ready": 3,
+    "pods_after_rollback_total": 3,
+    "rollout_revision_before": 15,
+    "rollout_revision_after": 16,
+    "rollback_revision_before": 16,
+    "rollback_revision_after": 17
+  },
+  "config": {
+    "repo_root": ".",
+    "namespace": "tiny-llm",
+    "deployment": "tiny-llm-gateway",
+    "service": "tiny-llm-gateway",
+    "image": "tiny-llm:1.0.0",
+    "local_port": 18000,
+    "requests": 20,
+    "concurrency": 4,
+    "max_new_tokens": 16,
+    "prompt": "Once upon a time",
+    "skip_build": true,
+    "skip_rollout": false,
+    "timeout_s": 240
+  },
+  "cluster": {
+    "available": true,
+    "context": "docker-desktop",
+    "nodes": [
+      {
+        "name": "desktop-control-plane",
+        "ready": true,
+        "kubelet_version": "v1.34.3",
+        "container_runtime": "containerd://2.2.0",
+        "os_image": "Debian GNU/Linux 12 (bookworm)",
+        "internal_ip": "172.20.0.4"
+      }
+    ],
+    "node_count": 1,
+    "ready_nodes": 1,
+    "all_ready": true,
+    "error": null
+  },
+  "image": {
+    "built": true,
+    "skipped": true,
+    "image": "tiny-llm:1.0.0",
+    "image_id": "sha256:e532825ce97ff32d3a3bf5530b58cc513e6f45f570d5a3235789a8f8514e0287",
+    "size_bytes": 1392441892,
+    "size_mb": 1327.94,
+    "size_gb": 1.297,
+    "created": "2026-12-24T15:08:36.498770779Z",
+    "error": null,
+    "build_seconds": 136.0,
+    "build_seconds_source": "manual docker build before script run",
+    "architecture": "amd64",
+    "os": "linux",
+    "note": "Image built with docker build -f deploy/Dockerfile -t tiny-llm:1.0.0 <staged context>; script run used --skip-build because the image was already present."
+  },
+  "manifests": {
+    "namespace": "tiny-llm",
+    "applied": true,
+    "files": [
+      {
+        "file": "deploy/k8s/namespace.yaml",
+        "ok": true,
+        "returncode": 0,
+        "output": "namespace/tiny-llm unchanged",
+        "error": null
+      },
+      {
+        "file": "deploy/k8s/deployment.yaml",
+        "ok": true,
+        "returncode": 0,
+        "output": "deployment.apps/tiny-llm-gateway unchanged",
+        "error": null
+      },
+      {
+        "file": "deploy/k8s/service.yaml",
+        "ok": true,
+        "returncode": 0,
+        "output": "service/tiny-llm-gateway unchanged",
+        "error": null
+      },
+      {
+        "file": "deploy/k8s/hpa.yaml",
+        "ok": true,
+        "returncode": 0,
+        "output": "horizontalpodautoscaler.autoscaling/tiny-llm-gateway unchanged",
+        "error": null
+      }
+    ]
+  },
+  "deployment": {
+    "available": true,
+    "name": "tiny-llm-gateway",
+    "namespace": "tiny-llm",
+    "replicas": 3,
+    "ready_replicas": 3,
+    "available_replicas": 3,
+    "updated_replicas": 3,
+    "generation": 5,
+    "observed_generation": 5,
+    "images": [
+      "tiny-llm:1.0.0"
+    ],
+    "error": null
+  },
+  "pods": {
+    "count": 3,
+    "ready_count": 3,
+    "all_ready": true,
+    "pods": [
+      {
+        "name": "tiny-llm-gateway-78654fbd99-dlq4t",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 1,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.20",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T16:48:42Z"
+      },
+      {
+        "name": "tiny-llm-gateway-78654fbd99-kk8fd",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 1,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.18",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T16:42:32Z"
+      },
+      {
+        "name": "tiny-llm-gateway-78654fbd99-tx66s",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.24",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T16:55:28Z"
+      }
+    ],
+    "error": null
+  },
+  "pods_after_rollback": {
+    "count": 3,
+    "ready_count": 3,
+    "all_ready": true,
+    "terminating_count": 2,
+    "pods": [
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-s8cbt",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.55",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:11Z",
+        "terminating": true
+      },
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-xf7c2",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.56",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:24Z",
+        "terminating": true
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-bhhkz",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.58",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T18:00:07Z",
+        "terminating": false
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-mkhv8",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.59",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T18:00:19Z",
+        "terminating": false
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-xp4ss",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.60",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T18:00:31Z",
+        "terminating": false
+      }
+    ],
+    "error": null
+  },
+  "service": {
+    "available": true,
+    "name": "tiny-llm-gateway",
+    "namespace": "tiny-llm",
+    "type": "ClusterIP",
+    "cluster_ip": "10.96.162.232",
+    "ports": [
+      {
+        "name": "http",
+        "port": 80,
+        "protocol": "TCP",
+        "targetPort": "http"
+      }
+    ],
+    "selector": {
+      "app": "tiny-llm-gateway"
+    },
+    "error": null
+  },
+  "health": {
+    "ok": true,
+    "status": 200,
+    "latency_ms": 848.656,
+    "body": {
+      "status": "ok",
+      "max_batch_size": 8,
+      "block_size": 128
+    },
+    "error": null
+  },
+  "generate": {
+    "ok": true,
+    "status": 200,
+    "latency_ms": 5816.855,
+    "prompt": "Once upon a time",
+    "max_new_tokens": 16,
+    "temperature": 0.0,
+    "response": {
+      "text": ", there was a little girl named Lily. She loved to play with her toys",
+      "prompt_tokens": 4,
+      "completion_tokens": 16,
+      "finish_reason": "length"
+    },
+    "error": null
+  },
+  "load_test": {
+    "requests": 20,
+    "concurrency": 4,
+    "completed": 20,
+    "ok_count": 20,
+    "error_count": 0,
+    "statuses": {
+      "200": 20
+    },
+    "latency_ms": {
+      "count": 20,
+      "mean": 289.70285,
+      "p50": 280.506,
+      "p95": 357.46795,
+      "p99": 369.64239,
+      "min": 199.666,
+      "max": 372.686
+    },
+    "latency_ms_ok": {
+      "count": 20,
+      "mean": 289.70285,
+      "p50": 280.506,
+      "p95": 357.46795,
+      "p99": 369.64239,
+      "min": 199.666,
+      "max": 372.686
+    },
+    "wall_s": 1.705,
+    "throughput_rps": 11.728,
+    "errors": [],
+    "prompt": "Once upon a time",
+    "max_new_tokens": 16,
+    "temperature": 0.0,
+    "ok": true
+  },
+  "rollout": {
+    "ok": true,
+    "action": "kubectl rollout restart",
+    "duration_s": 45.426,
+    "restart_output": "deployment.apps/tiny-llm-gateway restarted",
+    "revision_before": 15,
+    "revision_after": 16,
+    "history_before": {
+      "ok": true,
+      "text": "deployment.apps/tiny-llm-gateway \nREVISION  CHANGE-CAUSE\n4         <none>\n7         <none>\n9         <none>\n11        <none>\n13        <none>\n14        <none>\n15        <none>",
+      "revisions": [
+        4,
+        7,
+        9,
+        11,
+        13,
+        14,
+        15
+      ],
+      "error": null
+    },
+    "history_after": {
+      "ok": true,
+      "text": "deployment.apps/tiny-llm-gateway \nREVISION  CHANGE-CAUSE\n9         <none>\n11        <none>\n13        <none>\n14        <none>\n15        <none>\n16        <none>",
+      "revisions": [
+        9,
+        11,
+        13,
+        14,
+        15,
+        16
+      ],
+      "error": null
+    },
+    "rollout": {
+      "ok": true,
+      "duration_s": 38.935,
+      "output": "Waiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 2 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 2 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 2 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 2 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"tiny-llm-gateway\" successfully rolled out",
+      "error": null
+    },
+    "pods_ready": 3,
+    "pods_total": 3,
+    "pods": [
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-s8cbt",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.55",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:11Z",
+        "terminating": false
+      },
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-sc27d",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.57",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:38Z",
+        "terminating": false
+      },
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-xf7c2",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.56",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:24Z",
+        "terminating": false
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-xbmsq",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.52",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:58:34Z",
+        "terminating": true
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-z56zl",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.53",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:58:47Z",
+        "terminating": true
+      }
+    ],
+    "error": null
+  },
+  "rollback": {
+    "ok": true,
+    "action": "kubectl rollout undo",
+    "duration_s": 40.376,
+    "undo_output": "deployment.apps/tiny-llm-gateway rolled back\nWarning: resource deployments/tiny-llm-gateway was previously managed with 'kubectl apply'. Rolling back will not update the kubectl.kubernetes.io/last-applied-configuration annotation, which may cause unexpected behavior on future 'kubectl apply' operations. Consider using 'kubectl apply' with your previous configuration file instead.",
+    "revision_before": 16,
+    "revision_after": 17,
+    "history_before": {
+      "ok": true,
+      "text": "deployment.apps/tiny-llm-gateway \nREVISION  CHANGE-CAUSE\n9         <none>\n11        <none>\n13        <none>\n14        <none>\n15        <none>\n16        <none>",
+      "revisions": [
+        9,
+        11,
+        13,
+        14,
+        15,
+        16
+      ],
+      "error": null
+    },
+    "history_after": {
+      "ok": true,
+      "text": "deployment.apps/tiny-llm-gateway \nREVISION  CHANGE-CAUSE\n9         <none>\n11        <none>\n13        <none>\n14        <none>\n16        <none>\n17        <none>",
+      "revisions": [
+        9,
+        11,
+        13,
+        14,
+        16,
+        17
+      ],
+      "error": null
+    },
+    "rollout": {
+      "ok": true,
+      "duration_s": 36.919,
+      "output": "Waiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 2 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 2 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 2 out of 3 new replicas have been updated...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 old replicas are pending termination...\nWaiting for deployment \"tiny-llm-gateway\" rollout to finish: 1 old replicas are pending termination...\ndeployment \"tiny-llm-gateway\" successfully rolled out",
+      "error": null
+    },
+    "pods_ready": 3,
+    "pods_total": 3,
+    "pods": [
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-s8cbt",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.55",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:11Z",
+        "terminating": true
+      },
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-sc27d",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.57",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:38Z",
+        "terminating": true
+      },
+      {
+        "name": "tiny-llm-gateway-6987f7d9d7-xf7c2",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.56",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T17:59:24Z",
+        "terminating": true
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-bhhkz",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.58",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T18:00:07Z",
+        "terminating": false
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-mkhv8",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.59",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T18:00:19Z",
+        "terminating": false
+      },
+      {
+        "name": "tiny-llm-gateway-7c7cd56975-xp4ss",
+        "phase": "Running",
+        "ready": true,
+        "ready_containers": "1/1",
+        "restarts": 0,
+        "node": "desktop-control-plane",
+        "pod_ip": "10.244.0.60",
+        "images": [
+          "tiny-llm:1.0.0"
+        ],
+        "start_time": "2026-12-24T18:00:31Z",
+        "terminating": false
+      }
+    ],
+    "error": null
+  },
+  "hpa": {
+    "applied": true,
+    "count": 1,
+    "hpas": [
+      {
+        "name": "tiny-llm-gateway",
+        "min_replicas": 2,
+        "max_replicas": 10,
+        "current_replicas": 3,
+        "desired_replicas": 0,
+        "current_metrics": [
+          {
+            "type": ""
+          },
+          {
+            "type": ""
+          }
+        ],
+        "conditions": [
+          {
+            "lastTransitionTime": "2026-12-24T15:16:20Z",
+            "message": "the HPA controller was able to get the target's current scale",
+            "reason": "SucceededGetScale",
+            "status": "True",
+            "type": "AbleToScale"
+          },
+          {
+            "lastTransitionTime": "2026-12-24T15:16:20Z",
+            "message": "the HPA was unable to compute the replica count: failed to get cpu utilization: unable to get metrics for resource cpu: unable to fetch metrics from resource metrics API: the server could not find the requested resource (get pods.metrics.k8s.io)",
+            "reason": "FailedGetResourceMetric",
+            "status": "False",
+            "type": "ScalingActive"
+          }
+        ]
+      }
+    ],
+    "raw": "NAME               REFERENCE                     TARGETS                                     MINPODS   MAXPODS   REPLICAS   AGE\ntiny-llm-gateway   Deployment/tiny-llm-gateway   cpu: <unknown>/70%, memory: <unknown>/80%   2         10        3          109m",
+    "metrics_server_available": false,
+    "metrics_api_error": "Error from server (NotFound): apiservices.apiregistration.k8s.io \"v1beta1.metrics.k8s.io\" not found",
+    "top_pods_ok": false,
+    "top_pods_output": "error: Metrics API not available",
+    "top_pods_error": "error: Metrics API not available",
+    "error": null
+  },
+  "keda": {
+    "manifest": "deploy/k8s/keda-scaledobject.yaml",
+    "client_dry_run_ok": false,
+    "client_dry_run_output": "error: resource mapping not found for name: \"tiny-llm-gateway\" namespace: \"tiny-llm\" from \"deploy\\\\k8s\\\\keda-scaledobject.yaml\": no matches for kind \"ScaledObject\" in version \"keda.sh/v1alpha1\"\nensure CRDs are installed first",
+    "crd_installed": false,
+    "crd_output": "Error from server (NotFound): customresourcedefinitions.apiextensions.k8s.io \"scaledobjects.keda.sh\" not found",
+    "applied": false,
+    "error": "error: resource mapping not found for name: \"tiny-llm-gateway\" namespace: \"tiny-llm\" from \"deploy\\\\k8s\\\\keda-scaledobject.yaml\": no matches for kind \"ScaledObject\" in version \"keda.sh/v1alpha1\"\nensure CRDs are installed first"
+  },
+  "cloud": {
+    "available": false,
+    "provider": null,
+    "reason": "No cloud credentials or spend budget; deployed to local Kubernetes (docker-desktop) instead."
+  },
+  "logs": {
+    "path": "C:\\Users\\rohan\\.capy\\worktrees\\jam_01MAHY2JYHQRRFXRN1GHA2KACB\\reports\\phase11_k8s_logs.txt",
+    "bytes": 46539,
+    "sections": [
+      {
+        "title": "nodes",
+        "cmd": "kubectl get nodes -o wide",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 361
+      },
+      {
+        "title": "all resources",
+        "cmd": "kubectl get all -n tiny-llm -o wide",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 2433
+      },
+      {
+        "title": "pods",
+        "cmd": "kubectl get pods -n tiny-llm -o wide",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 549
+      },
+      {
+        "title": "deployment, replicasets, service, hpa",
+        "cmd": "kubectl get deploy,rs,svc,hpa -n tiny-llm -o wide",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 1867
+      },
+      {
+        "title": "rollout history",
+        "cmd": "kubectl rollout history deployment/tiny-llm-gateway -n tiny-llm",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 160
+      },
+      {
+        "title": "events",
+        "cmd": "kubectl get events -n tiny-llm --sort-by=.lastTimestamp",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 35122
+      },
+      {
+        "title": "hpa",
+        "cmd": "kubectl get hpa -n tiny-llm",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 257
+      },
+      {
+        "title": "top pods",
+        "cmd": "kubectl top pods -n tiny-llm",
+        "ok": false,
+        "returncode": 1,
+        "bytes": 33
+      },
+      {
+        "title": "pod logs",
+        "cmd": "kubectl logs -n tiny-llm -l app=tiny-llm-gateway --tail=100 --prefix=true",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 396
+      },
+      {
+        "title": "describe deployment",
+        "cmd": "kubectl describe deployment tiny-llm-gateway -n tiny-llm",
+        "ok": true,
+        "returncode": 0,
+        "bytes": 4504
+      }
+    ]
+  },
+  "port_forward_error": null,
+  "caveats": [
+    "Cloud deployment (EKS/GKE/AKS) is blocked: no cloud credentials or spend budget; this is a real local Kubernetes deployment on Docker Desktop (docker-desktop context).",
+    "metrics-server is not installed in the cluster, so the HPA cannot compute CPU/memory utilization and reports unknown metrics; the HPA manifest is applied but does not scale.",
+    "The KEDA CRD (scaledobjects.keda.sh) is not installed; keda-scaledobject.yaml is validated structurally only, kubectl apply --dry-run=client fails with no matches for kind \"ScaledObject\" in version \"keda.sh/v1alpha1\", and it is not applied.",
+    "server.py exposes /health, /stats, and /generate only; there is no /metrics endpoint, so Prometheus scrape annotations were removed and the Phase 9 Grafana dashboard has no live metrics source.",
+    "The image is CPU-only (torch 2.9.1+cpu) and about 1.4 GB uncompressed; it was built locally and pulled into the docker-desktop node's containerd from the local Docker image store.",
+    "The host C: drive had only ~3 GB free; the first image pull filled the disk and required a WSL/Docker Desktop restart before the pods became Ready. The deployment was left running.",
+    "OMP_NUM_THREADS=1 and MKL_NUM_THREADS=1 are set in the Deployment because the container CPU limit is 1 core; without them torch thread oversubscription made generation roughly 10x slower.",
+    "The load test uses max_new_tokens=16, temperature=0.0, concurrency=4, and 20 requests through kubectl port-forward; latencies include port-forward overhead.",
+    "The rolling update and rollback test uses kubectl rollout restart followed by kubectl rollout undo on the same image; no second image version was built.",
+    "The first rolling update attempt (probe timeout update) timed out at 300s while the host was under heavy CPU/disk contention; after a Docker Desktop/WSL restart the rollout completed, and a later rollout restart + undo test succeeded (45.4s / 40.4s).",
+    "Pods restarted earlier (up to 8 restarts) because liveness probes with a 2s timeout failed during host CPU starvation; probe timeouts were increased to 5s with failureThreshold 6, after which pods ran with 0 restarts.",
+    "The single /generate check took 5.8s (first request after rollout under host load); the 20-request load test measured p50 280.5ms / p95 357.5ms.",
+    "Image build time 136s was measured during the manual docker build before the script run; the script run used --skip-build because the image was already present.",
+    "The deployment was left running; see deploy/README.md for access and cleanup."
+  ]
+}
