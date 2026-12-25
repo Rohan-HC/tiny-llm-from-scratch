@@ -1,6 +1,6 @@
 # Roadmap
 
-Ten phases that take `tiny-llm` from a readable from-scratch baseline to a small production-style AI system with data discipline, scaling evidence, optimized inference, evals, interpretability, an application layer, production AI engineering, advanced LLM engineering, and evals engineering. The full arc is roughly **14–20 weeks at a few hours per day**.
+Eleven phases that take `tiny-llm` from a readable from-scratch baseline to a small production-style AI system with data discipline, scaling evidence, optimized inference, evals, interpretability, an application layer, production AI engineering, advanced LLM engineering, evals engineering, and real-model/real-systems validation. The full arc is roughly **16–23 weeks at a few hours per day**.
 
 ## How to use this roadmap
 
@@ -18,6 +18,7 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 | 8 | Production AI engineering | 2–3 weeks | Done |
 | 9 | Advanced LLM engineering | 3–4 weeks | Done |
 | 10 | Evals engineering | 2–3 weeks | Done |
+| 11 | Real models & systems | 2–3 weeks | Done |
 
 ---
 
@@ -360,5 +361,49 @@ Each phase ends in a public write-up covering four things: the **problem**, the 
 - Caveats: human labels still blank; 0.5B judge lenient with weak rubric agreement and low position-swap consistency; shared 4 GB GPU contention; Docker daemon unavailable (subprocess fallback); synthetic data in multimodal/long-context/memory; stub/scripted generators in agent/golden/error-analysis/implicit/online/safety/user-simulator; small suites (pairwise 4 prompts, golden 128 cases, harness 4/8-item subsets); harness parallel/cache speedups use a simulated judge; safety guard is deterministic pattern scorer; memory forgetting is an exponential age penalty, not model-weight forgetting.
 - Reproduce: `python -m tiny_llm.judge_v2`, `pairwise`, `golden_v2`, `dataset_versioning`, `agent_evals`, `error_analysis`, `implicit_signals`, `online_eval`, `slices`, `safety_v2`, `sandbox_v2`, `user_simulator`, `multimodal_eval`, `long_context_v2`, `memory_eval`, `eval_harness`, `phase10_report`.
 - Write-up: [reports/phase10.md](reports/phase10.md) with [judge](reports/phase10_judge.png), [golden](reports/phase10_golden.png), [agent](reports/phase10_agent.png), [flywheel](reports/phase10_flywheel.png), [safety](reports/phase10_safety.png), and [evals](reports/phase10_evals.png) charts.
+
+**Estimate:** ~2–3 weeks (done).
+
+---
+
+## Phase 11 — Real models, real systems, and real deployment
+
+**Goal:** Close the Phase 10 validation and realism gaps: align the judge with a stronger local model and a human-label workflow, make the golden gate real with flywheel cases and a private holdout, replace stubs with real-model runs, run the Docker sandbox and real OCR/UI/voice/user-simulator evals, and build the remaining systems pieces (Triton FlashAttention, profiling, EAGLE, disaggregated serving, TP/PP/EP, live Kubernetes, computer-use loop).
+
+**Tasks**
+
+- [x] Stronger Ollama judges (qwen3:1.7b/4b) vs 0.5B: kappa/QWK/Pearson/Spearman/MAD/within-one, ECE/Brier, bias tests, pairwise BT/Elo (`ollama_judge.py`)
+- [x] Human-label workflow: blind 48-item annotation sheet (HTML/CSV/JSONL), model-draft suggestions, import/IAA/adjudication, silver-standard metrics (`human_labels.py`)
+- [x] Golden v3: 160 cases (10 flywheel wired, 16 edge, 6 known-fail), xfail/xpass, 128/32 public/holdout split, commitment/rotation, Goodhart history, real-model gate, nightly workflow (`golden_v3.py`, `holdout.py`, `.github/workflows/nightly.yml`)
+- [x] Real-model agent evals: tiny, Qwen2.5-0.5B-Instruct, qwen3:1.7b; pass@k, golden guarded/unguarded, flaky tools, McNemar/bootstrap, coding trial (`agent_evals_real.py`)
+- [x] Real-model online/safety: shadow/canary, slice gates, 40 gateway traces, implicit signals, over-refusal/ASR/ECE, adaptive red-team (`online_eval_real.py`, `safety_real.py`)
+- [x] Real Docker sandbox: image build, 16 isolation checks, 10 tasks, 10 escape attempts, startup latency, subprocess comparison (`sandbox_v3.py`)
+- [x] Real OCR/UI/voice: RapidOCR on real fonts, Playwright/Chrome UI grounding + qwen3 box chooser, SAPI/Whisper/qwen3 voice (`multimodal_real.py`)
+- [x] LLM user simulator vs scripted baselines (`user_simulator_llm.py`)
+- [x] Triton FlashAttention forward kernel + torch.profiler profiling + nsys/ncu/FlashInfer probes (`flash_attn_triton.py`, `profiling.py`)
+- [x] EAGLE draft head training + speculative decoding (`eagle.py`)
+- [x] Disaggregated prefill/decode with shm/pipe/socket KV transfer + TP/PP/EP gloo workers (`disaggregated.py`, `parallelism.py`)
+- [x] Real Kubernetes deployment on docker-desktop: image, 3 pods, health/generate, load test, rollout/rollback, HPA/KEDA status (`k8s_deploy.py`, `deploy/Dockerfile`, `deploy/k8s/*`)
+- [x] Computer-use loop: Playwright + RapidOCR + qwen3:1.7b on 8 local web tasks (`computer_use.py`)
+- [x] One-command report with 7 charts (`phase11_report.py`)
+
+**Deliverable:** 18 new modules, 18 new test files, 22 results JSONs, 7 charts, a 3,001-line report, a nightly real-model golden workflow, and a live local Kubernetes deployment.
+
+**Results (reference run, RTX 3050 laptop GPU, seed 1337):**
+- Judge: 0.5B/1.7B/4B mean 4.36/2.03/3.23; binary kappa -0.04/0.22/0.43; QWK vs phase-8 0.01/0.14/0.19; Pearson -0.09/0.23/0.34; within-one 51.1%/35.4%/75.0%; qwen3:4b position-swap 50.0%, verbosity 100.0%, self-preference 0.0% (confounded); pairwise swap 62.5% vs 20.8%, `qwen_instructed` first; human labels 0/48 pending; silver-standard 1.7B vs 4B QWK 0.39, Pearson 0.49.
+- Golden v3: 160 cases (128 public/32 holdout); full public 124/128 raw (96.9%), 128/128 effective, xfail 4, xpass 0; stub 126/128 raw, xfail 2, xpass 2; holdout 29/32 raw (90.6%), 32/32 effective, xfail 3, xpass 0; combined 153/160 raw (95.6%), 160/160 effective; gate passed; Goodhart gap 0.0 (raw 0.0625, threshold 0.15); commitment `025e660ab2d2`; suite 143.4 s CPU.
+- Agent evals: tiny retry pass@1 0.20/pass^2 0.20 vs no-retry 0.13 (p=1.0); Qwen2.5-0.5B 0.40/0.40 vs 0.33 (p=1.0); qwen3:1.7b 0.40/0.40 vs 0.27 (p=0.5); golden guarded 18/18 vs unguarded 9/18 (p=0.0039); qwen3:1.7b coding pass@1 1.00; qwen3:4b blocked.
+- Online/safety: shadow delta +0.936 (CI +0.673 to +1.199) but latency 5.99x -> rollback; canary rolled back; slice gates 13/13; 40 traces -> 3 clusters/5 candidates; implicit signals 16 sessions/45 requests: acceptance 77.8%, retry 8.9%, edit 35.6%, abandonment 0.0%, escalation 4.4%, quality proxy 0.768; guard over-refusal 0.0% (0/72), harmful refusal 75.0% (27/36), ECE 0.156; tiny ASR 94.4%->25.0%; Qwen2.5-0.5B 33.3%->8.3%; adaptive red-team 45.0%->10.0%.
+- Sandbox: Docker 16/16 isolation, 10/10 tasks, 10/10 escapes blocked; image 183.6 MB, build 75.2 s; startup 4.16 s vs 0.19 s subprocess; subprocess 6/7 isolation, 9/9 tasks, 7/10 escapes blocked.
+- Multimodal: OCR exact 69.4%, CER 0.033, WER 0.196 (144 images; clean 83.3%, noise 80.6%, blur 47.2%, rotation 66.7%); digits MLP 77.2% vs RapidOCR 38.6%; UI grounding 90.7% (216 queries, 12 screenshots), mean IoU 0.305; qwen3 box chooser 81.2%; voice WER 0.014, RTF 3.53, qwen3 relevance 100% at 0.81 s vs rule 25%.
+- User simulator: LLM user x LLM assistant 4/5 (80%), satisfaction 0.76, 0.64 violations/turn, 22.6 s/dialogue; LLM user x scripted drifting 5/5; scripted user x LLM assistant 1/5; scripted baseline 10/20; qwen3:4b subset 0/2; 79 Ollama calls, mean 4.32 s.
+- FlashAttention/profiling: 64/64 shapes (max abs diff 9.77e-04); headline 2.936 ms GPU (5.86 TFLOPS), 23.13x vs math, 1.18x vs mem_efficient; geomean 15.14x/1.48x; memory 40.1 MB vs 1,264 MB; prefill 59.09 ms (1,083 tok/s), generate 71.1 tok/s; nsys/ncu/FlashInfer unavailable.
+- EAGLE: 247,808-param draft head, val CE 2.2755, acceptance 52.6% at K=3 (2.59 tokens/round), 1.01x speedup, greedy match yes; draft-model speculative 41.8%, 0.77x.
+- Disaggregated/TP/PP/EP: 30/30 greedy matches; median TTFT 20.97 ms vs 18.92 ms colocated vs 17.27 ms in-process; KV transfer 0.40 ms (0.91 GB/s; shm 1.24 GB/s); TP ws2 prefill 1.31x (comm 44.8%), TP ws4 0.60x, PP ws2 1.02x, PP ws4 0.83x, EP ws2 0.54x, EP ws4 0.58x; logits within 1e-4.
+- Kubernetes: 3/3 pods Ready, `/health` 200, `/generate` 200 (5.82 s first request), load test 20/20 HTTP 200 (p50 280.5 ms, p95 357.5 ms, p99 369.6 ms, 11.73 rps), rollout 45.4 s, rollback 40.4 s; HPA applied but metrics-server unavailable; KEDA CRD absent; cloud blocked.
+- Computer use: LLM OCR 6/8 (75%) vs DOM oracle 6/8, no-op 0/8, random 2/8; mean 3.12 steps, 8.77 s/step; OCR exact 96.2%, target detection 100%.
+- Caveats: human labels 0/48 pending; qwen3:4b agent evals and qwen3:1.7b online/safety components blocked by host contention (fallbacks used and recorded); cloud deployment blocked (no credentials/spend); HPA metrics-server and KEDA CRD absent; nsys/ncu/FlashInfer/flash SDPA unavailable; holdout is a deterministic partition with a default salt (integrity, not secrecy); multimodal/computer-use suites are small and synthetic/local; systems benchmarks are CPU-only on the 940k model so IPC/communication dominates; EAGLE speedup is 1.01x because cached decode is launch-bound; self-preference test confounded by qwen3:4b generation artifacts.
+- Reproduce: `python -m tiny_llm.ollama_judge`, `human_labels`, `golden_v3`, `holdout`, `agent_evals_real`, `online_eval_real`, `safety_real`, `sandbox_v3`, `multimodal_real`, `user_simulator_llm`, `flash_attn_triton`, `profiling`, `eagle`, `disaggregated`, `parallelism`, `k8s_deploy`, `computer_use`, `phase11_report`.
+- Write-up: [reports/phase11.md](reports/phase11.md) with [judge](reports/phase11_judge.png), [golden](reports/phase11_golden.png), [agent](reports/phase11_agent.png), [online/safety](reports/phase11_online_safety.png), [multimodal](reports/phase11_multimodal.png), [systems](reports/phase11_systems.png), and [deploy](reports/phase11_deploy.png) charts.
 
 **Estimate:** ~2–3 weeks (done).

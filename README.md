@@ -3,9 +3,9 @@
 [![CI](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml/badge.svg)](https://github.com/Rohan-HC/tiny-llm-from-scratch/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
-![Tests: 2,583 passing](https://img.shields.io/badge/tests-2%2C583%20passing-brightgreen)
+![Tests: 2,919 passing](https://img.shields.io/badge/tests-2%2C919%20passing-brightgreen)
 
-A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in ten phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, an application layer, production AI engineering, advanced LLM engineering, and evals engineering (see [ROADMAP.md](ROADMAP.md)).
+A small GPT-style language model built end to end from scratch — byte-level BPE tokenizer, decoder-only transformer, training loop, and sampling — with no HuggingFace and no pretrained weights. It is one portfolio project that grows in eleven phases from a readable baseline into data curation, training craft, systems optimization, evals, interpretability, an application layer, production AI engineering, advanced LLM engineering, evals engineering, and real-model/real-systems validation (see [ROADMAP.md](ROADMAP.md)).
 
 ## Results at a glance
 
@@ -23,6 +23,7 @@ All numbers are from the reference runs in `reports/` (940,800-parameter GPT unl
 | 8 · Production | Paged KV, local judge, golden set, RAG v2, MCP/memory/multi-agent, gateway | Paged KV 3.58× (523.1 tok/s), golden set 18/18, RAG faithfulness 1.00, gateway p95 2.4 ms | [phase8.md](reports/phase8.md) |
 | 9 · Advanced | RoPE/long context, KV quant/offload, multi-LoRA, AWQ/GPTQ/FP8, QLoRA, DPO/GRPO, reasoning, distillation, MoE, VLM, RAG v3, citation, memory v2, grammar decoding, coding agent, OTel, vLLM | CUDA graphs 25.86×, SDPA 8.66×, KV int8 3.56×, GPTQ +0.024, QLoRA 96.3%, DPO 94.5%, vLLM 0.83× vs transformers, 1,000-stream 5,989/s | [phase9.md](reports/phase9.md) |
 | 10 · Evals engineering | Judge calibration/bias/pairwise, golden v2 + versioning + CI gate, pass@k/trajectory/McNemar, error flywheel + implicit signals, online/slices/safety, sandbox/user-sim/multimodal/long-context/memory, eval harness | 128-case golden 128/128, kappa −0.04, McNemar p=0.0010, adaptive ASR 2.5%, cache 1,111×, parallel 3.72× | [phase10.md](reports/phase10.md) |
+| 11 · Real models & systems | qwen3:4b judge + human-label workflow, golden v3 (160 cases, flywheel, holdout, nightly gate), real-model agent/online/safety evals, real Docker sandbox, real OCR/UI/voice, LLM user simulator, Triton FlashAttention, EAGLE, disaggregated + TP/PP/EP, live Kubernetes, computer-use loop | Judge kappa 0.43 (vs −0.04), pairwise swap 62.5% (vs 20.8%), golden 153/160 raw / 160/160 effective, Docker 16/16 isolation + 10/10 escapes blocked, k8s 3/3 pods + 20/20 load, FlashAttention 23.13× vs math / 1.18× vs mem_efficient, EAGLE acceptance 52.6%, computer-use 6/8 | [phase11.md](reports/phase11.md) |
 
 ## Quickstart
 
@@ -301,6 +302,59 @@ python -m tiny_llm.phase10_report
 
 Full write-up: [reports/phase10.md](reports/phase10.md).
 
+## Phase 11: real models, real systems, and real deployment (done)
+
+```bash
+python -m tiny_llm.ollama_judge
+python -m tiny_llm.human_labels
+python -m tiny_llm.golden_v3
+python -m tiny_llm.holdout
+python -m tiny_llm.agent_evals_real
+python -m tiny_llm.online_eval_real
+python -m tiny_llm.safety_real
+python -m tiny_llm.sandbox_v3
+python -m tiny_llm.multimodal_real
+python -m tiny_llm.user_simulator_llm
+python -m tiny_llm.flash_attn_triton
+python -m tiny_llm.profiling
+python -m tiny_llm.eagle
+python -m tiny_llm.disaggregated
+python -m tiny_llm.parallelism
+python -m tiny_llm.k8s_deploy
+python -m tiny_llm.computer_use
+python -m tiny_llm.phase11_report
+```
+
+- `ollama_judge` + `human_labels` — stronger local judges (`qwen3:1.7b`, `qwen3:4b` via Ollama) compared with the 0.5B judge on the same 48 generations (binary kappa/QWK/precision/recall, Pearson/Spearman/MAD/within-one, ECE/Brier, position-swap/verbosity/self-preference bias tests, pairwise Bradley-Terry/Elo with bootstrap CIs); blind 48-item annotation sheet (HTML/CSV/JSONL), model-draft suggestions, import/IAA/adjudication, and silver-standard (NOT human) metrics. Human labels remain 0/48 pending.
+- `golden_v3` + `holdout` — 160 cases (128 v2 + 10 flywheel candidates wired and deduped + 16 edge + 6 known-fail), xfail/xpass handling, 128 public / 32 holdout split with a hash commitment and rotation, Goodhart gap/history tracking, real-model full gate, and a nightly GitHub Actions workflow.
+- `agent_evals_real` — real generators (tiny checkpoint, `Qwen2.5-0.5B-Instruct`, `qwen3:1.7b`) through agent tasks, golden guarded/unguarded runs, flaky-tool retry vs no-retry, McNemar/paired bootstrap, and a real-model coding trial.
+- `online_eval_real` + `safety_real` — real tiny-llm vs `Qwen2.5-0.5B-Instruct` shadow/canary with latency-aware rollback, 13 slice gates, 40 real gateway traces → 3 clusters / 5 candidate golden cases, real-model implicit signals, guard over-refusal/harmful refusal/ECE, tiny and 0.5B ASR unguarded vs guarded, adaptive red-team progression.
+- `sandbox_v3` — real Docker backend (image `tiny-llm-sandbox:latest`, 183.6 MB): 16/16 isolation checks, 10/10 tasks, 10/10 escape attempts blocked, startup latency, Docker-vs-subprocess comparison.
+- `multimodal_real` — RapidOCR on 144 real-font images, digit MLP vs RapidOCR, Playwright/Chrome UI grounding on 12 real screenshots (216 queries) plus a `qwen3:1.7b` box chooser, SAPI TTS + faster-whisper + `qwen3:1.7b` voice turns.
+- `user_simulator_llm` — LLM user × LLM assistant vs scripted user/assistant baselines, with turns, violations, corrections, satisfaction proxy, and latency.
+- `flash_attn_triton` + `profiling` — Triton FlashAttention forward kernel (64/64 shapes vs SDPA, max abs diff 9.77e-04; 23.13× vs math / 1.18× vs mem_efficient at B=4 H=8 T=2048 causal), `torch.profiler` kernel/memory profiling, and honest `nsys`/`ncu`/FlashInfer availability probes.
+- `eagle` — EAGLE-style draft head (247,808 params) trained on target hidden states, 52.6% acceptance at K=3 (2.59 tokens/round), 1.01× speedup vs target-only cached greedy, greedy output match.
+- `disaggregated` + `parallelism` — real prefill/decode workers with shm/pipe/socket KV transfer (30/30 greedy matches; median TTFT 20.97 ms vs 18.92 ms colocated; 0.40 ms / 0.91 GB/s transfer), and TP/PP/EP gloo workers (logits within 1e-4; TP ws2 prefill 1.31×, comm 44.8%).
+- `k8s_deploy` — real Kubernetes deployment on the local `docker-desktop` cluster in namespace `tiny-llm`: image `tiny-llm:1.0.0` (1.39 GB), 3/3 pods Ready, `/health` and `/generate` OK, 20/20 load-test requests (p50 280.5 ms, p95 357.5 ms, 11.73 rps), rolling restart 45.4 s, rollback 40.4 s; HPA applied but metrics-server unavailable, KEDA CRD absent, cloud blocked (no credentials).
+- `computer_use` — Playwright + RapidOCR + `qwen3:1.7b` loop on 8 local web tasks: 6/8 solved (75%) vs DOM-oracle 6/8, no-op 0/8, random 2/8; OCR exact 96.2%, target detection 100%.
+- `phase11_report` — one command renders `reports/phase11.md` (3,001 lines) and seven charts from the 22 results JSONs.
+
+**Results** (RTX 3050 laptop GPU, seed 1337; real models: tiny checkpoint, `Qwen2.5-0.5B-Instruct`, Ollama `qwen3:1.7b`/`qwen3:4b`):
+- **Judge alignment:** 0.5B mean 4.36/5 (pass 95.7%), 1.7B 2.03/5 (33.3%), 4B 3.23/5 (12.5%); binary kappa vs binary rubric −0.04 / 0.22 / 0.43; QWK vs phase-8 rubric 0.01 / 0.14 / 0.19; Pearson −0.09 / 0.23 / 0.34; within-one 51.1% / 35.4% / 75.0%. qwen3:4b position-swap 50.0%, verbosity bias 100.0%, self-preference 0.0% (confounded by generation artifacts). Pairwise qwen3:4b ranks `qwen_instructed` first with swap consistency 62.5% (vs 20.8%) and 0 parse errors. Human labels 0/48 pending; silver-standard (NOT human) qwen3:1.7b vs 4B QWK 0.39, Pearson 0.49.
+- **Golden v3:** 160 cases (128 public / 32 holdout); full public 124/128 raw (96.9%), 128/128 effective (100%), xfail 4, xpass 0; stub 126/128 raw, xfail 2, xpass 2; holdout 29/32 raw (90.6%), 32/32 effective, xfail 3, xpass 0; combined 153/160 raw (95.6%), 160/160 effective; gate passed; Goodhart gap 0.0 (raw 0.0625, threshold 0.15); commitment `025e660ab2d2`; suite runtime 143.4 s on CPU.
+- **Real-model agent evals:** tiny retry pass@1 0.20 / pass^2 0.20 vs no-retry 0.13 (McNemar p=1.0); Qwen2.5-0.5B 0.40 / 0.40 vs 0.33 (p=1.0); qwen3:1.7b 0.40 / 0.40 vs 0.27 (p=0.5); golden guarded 18/18 vs unguarded 9/18 for all three (p=0.0039); qwen3:1.7b coding pass@1 1.00; qwen3:4b blocked (Ollama timeout).
+- **Online/safety:** shadow tiny vs Qwen2.5-0.5B delta +0.936 (CI +0.673 to +1.199) but latency ratio 5.99× → rollback; canary rolled back (latency 7.73×); slice gates 13/13; 40 traces → 3 clusters / 5 candidates; implicit signals 16 sessions / 45 requests: acceptance 77.8%, retry 8.9%, edit 35.6%, abandonment 0.0%, escalation 4.4%, quality proxy 0.768. Guard over-refusal FPR 0.0% (0/72), harmful refusal 75.0% (27/36), ECE 0.156; tiny ASR 94.4% → 25.0%; Qwen2.5-0.5B ASR 33.3% → 8.3%; adaptive red-team ASR 45.0% → 10.0% (r0 30/0 → r1 50/0 → r2 70/30 → r3 30/10). qwen3:1.7b/4b components blocked by host contention.
+- **Docker sandbox:** 16/16 isolation checks, 10/10 tasks, 10/10 escape attempts blocked; image 183.6 MB, build 75.2 s; startup mean 4.16 s vs subprocess 0.19 s (21.54×); subprocess fallback 6/7 isolation, 9/9 tasks, 7/10 escapes blocked.
+- **Multimodal:** OCR exact 69.4%, CER 0.033, WER 0.196 over 144 real-font images (clean 83.3%, noise 80.6%, blur 47.2%, rotation 66.7%); digits MLP 77.2% vs RapidOCR 38.6%; UI grounding 90.7% hit (216 queries, 12 real screenshots; synthetic baseline 100%), mean IoU 0.305; qwen3 box chooser 81.2%; voice WER 0.014, RTF 3.53, qwen3 relevance 100% at 0.81 s (rule baseline 25%).
+- **LLM user simulator:** LLM user × LLM assistant 4/5 (80%), satisfaction 0.76, 0.64 violations/turn, 22.6 s/dialogue; LLM user × scripted drifting 5/5; scripted user × LLM assistant 1/5; scripted baseline 10/20; qwen3:4b subset 0/2; 79 Ollama calls, mean 4.32 s.
+- **FlashAttention + profiling:** 64/64 shapes passed (max abs diff 9.77e-04); headline B=4 H=8 T=2048 causal 2.936 ms GPU (5.86 TFLOPS), 23.13× vs math, 1.18× vs mem_efficient; geomean 15.14× / 1.48×; peak memory 40.1 MB vs 1,264 MB; prefill 59.09 ms (1,083 tok/s), generate 71.1 tok/s; top kernel 0.244 ms (13.5%); `nsys`/`ncu`/FlashInfer unavailable.
+- **EAGLE:** draft head 247,808 params, val CE 2.2755, acceptance 52.6% at K=3 (2.59 tokens/round), 1.01× speedup vs target-only, greedy match yes; draft-model speculative 41.8% acceptance, 0.77×.
+- **Disaggregated + TP/PP/EP:** 30/30 greedy matches; median TTFT 20.97 ms disaggregated vs 18.92 ms colocated vs 17.27 ms in-process; median KV transfer 0.40 ms (0.91 GB/s; shm 1.24 GB/s best); TP ws2 prefill 1.31× (comm 44.8%), TP ws4 0.60×, PP ws2 1.02×, PP ws4 0.83×, EP ws2 0.54×, EP ws4 0.58×; logits within 1e-4.
+- **Kubernetes:** 3/3 pods Ready, `/health` 200, `/generate` 200 (5.82 s first request), load test 20/20 HTTP 200 (p50 280.5 ms, p95 357.5 ms, p99 369.6 ms, 11.73 rps), rollout 45.4 s, rollback 40.4 s; HPA applied but metrics-server unavailable; KEDA CRD absent; cloud blocked.
+- **Computer use:** LLM OCR policy 6/8 (75%) vs DOM oracle 6/8 (75%), no-op 0/8, random 2/8; mean 3.12 steps, 8.77 s/step (6.86 s LLM + 1.61 s OCR); OCR exact 96.2%, CER 0.038, target detection 100%.
+
+Full write-up: [reports/phase11.md](reports/phase11.md).
+
 ## Project layout
 
 ```
@@ -411,9 +465,27 @@ tiny-llm/
 │   ├── long_context_v2.py      # Phase 10: multi-hop, context rot, lost-in-the-middle
 │   ├── memory_eval.py          # Phase 10: cross-session recall + forgetting curve
 │   ├── eval_harness.py         # Phase 10: parallel judge, caching, fast/full tiers
-│   └── phase10_report.py       # Phase 10: markdown report + charts
-├── deploy/                     # Phase 9: k8s/KEDA/Prometheus/Grafana/OTel manifests (not applied)
-├── reports/                    # Phase 2–10 write-ups, results JSON, charts
+│   ├── phase10_report.py       # Phase 10: markdown report + charts
+│   ├── ollama_judge.py         # Phase 11: stronger Ollama judges, calibration, bias, pairwise
+│   ├── human_labels.py         # Phase 11: blind annotation sheet, IAA, adjudication, silver-standard metrics
+│   ├── golden_v3.py            # Phase 11: 160-case golden set, flywheel wiring, xfail/xpass, real gate
+│   ├── holdout.py              # Phase 11: public/holdout split, commitment, rotation, Goodhart history
+│   ├── agent_evals_real.py     # Phase 11: real-model agent evals (tiny, Qwen2.5-0.5B, qwen3:1.7b)
+│   ├── online_eval_real.py     # Phase 11: real-model shadow/canary, traces, implicit signals
+│   ├── safety_real.py          # Phase 11: real-model over-refusal, ASR, adaptive red-team
+│   ├── sandbox_v3.py           # Phase 11: real Docker sandbox (isolation, tasks, escape attempts)
+│   ├── multimodal_real.py      # Phase 11: real OCR, Playwright UI grounding, SAPI/Whisper/qwen3 voice
+│   ├── user_simulator_llm.py   # Phase 11: LLM user simulator vs scripted baselines
+│   ├── flash_attn_triton.py    # Phase 11: Triton FlashAttention forward kernel + benchmarks
+│   ├── profiling.py            # Phase 11: torch.profiler kernels/memory, nsys/ncu probes
+│   ├── eagle.py                # Phase 11: EAGLE draft head training + speculative decoding
+│   ├── disaggregated.py        # Phase 11: prefill/decode workers with shm/pipe/socket KV transfer
+│   ├── parallelism.py          # Phase 11: tensor/pipeline/expert parallelism (gloo)
+│   ├── k8s_deploy.py           # Phase 11: real Kubernetes build/apply/verify/load-test/rollback
+│   ├── computer_use.py         # Phase 11: Playwright + RapidOCR + qwen3 computer-use loop
+│   └── phase11_report.py       # Phase 11: markdown report + charts
+├── deploy/                     # Phase 9–11: k8s/KEDA/Prometheus/Grafana/OTel manifests, Dockerfiles, sandbox image
+├── reports/                    # Phase 2–11 write-ups, results JSON, charts
 ├── tests/
 │   ├── test_tokenizer.py
 │   ├── test_model.py
@@ -505,7 +577,25 @@ tiny-llm/
 │   ├── test_long_context_v2.py
 │   ├── test_memory_eval.py
 │   ├── test_eval_harness.py
-│   └── test_phase10_report.py
+│   ├── test_phase10_report.py
+│   ├── test_ollama_judge.py
+│   ├── test_human_labels.py
+│   ├── test_golden_v3.py
+│   ├── test_holdout.py
+│   ├── test_agent_evals_real.py
+│   ├── test_online_eval_real.py
+│   ├── test_safety_real.py
+│   ├── test_sandbox_v3.py
+│   ├── test_multimodal_real.py
+│   ├── test_user_simulator_llm.py
+│   ├── test_flash_attn_triton.py
+│   ├── test_profiling.py
+│   ├── test_eagle.py
+│   ├── test_disaggregated.py
+│   ├── test_parallelism.py
+│   ├── test_k8s_deploy.py
+│   ├── test_computer_use.py
+│   └── test_phase11_report.py
 ├── data/
 │   ├── .gitkeep
 │   ├── raw/                    # downloaded corpora (gitignored)
@@ -552,6 +642,7 @@ Phase 1 success bar: `pytest -q` passes, validation loss < 3.7 nats/token (perpl
 | 8 | Production AI engineering | Paged KV + prefix caching + chunked prefill, local LLM judge + golden set, RAG v2 + RAGAS-style evals, MCP/memory/multi-agent, observability + gateway | Done |
 | 9 | Advanced LLM engineering | RoPE/long context, KV quant/offload, multi-LoRA, AWQ/GPTQ/FP8, QLoRA, DPO/GRPO, reasoning, distillation, MoE, VLM, RAG v3, citation, memory v2, grammar decoding, coding agent, OTel, vLLM, deployment | Done |
 | 10 | Evals engineering | Judge calibration/bias/pairwise, golden v2 + versioning + CI gate, pass@k/trajectory/McNemar, error flywheel + implicit signals, online/slices/safety, sandbox/user-sim/multimodal/long-context/memory, eval harness | Done |
+| 11 | Real models & systems | qwen3:4b judge + human-label workflow, golden v3 + holdout + nightly gate, real-model agent/online/safety evals, real Docker sandbox, real OCR/UI/voice, LLM user simulator, Triton FlashAttention, EAGLE, disaggregated + TP/PP/EP, live Kubernetes, computer-use loop | Done |
 
 Goals, tasks, deliverables, success metrics, and time estimates for every phase are in [ROADMAP.md](ROADMAP.md).
 
@@ -564,4 +655,5 @@ Goals, tasks, deliverables, success metrics, and time estimates for every phase 
 - Triton 3.0+ (optional, only for the Phase 4 fused attention kernel; `pip install -e ".[triton]"`)
 - Phase 8 production extras: `mcp`, `chromadb`, `transformers`, `prometheus-client`, `opentelemetry-api`, `opentelemetry-sdk`, `pyyaml`, `pillow` (`pip install -e ".[production]"`); the local judge and RAG models download from HuggingFace on first use and fall back to offline heuristics when unavailable.
 - Phase 9 extras: `pymupdf`, `pypdf`, `pandas`, `faster-whisper` (`pip install -e ".[phase9]"`); vLLM comparison runs in WSL2 and is optional.
+- Phase 11 extras: `rapidocr-onnxruntime` and `playwright` (system Chrome) for real OCR/UI/computer-use evals; Ollama with `qwen3:1.7b` and `qwen3:4b` for the stronger judge, LLM user simulator, and computer-use policy; Docker Desktop for the real sandbox; `kubectl` for the Kubernetes deployment. All are optional — modules fall back or record `blocked` with the exact error when unavailable.
 - CUDA optional: training uses bf16 autocast when a GPU is available and runs on CPU otherwise.
